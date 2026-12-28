@@ -2,9 +2,9 @@
 
 [מסלול הלימוד](LEARNING-PATH.md) · [שיטת הביקורת](PEDAGOGICAL-REVIEW-METHODOLOGY.md)
 
-## מסקנות הביקורת על 111 השאלות הייחודיות
+## מסקנות הביקורת על 120 השאלות הייחודיות
 
-סדר הלימוד נשמר. 104 השאלות בשמונה המשפחות כוללות 18 תרגילי שילוב. [שלב 2](stage-2/README.md) חוזר אליהם ומוסיף שבע שאלות. בספירה הבאה מוצגות המשפחות בלבד.
+סדר הלימוד במשפחה 1 עודכן. 113 השאלות בשמונה המשפחות כוללות 18 תרגילי שילוב. [שלב 2](stage-2/README.md) חוזר אליהם ומוסיף שבע שאלות. בספירה הבאה מוצגות המשפחות בלבד.
 
 | נקודת מעבר | מה לבדוק לפני שממשיכים |
 |---|---|
@@ -15,7 +15,7 @@
 | 5.15 ← N3 | בדקו שמוצר שלא יוצג עדיין תורם לסך הקטגוריה. |
 | N4 ← N5 ← N6 ← N7 | התחילו בהתאמה לנקודת זמן, עברו לבסיס קבוע ואז למכנה שמשתנה לפי אופק. בסיום ודאו שהדקות נשמרות בפיצול בין ימים. |
 
-### בדיקות לפני המיזוג
+### בדיקות בגרסה הקודמת לפני שינוי הרצף
 
 כל 104 הפתרונות הראשיים שונים בטקסט לאחר הסרת רווחים. אין בכך הוכחה שכל החלטה ייחודית. החזרות המכוונות מפורטות בהמשך. קישורים פנימיים נבדקו, ובמפת התלויות לא נמצאה תלות מוקדמת בתרגיל חיזוק או בשאלה מאוחרת במסלול הראשי.
 
@@ -23,11 +23,15 @@
 
 שבע ההשלמות נבדקו בנפרד על מקרי הדוגמה ב[פתרונות](stage-2/SOLUTIONS.md). הבדיקה אינה הרצה ישירה ב־BigQuery או מדידת הצלחה של לומדים. התאמה בין שתי חלופות אינה מוכיחה שהן עונות על כל מקרה אפשרי.
 
+### שינוי הרצף במשפחה 1
+
+המעבר מ־1.25 ל־1.26 קטע את הרצף הרב־שלבי. 1.26 סמוכה כעת ל־1.5. שמונה תרגילי חיזוק משמשים להקניה וליישום במסלול, ולפני 1.28 נוסף [תרגיל גישור](family-01-aggregations/QUESTIONS.md#q47). הסדר מעודכן גם ב[ביקורת המשפחה](family-01-aggregations/PEDAGOGICAL-REVIEW.md). לא נמדדה עדיין התקדמות לומדים ברצף החדש.
+
 ## סיווג והיקף
 
 | משפחה | ליבה | שילוב | חיזוק | סך הכול |
 |---|---:|---:|---:|---:|
-| 1 · אגרגציות | 22 | 3 | 21 | 46 |
+| 1 · אגרגציות | 31 | 3 | 13 | 47 |
 | 2 · השוואה והצמדת מדדים ברמות פירוט שונות | 14 | 3 | 11 | 28 |
 | 3 · קיום והיעדר פעילות | 11 | 2 | 8 | 21 |
 | 4 · שיעורים ויחסים | 9 | 2 | 11 | 22 |
@@ -35,7 +39,7 @@
 | 6 · השלמת אוכלוסייה | 6 | 2 | 2 | 10 |
 | 7 · רצף אירועים | 6 | 2 | 2 | 10 |
 | 8 · סדרות זמן | 6 | 2 | 2 | 10 |
-| **סה״כ** | **86** | **18** | **69** | **173** |
+| **סה״כ** | **95** | **18** | **60** | **174** |
 
 ## חפיפות שמצדיקות השוואה
 
@@ -44,7 +48,7 @@
 | [1.8](family-01-aggregations/QUESTIONS.md#q8) · [1.25](family-01-aggregations/QUESTIONS.md#q25) | רשימת לקוחות לעומת מספר הלקוחות ברשימה. | לשמור את שתיהן. לבדוק את תוצאת הביניים לפני הספירה. |
 | [1.17](family-01-aggregations/QUESTIONS.md#q17) · [1.41](family-01-aggregations/QUESTIONS.md#q41) | האם צריך את כל ההזמנות או רק את הגדולות? | 1.41 לחיזוק אם הסינון מוחק מדד נדרש. |
 | [1.19](family-01-aggregations/QUESTIONS.md#q19) · [1.20](family-01-aggregations/QUESTIONS.md#q20) · [1.21](family-01-aggregations/QUESTIONS.md#q21) | אותו חיבור משנה את הסיכון לפי מה שמסכמים. | כל השלוש בליבה. יש הבדל בין יחידות, מזהים וסכום קבוע. |
-| [1.28](family-01-aggregations/QUESTIONS.md#q28) · [1.43](family-01-aggregations/QUESTIONS.md#q43) | אותה התפלגות במקור אחר. | 1.43 לחיזוק כשקשה להעביר את הדפוס לביקורים. |
+| [1.28](family-01-aggregations/QUESTIONS.md#q28) · [1.43](family-01-aggregations/QUESTIONS.md#q43) | אותה התפלגות במקור אחר. | 1.43 במסלול להעברת הדפוס לביקורים. |
 | [2.1](family-02-reference-metrics/QUESTIONS.md#q1) · [2.22](family-02-reference-metrics/QUESTIONS.md#q22) · [2.4](family-02-reference-metrics/QUESTIONS.md#q4) · [2.23](family-02-reference-metrics/QUESTIONS.md#q23) | הסף זהה בתוך כל זוג ורק הפלט משתנה. | לפתור 2.1 ו־2.4. שתי הספירות הן בדיקות חזרה. |
 | [2.9](family-02-reference-metrics/QUESTIONS.md#q9) · [2.16](family-02-reference-metrics/QUESTIONS.md#q16) | אותה שאלה עסקית, מימוש בחיבור לעומת חלון. | להשאיר את שתיהן כדי ללמוד מתי שתי הדרכים שקולות. |
 | [2.19](family-02-reference-metrics/QUESTIONS.md#q19) · [2.27](family-02-reference-metrics/QUESTIONS.md#q27) | משקל לקונה לעומת משקל להזמנה. | לחזור אם מתבלבלים בין ממוצע הזמנות לממוצע לקונים. |
@@ -78,35 +82,35 @@
 
 | כלי | הופעה ראשונה במסלול | במסלול | בחיזוק |
 |---|---|---:|---:|
-| `AVG` | [1.2](family-01-aggregations/SOLUTIONS.md#q2) | 20 | 16 |
+| `AVG` | [1.2](family-01-aggregations/SOLUTIONS.md#q2) | 23 | 13 |
 | `CASE / IF` | [1.11](family-01-aggregations/SOLUTIONS.md#q11) | 13 | 4 |
 | `CEIL` | רק בחיזוק [5.20](family-05-ranking/SOLUTIONS.md#q20) | 0 | 1 |
-| `COALESCE` | [1.35](family-01-aggregations/SOLUTIONS.md#q35) | 15 | 8 |
-| `COUNT` | [1.1](family-01-aggregations/SOLUTIONS.md#q1) | 41 | 27 |
-| `COUNTIF` | [1.10](family-01-aggregations/SOLUTIONS.md#q10) | 12 | 17 |
+| `COALESCE` | [1.38](family-01-aggregations/SOLUTIONS.md#q38) | 17 | 6 |
+| `COUNT` | [1.1](family-01-aggregations/SOLUTIONS.md#q1) | 45 | 24 |
+| `COUNTIF` | [1.10](family-01-aggregations/SOLUTIONS.md#q10) | 15 | 14 |
 | `CROSS JOIN` | [2.1](family-02-reference-metrics/SOLUTIONS.md#q1) בחלופה | 8 | 3 |
-| `CTE` | [1.25](family-01-aggregations/SOLUTIONS.md#q25) | 55 | 36 |
+| `CTE` | [1.27](family-01-aggregations/SOLUTIONS.md#q27) | 64 | 28 |
 | `CUME_DIST` | [5.19](family-05-ranking/SOLUTIONS.md#q19) | 1 | 0 |
-| `DATE_TRUNC` | [1.5](family-01-aggregations/SOLUTIONS.md#q5) | 14 | 5 |
+| `DATE_TRUNC` | [1.5](family-01-aggregations/SOLUTIONS.md#q5) | 15 | 4 |
 | `DENSE_RANK` | [5.8](family-05-ranking/SOLUTIONS.md#q8) | 2 | 2 |
-| `DISTINCT` | [1.3](family-01-aggregations/SOLUTIONS.md#q3) | 23 | 9 |
+| `DISTINCT` | [1.3](family-01-aggregations/SOLUTIONS.md#q3) | 24 | 8 |
 | `EXCEPT` | [3.10](family-03-existence/SOLUTIONS.md#q10) בחלופה | 1 | 0 |
 | `EXISTS` | [3.1](family-03-existence/SOLUTIONS.md#q1) | 15 | 8 |
 | `EXTRACT` | [1.26](family-01-aggregations/SOLUTIONS.md#q26) בחלופה | 1 | 2 |
-| `FROM (…)` | [1.25](family-01-aggregations/SOLUTIONS.md#q25) בחלופה | 5 | 8 |
-| `GROUP BY` | [1.4](family-01-aggregations/SOLUTIONS.md#q4) | 60 | 43 |
+| `FROM (…)` | [1.27](family-01-aggregations/SOLUTIONS.md#q27) | 11 | 2 |
+| `GROUP BY` | [1.4](family-01-aggregations/SOLUTIONS.md#q4) | 69 | 35 |
 | `HAVING` | [1.8](family-01-aggregations/SOLUTIONS.md#q8) | 12 | 7 |
 | `IN (…)` | [3.6](family-03-existence/SOLUTIONS.md#q6) בחלופה | 2 | 0 |
 | `INTERSECT` | [3.9](family-03-existence/SOLUTIONS.md#q9) בחלופה | 1 | 0 |
 | `IS NOT DISTINCT FROM` | [2.26](family-02-reference-metrics/SOLUTIONS.md#q26) | 7 | 1 |
-| `JOIN` | [1.18](family-01-aggregations/SOLUTIONS.md#q18) | 46 | 34 |
-| `LEFT JOIN` | [1.24](family-01-aggregations/SOLUTIONS.md#q24) | 23 | 11 |
+| `JOIN` | [1.18](family-01-aggregations/SOLUTIONS.md#q18) | 50 | 30 |
+| `LEFT JOIN` | [1.24](family-01-aggregations/SOLUTIONS.md#q24) | 24 | 10 |
 | `LIMIT` | [5.1](family-05-ranking/SOLUTIONS.md#q1) | 1 | 1 |
 | `MAX/MIN` | [1.21](family-01-aggregations/SOLUTIONS.md#q21) | 7 | 2 |
 | `NOT EXISTS` | [3.2](family-03-existence/SOLUTIONS.md#q2) | 6 | 6 |
 | `NOT IN` | [3.6](family-03-existence/SOLUTIONS.md#q6) בחלופה | 1 | 0 |
 | `NTILE` | [5.17](family-05-ranking/SOLUTIONS.md#q17) | 1 | 1 |
-| `NULL` | [1.13](family-01-aggregations/SOLUTIONS.md#q13) | 26 | 6 |
+| `NULL` | [1.13](family-01-aggregations/SOLUTIONS.md#q13) | 28 | 4 |
 | `OVER` | [2.14](family-02-reference-metrics/SOLUTIONS.md#q14) | 38 | 18 |
 | `PARTITION BY` | [2.15](family-02-reference-metrics/SOLUTIONS.md#q15) | 28 | 10 |
 | `PERCENT_RANK` | [5.18](family-05-ranking/SOLUTIONS.md#q18) | 1 | 0 |
@@ -115,7 +119,7 @@
 | `ROWS` | [2.13](family-02-reference-metrics/SOLUTIONS.md#q13) בחלופה | 8 | 0 |
 | `ROW_NUMBER` | [5.6](family-05-ranking/SOLUTIONS.md#q6) | 6 | 7 |
 | `SAFE_DIVIDE` | [2.21](family-02-reference-metrics/SOLUTIONS.md#q21) | 16 | 15 |
-| `SUM` | [1.2](family-01-aggregations/SOLUTIONS.md#q2) | 40 | 30 |
+| `SUM` | [1.2](family-01-aggregations/SOLUTIONS.md#q2) | 46 | 24 |
 | `UNION` | [3.15](family-03-existence/SOLUTIONS.md#q15) בחלופה | 1 | 0 |
 | `WHERE / HAVING (…)` | [2.1](family-02-reference-metrics/SOLUTIONS.md#q1) | 9 | 6 |
 | `DATE_DIFF` | [7.2](family-07-event-sequences/SOLUTIONS.md#q2) | 4 | 0 |
@@ -132,6 +136,7 @@
 | `UNIX_DATE` | [8.6](family-08-time-series/SOLUTIONS.md#q6) | 1 | 0 |
 | `UNNEST` | [6.5](family-06-population/SOLUTIONS.md#q5) | 11 | 3 |
 | `WINDOW` | [7.10](family-07-event-sequences/SOLUTIONS.md#q10) | 2 | 0 |
+| `UNION ALL` | [1.47](family-01-aggregations/SOLUTIONS.md#q47) (קלט נתון) | 1 | 0 |
 
 ## מיפוי פרטני
 
@@ -165,26 +170,27 @@
 | [1.22](family-01-aggregations/QUESTIONS.md#q22) · הזמנות לפי ערוץ גיוס | ספירה מותנית בחיבור לערוץ | [1.10](family-01-aggregations/QUESTIONS.md#q10) · [1.18](family-01-aggregations/QUESTIONS.md#q18) | `GROUP BY`, `COUNTIF`, `JOIN` |
 | [1.23](family-01-aggregations/QUESTIONS.md#q23) · יחידות לפי קטגוריה | הרחבת תנאי על פריטים לקטגוריה | [1.10](family-01-aggregations/QUESTIONS.md#q10) · [1.19](family-01-aggregations/QUESTIONS.md#q19) | `SUM`, `GROUP BY`, `CASE / IF`, `JOIN` |
 | [1.24](family-01-aggregations/QUESTIONS.md#q24) · הזמנות לפי מחיר יחידה | שימור הזמנות בלי פריטים לפני ספירה ייחודית מותנית. לבדוק את LEFT JOIN | [1.11](family-01-aggregations/QUESTIONS.md#q11) · [1.20](family-01-aggregations/QUESTIONS.md#q20) | `COUNT`, `DISTINCT`, `GROUP BY`, `CASE / IF`, `JOIN`, `LEFT JOIN` |
-| [1.25](family-01-aggregations/QUESTIONS.md#q25) · קונים חוזרים | ספירת הקבוצות שסוננו. ללמוד גם את החלופה ב־FROM | [1.8](family-01-aggregations/QUESTIONS.md#q8) | `COUNT`, `GROUP BY`, `COUNTIF`, `CTE`, `HAVING`, `FROM (…)` |
+| [1.25](family-01-aggregations/QUESTIONS.md#q25) · קונים חוזרים | ספירת הקבוצות שסוננו. ללמוד גם את החלופה ב־FROM | [1.8](family-01-aggregations/QUESTIONS.md#q8) · [1.27](family-01-aggregations/QUESTIONS.md#q27) | `COUNT`, `GROUP BY`, `COUNTIF`, `CTE`, `HAVING`, `FROM (…)` |
 | [1.26](family-01-aggregations/QUESTIONS.md#q26) · פעילות חודשית לפי לקוח | שני מפתחות עצמאיים לשורה. לשלב לפני התפלגויות | [1.4](family-01-aggregations/QUESTIONS.md#q4) · [1.5](family-01-aggregations/QUESTIONS.md#q5) | `COUNT`, `SUM`, `GROUP BY`, `DATE_TRUNC`, `EXTRACT` |
-| [1.27](family-01-aggregations/QUESTIONS.md#q27) · הוצאה שנתית ממוצעת לקונה | ממוצע סכומים במקום ספירת קבוצות. חזרה אפשרית לפני 2.6 | [1.25](family-01-aggregations/QUESTIONS.md#q25) | `SUM`, `AVG`, `GROUP BY`, `CTE`, `FROM (…)` |
-| [1.28](family-01-aggregations/QUESTIONS.md#q28) · התפלגות תדירות רכישה | תוצאת הספירה הראשונה הופכת למפתח הקיבוץ השני | [1.25](family-01-aggregations/QUESTIONS.md#q25) | `COUNT`, `GROUP BY`, `CTE`, `FROM (…)` |
+| [1.27](family-01-aggregations/QUESTIONS.md#q27) · הוצאה שנתית ממוצעת לקונה | ממוצע סכומים והיכרות עם CTE | [1.2](family-01-aggregations/QUESTIONS.md#q2) · [1.4](family-01-aggregations/QUESTIONS.md#q4) | `SUM`, `AVG`, `GROUP BY`, `CTE`, `FROM (…)` |
+| [1.47](family-01-aggregations/QUESTIONS.md#q47) · קונים לפי מספר הזמנות מתוך סיכום נתון | קיבוץ לפי מספר הזמנות נתון לפני בניית הסיכום | [1.4](family-01-aggregations/QUESTIONS.md#q4) · [1.25](family-01-aggregations/QUESTIONS.md#q25) | `COUNT`, `CTE`, `GROUP BY`, `UNION ALL` |
+| [1.28](family-01-aggregations/QUESTIONS.md#q28) · התפלגות תדירות רכישה | תוצאת הספירה הראשונה הופכת למפתח הקיבוץ השני | [1.47](family-01-aggregations/QUESTIONS.md#q47) | `COUNT`, `GROUP BY`, `CTE`, `FROM (…)` |
 | [1.29](family-01-aggregations/QUESTIONS.md#q29) · התפלגות קונים לפי מדרגת הוצאה | סיווג לפי סך ההוצאה ובדיקת ערכי גבול | [1.28](family-01-aggregations/QUESTIONS.md#q28) | `COUNT`, `SUM`, `GROUP BY`, `CASE / IF`, `CTE`, `FROM (…)` |
-| [1.30](family-01-aggregations/QUESTIONS.md#q30) · פילוח קונים לפי הוצאה | אותן אוכלוסיות מוצגות בעמודות. הספים שונים | [1.10](family-01-aggregations/QUESTIONS.md#q10) · [1.29](family-01-aggregations/QUESTIONS.md#q29) | `SUM`, `GROUP BY`, `COUNTIF`, `CTE`, `FROM (…)` |
-| [1.31](family-01-aggregations/QUESTIONS.md#q31) · הוצאה ממוצעת לקונה לפי ערוץ | ממוצע לקונה לפי ערוץ. שימוש מקביל ב־2.11 | [1.18](family-01-aggregations/QUESTIONS.md#q18) · [1.25](family-01-aggregations/QUESTIONS.md#q25) | `SUM`, `AVG`, `GROUP BY`, `JOIN`, `CTE`, `FROM (…)` |
-| [1.32](family-01-aggregations/QUESTIONS.md#q32) · מדרגות הוצאה לפי ערוץ | סיווג קונים לכל ערוץ. הרחבה ב־1.45 | [1.18](family-01-aggregations/QUESTIONS.md#q18) · [1.29](family-01-aggregations/QUESTIONS.md#q29) | `SUM`, `GROUP BY`, `COUNTIF`, `JOIN`, `CTE`, `FROM (…)` |
+| [1.30](family-01-aggregations/QUESTIONS.md#q30) · פילוח קונים לפי הוצאה | אותן אוכלוסיות מוצגות בעמודות. הספים שונים | [1.10](family-01-aggregations/QUESTIONS.md#q10) · [1.25](family-01-aggregations/QUESTIONS.md#q25) | `SUM`, `GROUP BY`, `COUNTIF`, `CTE`, `FROM (…)` |
+| [1.31](family-01-aggregations/QUESTIONS.md#q31) · הוצאה ממוצעת לקונה לפי ערוץ | ממוצע לקונה לפי ערוץ. שימוש מקביל ב־2.11 | [1.18](family-01-aggregations/QUESTIONS.md#q18) · [1.27](family-01-aggregations/QUESTIONS.md#q27) · [1.26](family-01-aggregations/QUESTIONS.md#q26) | `SUM`, `AVG`, `GROUP BY`, `JOIN`, `CTE`, `FROM (…)` |
+| [1.32](family-01-aggregations/QUESTIONS.md#q32) · מדרגות הוצאה לפי ערוץ | סיווג קונים לכל ערוץ. הרחבה ב־1.45 | [1.30](family-01-aggregations/QUESTIONS.md#q30) · [1.31](family-01-aggregations/QUESTIONS.md#q31) | `SUM`, `GROUP BY`, `COUNTIF`, `JOIN`, `CTE`, `FROM (…)` |
 | [1.33](family-01-aggregations/QUESTIONS.md#q33) · הכנסות ויחידות לפי לקוח | התאמת רמת הסיכום לפני חיבור כדי למנוע הכפלת הכנסה | [1.21](family-01-aggregations/QUESTIONS.md#q21) · [1.25](family-01-aggregations/QUESTIONS.md#q25) | `SUM`, `GROUP BY`, `JOIN`, `CTE`, `MAX/MIN`, `FROM (…)` |
-| [1.34](family-01-aggregations/QUESTIONS.md#q34) · הוצאה על הזמנות עם פריטים יקרים | תנאי שחל על פריט קובע אם נכלל מלוא סכום ההזמנה | [1.10](family-01-aggregations/QUESTIONS.md#q10) · [1.33](family-01-aggregations/QUESTIONS.md#q33) | `SUM`, `GROUP BY`, `CASE / IF`, `COUNTIF`, `JOIN`, `LEFT JOIN`, `CTE` |
+| [1.34](family-01-aggregations/QUESTIONS.md#q34) · הוצאה על הזמנות עם פריטים יקרים | תנאי שחל על פריט קובע אם נכלל מלוא סכום ההזמנה | [1.33](family-01-aggregations/QUESTIONS.md#q33) · [1.38](family-01-aggregations/QUESTIONS.md#q38) · [1.10](family-01-aggregations/QUESTIONS.md#q10) | `SUM`, `GROUP BY`, `CASE / IF`, `COUNTIF`, `JOIN`, `LEFT JOIN`, `CTE` |
 | [1.35](family-01-aggregations/QUESTIONS.md#q35) · יחידות וניסיונות תשלום להזמנה | שני מקורות מרובי שורות ושימור הזמנות ללא פריטים או תשלומים | [1.24](family-01-aggregations/QUESTIONS.md#q24) · [1.33](family-01-aggregations/QUESTIONS.md#q33) | `COUNT`, `SUM`, `GROUP BY`, `NULL`, `COALESCE`, `JOIN`, `LEFT JOIN`, `CTE` |
-| [1.36](family-01-aggregations/QUESTIONS.md#q36) · יחידות ותוצאות תשלום להזמנה | פיצול תוצאות תשלום אחרי הפרדת שני מקורות | [1.10](family-01-aggregations/QUESTIONS.md#q10) · [1.35](family-01-aggregations/QUESTIONS.md#q35) | `SUM`, `GROUP BY`, `COUNTIF`, `NULL`, `COALESCE`, `JOIN`, `LEFT JOIN`, `CTE` |
-| [1.37](family-01-aggregations/QUESTIONS.md#q37) · הוצאה שנתית וניסיונות תשלום כושלים | בחירת לקוח כמפתח משותף גם לניסיונות בלי הזמנה | [1.35](family-01-aggregations/QUESTIONS.md#q35) | `COUNT`, `SUM`, `GROUP BY`, `COALESCE`, `JOIN`, `LEFT JOIN`, `CTE` |
-| [1.38](family-01-aggregations/QUESTIONS.md#q38) · הזמנות מרובות יחידות והכנסותיהן | סינון סלים לפי סכום כמויות לפני חישוב הכנסה | [1.8](family-01-aggregations/QUESTIONS.md#q8) · [1.33](family-01-aggregations/QUESTIONS.md#q33) | `COUNT`, `SUM`, `GROUP BY`, `COALESCE`, `JOIN`, `CTE` |
+| [1.36](family-01-aggregations/QUESTIONS.md#q36) · יחידות ותוצאות תשלום להזמנה | פיצול תוצאות תשלום אחרי הפרדת שני מקורות | [1.35](family-01-aggregations/QUESTIONS.md#q35) · [1.10](family-01-aggregations/QUESTIONS.md#q10) | `SUM`, `GROUP BY`, `COUNTIF`, `NULL`, `COALESCE`, `JOIN`, `LEFT JOIN`, `CTE` |
+| [1.37](family-01-aggregations/QUESTIONS.md#q37) · הוצאה שנתית וניסיונות תשלום כושלים | בחירת לקוח כמפתח משותף גם לניסיונות בלי הזמנה | [1.35](family-01-aggregations/QUESTIONS.md#q35) · [1.36](family-01-aggregations/QUESTIONS.md#q36) | `COUNT`, `SUM`, `GROUP BY`, `COALESCE`, `JOIN`, `LEFT JOIN`, `CTE` |
+| [1.38](family-01-aggregations/QUESTIONS.md#q38) · הזמנות מרובות יחידות והכנסותיהן | סינון סלים לפי סכום כמויות לפני חישוב הכנסה | [1.33](family-01-aggregations/QUESTIONS.md#q33) · [1.8](family-01-aggregations/QUESTIONS.md#q8) | `COUNT`, `SUM`, `GROUP BY`, `COALESCE`, `JOIN`, `CTE` |
 | [1.39](family-01-aggregations/QUESTIONS.md#q39) · היקף רכישות יקרות | סינון סכום שקיים כבר ברשומה. להשוות ל־1.40 | [1.1](family-01-aggregations/QUESTIONS.md#q1) | `COUNT` |
 | [1.40](family-01-aggregations/QUESTIONS.md#q40) · מספר קונים בעלי הוצאה גבוהה | ספירת לקוחות אחרי צבירת סכומים במקום הזמנות | [1.25](family-01-aggregations/QUESTIONS.md#q25) | `SUM`, `GROUP BY`, `COUNTIF`, `CTE`, `COUNT`, `HAVING`, `FROM (…)` |
 | [1.41](family-01-aggregations/QUESTIONS.md#q41) · לקוחות עם שלוש הזמנות גדולות לפחות | כאן ניתן להסיר מראש הזמנות קטנות. זוג אבחוני מול 1.17 | [1.17](family-01-aggregations/QUESTIONS.md#q17) | `COUNT`, `SUM`, `GROUP BY`, `HAVING`, `CASE / IF`, `COUNTIF` |
 | [1.42](family-01-aggregations/QUESTIONS.md#q42) · היקף פעילות תשלומים חודשי | שיעור חודשי לפי ניסיונות. ראו גם 4.14 | [1.10](family-01-aggregations/QUESTIONS.md#q10) · [1.26](family-01-aggregations/QUESTIONS.md#q26) | `COUNT`, `GROUP BY`, `COUNTIF`, `SAFE_DIVIDE`, `DATE_TRUNC` |
 | [1.43](family-01-aggregations/QUESTIONS.md#q43) · תדירות ביקורים של לקוחות | אותה התפלגות על ביקורים במקום הזמנות | [1.28](family-01-aggregations/QUESTIONS.md#q28) | `COUNT`, `GROUP BY`, `NULL`, `CTE`, `FROM (…)` |
-| [1.44](family-01-aggregations/QUESTIONS.md#q44) · מספר לקוחות ממוצע בחודש | ממוצע ספירות ייחודיות בחודשים פעילים | [1.3](family-01-aggregations/QUESTIONS.md#q3) · [1.25](family-01-aggregations/QUESTIONS.md#q25) | `COUNT`, `AVG`, `DISTINCT`, `GROUP BY`, `DATE_TRUNC`, `CTE`, `FROM (…)` |
+| [1.44](family-01-aggregations/QUESTIONS.md#q44) · מספר לקוחות ממוצע בחודש | ממוצע ספירות ייחודיות בחודשים פעילים | [1.3](family-01-aggregations/QUESTIONS.md#q3) · [1.5](family-01-aggregations/QUESTIONS.md#q5) · [1.27](family-01-aggregations/QUESTIONS.md#q27) | `COUNT`, `AVG`, `DISTINCT`, `GROUP BY`, `DATE_TRUNC`, `CTE`, `FROM (…)` |
 | [1.45](family-01-aggregations/QUESTIONS.md#q45) · קונים פעילים ובעלי הוצאה גבוהה | חזרה משולבת על חישוב לפי קונה וערוץ לפני 4.5 | [1.18](family-01-aggregations/QUESTIONS.md#q18) · [1.25](family-01-aggregations/QUESTIONS.md#q25) | `COUNT`, `SUM`, `GROUP BY`, `COUNTIF`, `SAFE_DIVIDE`, `JOIN`, `CTE`, `FROM (…)` |
 | [1.46](family-01-aggregations/QUESTIONS.md#q46) · פעילות קונים והיקף מכירות לפי ערוץ | שלושה מדדים ברמות שונות ושימור הזמנה ללא פריטים | [1.18](family-01-aggregations/QUESTIONS.md#q18) · [1.20](family-01-aggregations/QUESTIONS.md#q20) · [1.33](family-01-aggregations/QUESTIONS.md#q33) · [1.35](family-01-aggregations/QUESTIONS.md#q35) | `COUNT`, `SUM`, `DISTINCT`, `GROUP BY`, `COALESCE`, `JOIN`, `LEFT JOIN`, `CTE`, `MAX/MIN` |
 

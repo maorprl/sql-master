@@ -4,17 +4,17 @@
 
 **[מסלול הלימוד](LEARNING-PATH.md)** · [סכמה וכללי עבודה](SCHEMA.md) · [ביקורת רוחבית](CROSS-FAMILY-REVIEW.md) · [שיטת הביקורת](PEDAGOGICAL-REVIEW-METHODOLOGY.md)
 
-בשמונה המשפחות 173 שאלות ו־225 פתרונות, מהם 52 חלופות. המסלול המומלץ כולל 86 שאלות ליבה ו־18 שאלות שילוב. 69 שאלות חיזוק זמינות לפי הצורך. למי שסיים עד 1.24, ממשיכים ב[קונים חוזרים](family-01-aggregations/QUESTIONS.md#q25).
+בשמונה המשפחות 174 שאלות ו־226 פתרונות, מהם 52 חלופות. המסלול המומלץ כולל 95 שאלות ליבה ו־18 שאלות שילוב. 60 שאלות חיזוק זמינות לפי הצורך. למי שסיים עד 1.24, ממשיכים ב[הוצאה שנתית ממוצעת לקונה](family-01-aggregations/QUESTIONS.md#q27).
 
 ## [שלב 2 — תרגול משולב](stage-2/README.md)
 
-18 שאלות השילוב מתוך ה־104 ועוד שבע השלמות חדשות בשלוש רמות. בסך הכול 111 שאלות ייחודיות במסלול עם ההשלמות, ו־180 כולל החיזוק.
+18 שאלות השילוב מתוך ה־113 ועוד שבע השלמות חדשות בשלוש רמות. בסך הכול 120 שאלות ייחודיות במסלול עם ההשלמות, ו־181 כולל החיזוק.
 
 ## משפחות
 
 | משפחה | שאלות | פתרונות ראשיים וחלופות | ביקורת |
 |---|---:|---|---|
-| 1 · אגרגציות | [46 שאלות](family-01-aggregations/QUESTIONS.md) | [46 ראשיים ו־20 חלופות](family-01-aggregations/SOLUTIONS.md) | [ביקורת](family-01-aggregations/PEDAGOGICAL-REVIEW.md) |
+| 1 · אגרגציות | [47 שאלות](family-01-aggregations/QUESTIONS.md) | [47 ראשיים ו־20 חלופות](family-01-aggregations/SOLUTIONS.md) | [ביקורת](family-01-aggregations/PEDAGOGICAL-REVIEW.md) |
 | 2 · השוואה והצמדת מדדים ברמות פירוט שונות | [28 שאלות](family-02-reference-metrics/QUESTIONS.md) | [28 ראשיים ו־8 חלופות](family-02-reference-metrics/SOLUTIONS.md) | [ביקורת](family-02-reference-metrics/PEDAGOGICAL-REVIEW.md) |
 | 3 · קיום והיעדר פעילות | [21 שאלות](family-03-existence/QUESTIONS.md) | [21 ראשיים ו־9 חלופות](family-03-existence/SOLUTIONS.md) | [ביקורת](family-03-existence/PEDAGOGICAL-REVIEW.md) |
 | 4 · שיעורים ויחסים | [22 שאלות](family-04-ratios/QUESTIONS.md) | [22 ראשיים ו־4 חלופות](family-04-ratios/SOLUTIONS.md) | [ביקורת](family-04-ratios/PEDAGOGICAL-REVIEW.md) |
@@ -29,16 +29,16 @@
 
 ### משפחה 1 — אגרגציות
 
-- **1.1** · [אגרגציות בסיסיות](family-01-aggregations/SOLUTIONS.md#section-1-1) · [שאלות 1–3](family-01-aggregations/QUESTIONS.md#section-1-1)
-- **1.2** · [אגרגציות מקובצות](family-01-aggregations/SOLUTIONS.md#section-1-2) · [שאלות 4–7](family-01-aggregations/QUESTIONS.md#section-1-2)
-- **1.3** · [סינון רשומות וקבוצות](family-01-aggregations/SOLUTIONS.md#section-1-3) · [שאלות 8–9](family-01-aggregations/QUESTIONS.md#section-1-3)
-- **1.4** · [אגרגציות מותנות](family-01-aggregations/SOLUTIONS.md#section-1-4) · [שאלות 10–17](family-01-aggregations/QUESTIONS.md#section-1-4)
-- **1.5** · [אגרגציות וחיבור טבלאות](family-01-aggregations/SOLUTIONS.md#section-1-5) · [שאלות 18–24](family-01-aggregations/QUESTIONS.md#section-1-5)
-- **1.6** · [אגרגציה על אגרגציה](family-01-aggregations/SOLUTIONS.md#section-1-6) · [שאלות 25–27](family-01-aggregations/QUESTIONS.md#section-1-6)
-- **1.7** · [סיווג והתפלגות](family-01-aggregations/SOLUTIONS.md#section-1-7) · [שאלות 28–32](family-01-aggregations/QUESTIONS.md#section-1-7)
-- **1.8** · [אגרגציה מקדימה לפני חיבור](family-01-aggregations/SOLUTIONS.md#section-1-8) · [שאלות 33–34](family-01-aggregations/QUESTIONS.md#section-1-8)
-- **1.9** · [שילוב חישובים בלתי תלויים](family-01-aggregations/SOLUTIONS.md#section-1-9) · [שאלות 35–38](family-01-aggregations/QUESTIONS.md#section-1-9)
-- **1.10** · [תרגול אינטגרטיבי](family-01-aggregations/SOLUTIONS.md#section-1-10) · [שאלות 39–46](family-01-aggregations/QUESTIONS.md#section-1-10)
+- **1.1** · [אגרגציות בסיסיות](family-01-aggregations/SOLUTIONS.md#section-1-1) · [שאלות 1, 2, 3, 39](family-01-aggregations/QUESTIONS.md#section-1-1)
+- **1.2** · [אגרגציות מקובצות](family-01-aggregations/SOLUTIONS.md#section-1-2) · [שאלות 4, 5, 26, 6, 7](family-01-aggregations/QUESTIONS.md#section-1-2)
+- **1.3** · [סינון רשומות וקבוצות](family-01-aggregations/SOLUTIONS.md#section-1-3) · [שאלות 8, 9, 41](family-01-aggregations/QUESTIONS.md#section-1-3)
+- **1.4** · [אגרגציות מותנות](family-01-aggregations/SOLUTIONS.md#section-1-4) · [שאלות 10, 11, 12, 13, 14, 15, 16, 17](family-01-aggregations/QUESTIONS.md#section-1-4)
+- **1.5** · [אגרגציות וחיבור טבלאות](family-01-aggregations/SOLUTIONS.md#section-1-5) · [שאלות 18, 19, 20, 21, 22, 23, 24](family-01-aggregations/QUESTIONS.md#section-1-5)
+- **1.6** · [אגרגציה על אגרגציה עם תוצאה כללית](family-01-aggregations/SOLUTIONS.md#section-1-6) · [שאלות 27, 25, 40, 30, 44](family-01-aggregations/QUESTIONS.md#section-1-6)
+- **1.7** · [אגרגציה על אגרגציה עם קיבוץ נוסף](family-01-aggregations/SOLUTIONS.md#section-1-7) · [שאלות 47, 28, 43, 29, 31, 32](family-01-aggregations/QUESTIONS.md#section-1-7)
+- **1.8** · [אגרגציה מקדימה לפני חיבור](family-01-aggregations/SOLUTIONS.md#section-1-8) · [שאלות 33, 38, 34](family-01-aggregations/QUESTIONS.md#section-1-8)
+- **1.9** · [שילוב חישובים בלתי תלויים](family-01-aggregations/SOLUTIONS.md#section-1-9) · [שאלות 35, 36, 37](family-01-aggregations/QUESTIONS.md#section-1-9)
+- **1.10** · [תרגול מסכם והפניות למשפחה 4](family-01-aggregations/SOLUTIONS.md#section-1-10) · [שאלות 46, 42, 45](family-01-aggregations/QUESTIONS.md#section-1-10)
 
 ### משפחה 2 — השוואה והצמדה של מדדים ברמות פירוט שונות
 

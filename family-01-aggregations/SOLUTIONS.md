@@ -1,6 +1,6 @@
 # משפחה 1 — אגרגציות | פתרונות לעיון
 
-46 פתרונות ראשיים ו־20 חלופות ב־GoogleSQL. המספור כאן תואם למסמך השאלות המעודכן. אפשר לחפש לפי השם או המספר.
+47 פתרונות ראשיים ו־20 חלופות ב־GoogleSQL. המספור כאן תואם למסמך השאלות המעודכן. אפשר לחפש לפי השם או המספר.
 
 ## איך לקרוא את הפתרונות
 
@@ -14,16 +14,16 @@
 
 ## תוכן עניינים
 
-- [תת־פרק 1.1 — אגרגציות בסיסיות](#section-1-1) · שאלות 1–3
-- [תת־פרק 1.2 — אגרגציות מקובצות](#section-1-2) · שאלות 4–7
-- [תת־פרק 1.3 — סינון רשומות וקבוצות](#section-1-3) · שאלות 8–9
-- [תת־פרק 1.4 — אגרגציות מותנות](#section-1-4) · שאלות 10–17
-- [תת־פרק 1.5 — אגרגציות וחיבור טבלאות](#section-1-5) · שאלות 18–24
-- [תת־פרק 1.6 — אגרגציה על אגרגציה](#section-1-6) · שאלות 25–27
-- [תת־פרק 1.7 — סיווג והתפלגות](#section-1-7) · שאלות 28–32
-- [תת־פרק 1.8 — אגרגציה מקדימה לפני חיבור](#section-1-8) · שאלות 33–34
-- [תת־פרק 1.9 — שילוב חישובים בלתי תלויים](#section-1-9) · שאלות 35–38
-- [תת־פרק 1.10 — תרגול אינטגרטיבי](#section-1-10) · שאלות 39–46
+- [תת־פרק 1.1 — אגרגציות בסיסיות](#section-1-1) · שאלות 1, 2, 3, 39
+- [תת־פרק 1.2 — אגרגציות מקובצות](#section-1-2) · שאלות 4, 5, 26, 6, 7
+- [תת־פרק 1.3 — סינון רשומות וקבוצות](#section-1-3) · שאלות 8, 9, 41
+- [תת־פרק 1.4 — אגרגציות מותנות](#section-1-4) · שאלות 10, 11, 12, 13, 14, 15, 16, 17
+- [תת־פרק 1.5 — אגרגציות וחיבור טבלאות](#section-1-5) · שאלות 18, 19, 20, 21, 22, 23, 24
+- [תת־פרק 1.6 — אגרגציה על אגרגציה עם תוצאה כללית](#section-1-6) · שאלות 27, 25, 40, 30, 44
+- [תת־פרק 1.7 — אגרגציה על אגרגציה עם קיבוץ נוסף](#section-1-7) · שאלות 47, 28, 43, 29, 31, 32
+- [תת־פרק 1.8 — אגרגציה מקדימה לפני חיבור](#section-1-8) · שאלות 33, 38, 34
+- [תת־פרק 1.9 — שילוב חישובים בלתי תלויים](#section-1-9) · שאלות 35, 36, 37
+- [תת־פרק 1.10 — תרגול מסכם והפניות למשפחה 4](#section-1-10) · שאלות 46, 42, 45
 
 <a id="section-1-1"></a>
 
@@ -31,7 +31,7 @@
 
 **מטרת הלימוד** · לבחור בין ספירת הזמנות, ספירת קונים שונים וחישוב סכום וממוצע.
 
-[לתוכן העניינים](#sections) · [1.1](#q1) · [1.2](#q2) · [1.3](#q3)
+[לתוכן העניינים](#sections) · [1.1](#q1) · [1.2](#q2) · [1.3](#q3) · [1.39](#q39)
 
 <a id="q1"></a>
 
@@ -111,14 +111,41 @@ WHERE order_date >= DATE '2025-01-01' AND order_date < DATE '2026-01-01';
 
 **דגשים:** מזהה הלקוח קיים בשורה; ייחודיות אינה מחייבת אגרגציה מקוננת.
 
+<a id="q39"></a>
+
+**חיזוק לבחירה**
+
+### שאלה 1.39 — היקף רכישות יקרות
+
+> כמה הזמנות בשנת 2025 היו בסכום של לפחות 2,000?
+
+**דפוס מרכזי:** אגרגציה רגילה.
+
+**מיומנויות נלוות:** WHERE, COUNT.
+
+**שלבי פתרון ומבנה הטבלאות**
+
+| שלב | מה מייצגת שורה | עמודות עיקריות |
+|---|---|---|
+| מקור | הזמנה | `amount`, `order_date` |
+| פלט | כלל התקופה | `order_count` |
+
+```sql
+SELECT COUNT(*) AS order_count
+FROM `interview_shop_clean.orders`
+WHERE order_date >= DATE '2025-01-01' AND order_date < DATE '2026-01-01'
+  AND amount >= 2000;
+```
+
+**דגשים:** COUNTIF הוא חלופה תקינה; תנאי על שורה בודדת אינו יוצר שלב אגרגציה נוסף.
 
 <a id="section-1-2"></a>
 
 ## תת־פרק 1.2 — אגרגציות מקובצות
 
-**מטרת הלימוד** · לקבוע מה מייצגת שורת תוצאה ואילו רשומות תורמות לכל קבוצה.
+**מטרת הלימוד** · לקבוע מה מייצגת שורת תוצאה ואילו רשומות תורמות לכל קבוצה. ב־1.26 לקוח וחודש יחד מזהים שורה אחת.
 
-[לתוכן העניינים](#sections) · [1.4](#q4) · [1.5](#q5) · [1.6](#q6) · [1.7](#q7)
+[לתוכן העניינים](#sections) · [1.4](#q4) · [1.5](#q5) · [1.26](#q26) · [1.6](#q6) · [1.7](#q7)
 
 <a id="q4"></a>
 
@@ -172,7 +199,52 @@ GROUP BY month;
 
 **דגשים:** אין דרישה להשלים חודשים ללא הזמנות.
 
+<a id="q26"></a>
+
+### שאלה 1.26 — פעילות חודשית לפי לקוח
+
+> לכל לקוח ולכל חודש שבו ביצע הזמנות בשנת 2025, הצג את מזהה הלקוח, החודש, מספר ההזמנות וסך ההוצאה.
+
+**שני מפתחות קיבוץ**
+
+שורת הפלט מייצגת צירוף פעיל של לקוח וחודש. יש לכלול את שניהם בקיבוץ אחד.
+
+| מה מייצגת שורה | עמודות עיקריות |
+|---|---|
+| הזמנה ב־2025 | `order_id, customer_id, order_date, amount` |
+| לקוח בחודש פעיל | `customer_id, order_month, order_count, total_spend` |
+
+**פתרון ראשי**
+
+```sql
+SELECT customer_id,
+       DATE_TRUNC(order_date, MONTH) AS order_month,
+       COUNT(*) AS order_count,
+       SUM(amount) AS total_spend
+FROM `interview_shop_clean.orders`
+WHERE order_date >= DATE '2025-01-01' AND order_date < DATE '2026-01-01'
+GROUP BY customer_id, order_month;
+```
+
+**פתרון חלופי**
+
+```sql
+SELECT customer_id,
+       DATE(EXTRACT(YEAR FROM order_date), EXTRACT(MONTH FROM order_date), 1) AS order_month,
+       COUNT(*) AS order_count,
+       SUM(amount) AS total_spend
+FROM `interview_shop_clean.orders`
+WHERE order_date >= DATE '2025-01-01' AND order_date < DATE '2026-01-01'
+GROUP BY customer_id, order_month;
+```
+
+**בחירת דרך** · החלופה בונה במפורש תאריך של היום הראשון בחודש. DATE_TRUNC קצר יותר. בשתיהן נשמרת גם השנה. אין צורך בשני שלבי סיכום.
+
+**בדיקה ידנית** · לקוח עם שתי הזמנות בינואר ואחת בפברואר מקבל שתי שורות ובהן 2 ו־1. סכום הספירות בכל השורות צריך להשתוות לשאלה 1.
+
 <a id="q6"></a>
+
+**חיזוק לבחירה**
 
 ### שאלה 1.6 — פרופיל רכישות
 
@@ -201,6 +273,8 @@ GROUP BY customer_id;
 
 <a id="q7"></a>
 
+**חיזוק לבחירה**
+
 ### שאלה 1.7 — כמות יחידות לפי מוצר
 
 > לכל מוצר שנמכר לאורך כל התקופה, כמה יחידות נמכרו ממנו?
@@ -226,14 +300,13 @@ GROUP BY product_id;
 
 **לעיון נוסף** · לצורך בדיקה, אם שורת פריט מכילה 3 יחידות ב־50 ליחידה, ערכה לפני הנחות הוא 150. לסכום לפני הנחות מחשבים `SUM(quantity * unit_price)` כדי לשמר את המחיר של כל שורה.
 
-
 <a id="section-1-3"></a>
 
 ## תת־פרק 1.3 — סינון רשומות וקבוצות
 
 **מטרת הלימוד** · להבדיל בין תנאי על הזמנה בודדת לתנאי על פעילות מצטברת של לקוח.
 
-[לתוכן העניינים](#sections) · [1.8](#q8) · [1.9](#q9)
+[לתוכן העניינים](#sections) · [1.8](#q8) · [1.9](#q9) · [1.41](#q41)
 
 <a id="q8"></a>
 
@@ -264,6 +337,8 @@ HAVING COUNT(*) >= 4;
 
 <a id="q9"></a>
 
+**חיזוק לבחירה**
+
 ### שאלה 1.9 — קונים פעילים בעלי הוצאה גבוהה
 
 > הצג את מזהה הלקוח, מספר ההזמנות וסך ההוצאה בשנת 2025, עבור לקוחות שביצעו לפחות ארבע הזמנות והוציאו לפחות 5,000 באותה שנה.
@@ -291,6 +366,50 @@ HAVING COUNT(*) >= 4 AND SUM(amount) >= 5000;
 
 **דגשים:** מסננים את התקופה ברמת הזמנה לפני האגרגציה. שני הספים נבדקים ברמת הלקוח אחרי הקיבוץ והם חייבים להתקיים יחד. התוצאה היא רשימת לקוחות עם המדדים שלהם, לא ספירה של הלקוחות שנותרו; לכן אין צורך באגרגציה נוספת.
 
+<a id="q41"></a>
+
+**חיזוק לבחירה**
+
+### שאלה 1.41 — לקוחות עם שלוש הזמנות גדולות לפחות
+
+> לכל לקוח שביצע בשנת 2025 לפחות שלוש הזמנות בסכום של 1,000 ומעלה כל אחת, הצג את מזהה הלקוח, מספר ההזמנות הגדולות וסכומן הכולל.
+
+**סינון רשומות לפני סינון קבוצות**
+
+רק הזמנות גדולות משתתפות גם בספירה וגם בסכום. לאחר בחירתן אפשר לבדוק כמה נותרו לכל קונה.
+
+| מה מייצגת שורה | עמודות עיקריות |
+|---|---|
+| הזמנה גדולה ב־2025 | `customer_id, amount` |
+| לקוח עם שלוש הזמנות גדולות לפחות | `customer_id, large_order_count, large_order_amount` |
+
+**פתרון ראשי**
+
+```sql
+SELECT customer_id, COUNT(*) AS large_order_count,
+       SUM(amount) AS large_order_amount
+FROM `interview_shop_clean.orders`
+WHERE order_date >= DATE '2025-01-01' AND order_date < DATE '2026-01-01'
+  AND amount >= 1000
+GROUP BY customer_id
+HAVING COUNT(*) >= 3;
+```
+
+**פתרון חלופי**
+
+```sql
+SELECT customer_id,
+       COUNTIF(amount >= 1000) AS large_order_count,
+       SUM(CASE WHEN amount >= 1000 THEN amount ELSE 0 END) AS large_order_amount
+FROM `interview_shop_clean.orders`
+WHERE order_date >= DATE '2025-01-01' AND order_date < DATE '2026-01-01'
+GROUP BY customer_id
+HAVING COUNTIF(amount >= 1000) >= 3;
+```
+
+**בחירת דרך** · הפתרון הראשון מצמצם את הקלט מוקדם. החלופה שומרת את כל הזמנות השנה ומתאימה גם אם מוסיפים את מספר כלל ההזמנות, כמו בשאלה 17.
+
+**בדיקה ידנית** · בסכומים 100, 1,000, 1,200 ו־1,800 התשובה היא 3 ו־4,000. בשאלה 17 אותו לקוח מציג 4 הזמנות בסך הכול ו־3 גדולות.
 
 <a id="section-1-4"></a>
 
@@ -410,6 +529,8 @@ WHERE order_date >= DATE '2025-01-01' AND order_date < DATE '2026-01-01';
 
 <a id="q14"></a>
 
+**חיזוק לבחירה**
+
 ### שאלה 1.14 — שיעור הזמנות גדולות
 
 > איזה אחוז מההזמנות בשנת 2025 היו בסכום של 1,000 ומעלה?
@@ -434,6 +555,8 @@ WHERE order_date >= DATE '2025-01-01' AND order_date < DATE '2026-01-01';
 **דגשים:** המונה והמכנה מחושבים על אותה אוכלוסייה, במקביל; אין אגרגציה על אגרגציה.
 
 <a id="q15"></a>
+
+**חיזוק לבחירה**
 
 ### שאלה 1.15 — מדרגות הזמנה חודשיות
 
@@ -462,6 +585,8 @@ GROUP BY month;
 **דגשים:** מקבצים לפי חודש ובודקים את הסכום בכל הזמנה.
 
 <a id="q16"></a>
+
+**חיזוק לבחירה**
 
 ### שאלה 1.16 — תוצאות ניסיונות תשלום
 
@@ -522,7 +647,6 @@ HAVING COUNTIF(amount >= 1000) >= 3;
 **הקשר לתרגול:** בשאלות 8–9 סיננו קבוצות לפי מדדים רגילים; בשאלות 10–16 למדנו לחשב מדדים מותנים. כאן משלבים את שתי המיומנויות באותה רמת פירוט.
 
 **לעיון נוסף** · בשאלה 41 תצטרכו להכריע מחדש אילו הזמנות משתתפות בכל מדד. בדקו אם אפשר להסיר את ההזמנות הקטנות בלי לפגוע באף עמודה.
-
 
 <a id="section-1-5"></a>
 
@@ -643,6 +767,8 @@ GROUP BY o.order_id;
 
 <a id="q22"></a>
 
+**חיזוק לבחירה**
+
 ### שאלה 1.22 — הזמנות לפי ערוץ גיוס
 
 > לכל ערוץ גיוס שבו היו הזמנות בשנת 2025, כמה הזמנות היו בסכום 1,000 ומעלה וכמה בסכום נמוך יותר?
@@ -670,6 +796,8 @@ GROUP BY c.channel;
 **דגשים:** החיבור ללקוחות מצמיד ערוץ ללא הכפלת הזמנות.
 
 <a id="q23"></a>
+
+**חיזוק לבחירה**
 
 ### שאלה 1.23 — יחידות לפי קטגוריה
 
@@ -732,14 +860,59 @@ GROUP BY o.customer_id;
 
 **לעיון נוסף** · לקוח עם הזמנה ללא שורות פריט צריך להישאר עם שתי ספירות אפס. אם נדרש רק מדד המחיר הגבוה, אפשר להגביל את הפריטים בתנאי החיבור ולספור מזהי הזמנה תואמים מצד הפריטים. תנאי מחיר ב־WHERE ישמיט לקוחות ללא התאמה. כאשר נדרשים שני המדדים, שומרים את שתי מדרגות המחיר בחיבור.
 
-
 <a id="section-1-6"></a>
 
-## תת־פרק 1.6 — אגרגציה על אגרגציה
+## תת־פרק 1.6 — אגרגציה על אגרגציה עם תוצאה כללית
 
-**מטרת הלימוד** · להגדיר את שורת הביניים לפני ספירה או מיצוע של תוצאות קודמות. שאלה 1.26 היא חזרה על קיבוץ לפי שני שדות.
+**מטרת הלימוד** · לחשב ערך לכל קונה ואז להחזיר מספר אחד או כמה מדדים בשורה אחת. ב־1.44 שורת הביניים מייצגת חודש.
 
-[לתוכן העניינים](#sections) · [1.25](#q25) · [1.26](#q26) · [1.27](#q27)
+[לתוכן העניינים](#sections) · [1.27](#q27) · [1.25](#q25) · [1.40](#q40) · [1.30](#q30) · [1.44](#q44)
+
+<a id="q27"></a>
+
+### שאלה 1.27 — הוצאה שנתית ממוצעת לקונה
+
+> מהו ממוצע סך ההוצאה בשנת 2025 בקרב לקוחות שביצעו הזמנה באותה שנה?
+
+**דפוס מרכזי:** אגרגציה על אגרגציה.
+
+**מיומנויות נלוות:** CTE, SUM ואז AVG.
+
+**שלבי פתרון ומבנה הטבלאות**
+
+| שלב | מה מייצגת שורה | עמודות עיקריות |
+|---|---|---|
+| customer_totals | לקוח | `customer_id`, `total_spend` |
+| פלט | כלל הקונים | `avg_customer_spend` |
+
+**קריאת ה־CTE הראשון** · `WITH` נותן שם לתוצאת השאילתה שבתוך הסוגריים אחרי `AS`. הריצו תחילה את השאילתה הפנימית לבדה. ודאו שיש שורה אחת לכל קונה. אחר כך חשבו את הממוצע על עמודת הסכומים.
+
+```sql
+WITH customer_totals AS (
+  SELECT customer_id, SUM(amount) AS total_spend
+  FROM `interview_shop_clean.orders`
+  WHERE order_date >= DATE '2025-01-01' AND order_date < DATE '2026-01-01'
+  GROUP BY customer_id
+)
+SELECT AVG(total_spend) AS avg_customer_spend
+FROM customer_totals;
+```
+
+**דגשים:** כל קונה מקבל משקל שווה. כאן אפשר גם SUM(amount)/COUNT(DISTINCT customer_id); הדפוס הלוגי נשמר.
+
+**פתרון חלופי — שאילתת משנה ב־FROM**
+
+```sql
+SELECT AVG(total_spend) AS avg_customer_spend
+FROM (
+  SELECT customer_id, SUM(amount) AS total_spend
+  FROM `interview_shop_clean.orders`
+  WHERE order_date >= DATE '2025-01-01' AND order_date < DATE '2026-01-01'
+  GROUP BY customer_id
+) AS customer_totals;
+```
+
+**בחירת כלי:** שאילתת משנה ב־FROM נוחה כאן משום שהתוצאה משמשת פעם אחת. CTE נותן שם ברור לרמת הלקוח ומקל לעקוב אחר שני שלבי החישוב.
 
 <a id="q25"></a>
 
@@ -786,65 +959,24 @@ FROM (
 
 **בחירת כלי:** כאן אפשר לסנן את הקבוצות כבר ב־HAVING ולספור את השורות שנותרו. ה־CTE המקורי נוח אם רוצים לשמור לכל לקוח גם את מספר ההזמנות; שתי החלופות מחזירות 0 אם אין קונים מתאימים.
 
-<a id="q26"></a>
+<a id="q40"></a>
 
-### שאלה 1.26 — פעילות חודשית לפי לקוח
+**חיזוק לבחירה**
 
-> לכל לקוח ולכל חודש שבו ביצע הזמנות בשנת 2025, הצג את מזהה הלקוח, החודש, מספר ההזמנות וסך ההוצאה.
+### שאלה 1.40 — מספר קונים בעלי הוצאה גבוהה
 
-**שני מפתחות קיבוץ**
-
-שורת הפלט מייצגת צירוף פעיל של לקוח וחודש. יש לכלול את שניהם בקיבוץ אחד.
-
-| מה מייצגת שורה | עמודות עיקריות |
-|---|---|
-| הזמנה ב־2025 | `order_id, customer_id, order_date, amount` |
-| לקוח בחודש פעיל | `customer_id, order_month, order_count, total_spend` |
-
-**פתרון ראשי**
-
-```sql
-SELECT customer_id,
-       DATE_TRUNC(order_date, MONTH) AS order_month,
-       COUNT(*) AS order_count,
-       SUM(amount) AS total_spend
-FROM `interview_shop_clean.orders`
-WHERE order_date >= DATE '2025-01-01' AND order_date < DATE '2026-01-01'
-GROUP BY customer_id, order_month;
-```
-
-**פתרון חלופי**
-
-```sql
-SELECT customer_id,
-       DATE(EXTRACT(YEAR FROM order_date), EXTRACT(MONTH FROM order_date), 1) AS order_month,
-       COUNT(*) AS order_count,
-       SUM(amount) AS total_spend
-FROM `interview_shop_clean.orders`
-WHERE order_date >= DATE '2025-01-01' AND order_date < DATE '2026-01-01'
-GROUP BY customer_id, order_month;
-```
-
-**בחירת דרך** · החלופה בונה במפורש תאריך של היום הראשון בחודש. DATE_TRUNC קצר יותר. בשתיהן נשמרת גם השנה. אין צורך בשני שלבי סיכום.
-
-**בדיקה ידנית** · לקוח עם שתי הזמנות בינואר ואחת בפברואר מקבל שתי שורות ובהן 2 ו־1. סכום הספירות בכל השורות צריך להשתוות לשאלה 1.
-
-<a id="q27"></a>
-
-### שאלה 1.27 — הוצאה שנתית ממוצעת לקונה
-
-> מהו ממוצע סך ההוצאה בשנת 2025 בקרב לקוחות שביצעו הזמנה באותה שנה?
+> כמה קונים בשנת 2025 הוציאו במצטבר לפחות 2,000?
 
 **דפוס מרכזי:** אגרגציה על אגרגציה.
 
-**מיומנויות נלוות:** CTE, SUM ואז AVG.
+**מיומנויות נלוות:** SUM, COUNTIF.
 
 **שלבי פתרון ומבנה הטבלאות**
 
 | שלב | מה מייצגת שורה | עמודות עיקריות |
 |---|---|---|
 | customer_totals | לקוח | `customer_id`, `total_spend` |
-| פלט | כלל הקונים | `avg_customer_spend` |
+| פלט | כלל הקונים | `buyer_count` |
 
 ```sql
 WITH customer_totals AS (
@@ -853,16 +985,63 @@ WITH customer_totals AS (
   WHERE order_date >= DATE '2025-01-01' AND order_date < DATE '2026-01-01'
   GROUP BY customer_id
 )
-SELECT AVG(total_spend) AS avg_customer_spend
+SELECT COUNTIF(total_spend >= 2000) AS buyer_count
 FROM customer_totals;
 ```
 
-**דגשים:** כל קונה מקבל משקל שווה. כאן אפשר גם SUM(amount)/COUNT(DISTINCT customer_id); הדפוס הלוגי נשמר.
+**דגשים:** אותו סף כמו בשאלה הקודמת, אבל יחידת הבדיקה היא לקוח.
 
 **פתרון חלופי — שאילתת משנה ב־FROM**
 
 ```sql
-SELECT AVG(total_spend) AS avg_customer_spend
+SELECT COUNT(*) AS buyer_count
+FROM (
+  SELECT customer_id
+  FROM `interview_shop_clean.orders`
+  WHERE order_date >= DATE '2025-01-01' AND order_date < DATE '2026-01-01'
+  GROUP BY customer_id
+  HAVING SUM(amount) >= 2000
+) AS qualified_buyers;
+```
+
+**בחירת כלי:** HAVING מסנן את הקונים לאחר סיכום הוצאותיהם. ה־CTE המקורי משאיר את כל הקונים עד הספירה ולכן נוח להרחבה למדדים נוספים; שתי החלופות מחזירות 0 כשאין קונים מתאימים.
+
+<a id="q30"></a>
+
+### שאלה 1.30 — פילוח קונים לפי הוצאה
+
+> כמה קונים בשנת 2025 הוציאו במצטבר 5,000 ומעלה וכמה הוציאו פחות? החזר שורה אחת.
+
+**דפוס מרכזי:** אגרגציה על אגרגציה + מותנית.
+
+**מיומנויות נלוות:** SUM, COUNTIF.
+
+**שלבי פתרון ומבנה הטבלאות**
+
+| שלב | מה מייצגת שורה | עמודות עיקריות |
+|---|---|---|
+| customer_totals | לקוח | `customer_id`, `total_spend` |
+| פלט | כלל הקונים | `high_buyers`, `low_buyers` |
+
+```sql
+WITH customer_totals AS (
+  SELECT customer_id, SUM(amount) AS total_spend
+  FROM `interview_shop_clean.orders`
+  WHERE order_date >= DATE '2025-01-01' AND order_date < DATE '2026-01-01'
+  GROUP BY customer_id
+)
+SELECT COUNTIF(total_spend >= 5000) AS high_buyers,
+  COUNTIF(total_spend < 5000) AS low_buyers
+FROM customer_totals;
+```
+
+**דגשים:** הסף חל על סך הוצאת הלקוח, לא על הזמנה בודדת.
+
+**פתרון חלופי — שאילתת משנה ב־FROM**
+
+```sql
+SELECT COUNTIF(total_spend >= 5000) AS high_buyers,
+  COUNTIF(total_spend < 5000) AS low_buyers
 FROM (
   SELECT customer_id, SUM(amount) AS total_spend
   FROM `interview_shop_clean.orders`
@@ -871,16 +1050,92 @@ FROM (
 ) AS customer_totals;
 ```
 
-**בחירת כלי:** שאילתת משנה ב־FROM נוחה כאן משום שהתוצאה משמשת פעם אחת. CTE נותן שם ברור לרמת הלקוח ומקל לעקוב אחר שני שלבי החישוב.
+**בחירת כלי:** שאילתת משנה ב־FROM יוצרת את סך ההוצאה שעליו מופעלים שני התנאים. CTE נוח כאשר רוצים לבדוק או להרחיב את מדדי הלקוח.
 
+<a id="q44"></a>
+
+### שאלה 1.44 — מספר לקוחות ממוצע בחודש
+
+> מהו ממוצע מספר הקונים השונים בחודש בשנת 2025, בקרב חודשים שבהם בוצעה לפחות הזמנה אחת?
+
+**דפוס מרכזי:** אגרגציה על אגרגציה.
+
+**מיומנויות נלוות:** DATE_TRUNC, COUNT DISTINCT, AVG.
+
+**שלבי פתרון ומבנה הטבלאות**
+
+| שלב | מה מייצגת שורה | עמודות עיקריות |
+|---|---|---|
+| monthly_buyers | חודש | `month`, `buyer_count` |
+| פלט | כלל החודשים הפעילים | `avg_monthly_buyers` |
+
+```sql
+WITH monthly_buyers AS (
+  SELECT DATE_TRUNC(order_date, MONTH) AS month,
+    COUNT(DISTINCT customer_id) AS buyer_count
+  FROM `interview_shop_clean.orders`
+  WHERE order_date >= DATE '2025-01-01' AND order_date < DATE '2026-01-01'
+  GROUP BY month
+)
+SELECT AVG(buyer_count) AS avg_monthly_buyers
+FROM monthly_buyers;
+```
+
+**דגשים:** לקוח עשוי להיספר בחודשים שונים; ספירה שנתית חלקי 12 אינה שקולה.
+
+**פתרון חלופי — שאילתת משנה ב־FROM**
+
+```sql
+SELECT AVG(buyer_count) AS avg_monthly_buyers
+FROM (
+  SELECT DATE_TRUNC(order_date, MONTH) AS month,
+    COUNT(DISTINCT customer_id) AS buyer_count
+  FROM `interview_shop_clean.orders`
+  WHERE order_date >= DATE '2025-01-01' AND order_date < DATE '2026-01-01'
+  GROUP BY month
+) AS monthly_buyers;
+```
+
+**בחירת כלי:** שאילתת המשנה מבטאת במפורש את הספירה החודשית שעליה מחושב ממוצע. CTE מקל לזהות את רמת החודש או להוסיף מדדים חודשיים.
 
 <a id="section-1-7"></a>
 
-## תת־פרק 1.7 — סיווג והתפלגות
+## תת־פרק 1.7 — אגרגציה על אגרגציה עם קיבוץ נוסף
 
-**מטרת הלימוד** · לסכם תחילה לכל קונה ואז לתאר את התפלגות הקונים בשורות או בעמודות. שאלה 1.31 מכינה את המעבר לפילוח לפי ערוץ.
+**מטרת הלימוד** · להתחיל מסיכום נתון ב־1.47, לבנות אותו עצמאית ב־1.28 ולבסוף להשוות בין קיבוץ לפי מדד, מדרגה וערוץ.
 
-[לתוכן העניינים](#sections) · [1.28](#q28) · [1.29](#q29) · [1.30](#q30) · [1.31](#q31) · [1.32](#q32)
+[לתוכן העניינים](#sections) · [1.47](#q47) · [1.28](#q28) · [1.43](#q43) · [1.29](#q29) · [1.31](#q31) · [1.32](#q32)
+
+<a id="q47"></a>
+
+### שאלה 1.47 — קונים לפי מספר הזמנות מתוך סיכום נתון
+
+לכל קונה כבר חושב מספר ההזמנות השנתי שלו. כמה קונים יש לכל מספר הזמנות שמופיע בנתונים? החזר את מספר ההזמנות ומספר הקונים, לפי מספר הזמנות עולה.
+
+**החלטה** · בשלב הנתון שורה מייצגת קונה. שלושה קונים חולקים את הערך 1, ולכן התוצאה עבורו היא שורה אחת ובה 3 קונים. סכימת מספרי ההזמנות הייתה סופרת הזמנות במקום קונים.
+
+```sql
+WITH customer_counts AS (
+  SELECT 101 AS customer_id, 1 AS order_count UNION ALL
+  SELECT 102, 3 UNION ALL
+  SELECT 103, 1 UNION ALL
+  SELECT 104, 4 UNION ALL
+  SELECT 105, 3 UNION ALL
+  SELECT 106, 1
+)
+SELECT order_count, COUNT(*) AS buyer_count
+FROM customer_counts
+GROUP BY order_count
+ORDER BY order_count;
+```
+
+| מספר הזמנות | מספר קונים |
+|---|---|
+| 1 | 3 |
+| 3 | 2 |
+| 4 | 1 |
+
+**בדיקה** · סכום הקונים הוא 6. אין שורה עבור 2 הזמנות. ב־1.28 בנו בעצמכם את אותה טבלת ביניים משורות ההזמנה.
 
 <a id="q28"></a>
 
@@ -927,6 +1182,52 @@ GROUP BY order_count;
 ```
 
 **בחירת כלי:** שתי הדרכים יוצרות תחילה שורה ללקוח ואחר כך שורה לכל מספר הזמנות. CTE מקל להבחין בין שני הקיבוצים; שאילתת משנה מתאימה כשהתוצאה הראשונה משמשת פעם אחת.
+
+<a id="q43"></a>
+
+### שאלה 1.43 — תדירות ביקורים של לקוחות
+
+> בשנת 2025, כמה לקוחות ביצעו ביקור אנושי אחד, כמה ביצעו שניים וכן הלאה? כלול רק לקוחות מזוהים שביקרו לפחות פעם אחת באותה שנה, והצג שורה לכל מספר ביקורים שבוצע בפועל.
+
+**דפוס מרכזי:** אגרגציה על אגרגציה.
+
+**מיומנויות נלוות:** שני קיבוצים, סינון אוכלוסייה.
+
+**שלבי פתרון ומבנה הטבלאות**
+
+| שלב | מה מייצגת שורה | עמודות עיקריות |
+|---|---|---|
+| customer_visits | לקוח | `customer_id`, `visit_count` |
+| פלט | מספר ביקורים | `visit_count`, `customer_count` |
+
+```sql
+WITH customer_visits AS (
+  SELECT customer_id, COUNT(*) AS visit_count
+  FROM `interview_shop_clean.visits`
+  WHERE started_at >= TIMESTAMP '2025-01-01 00:00:00+00' AND started_at < TIMESTAMP '2026-01-01 00:00:00+00' AND is_bot = FALSE AND customer_id IS NOT NULL
+  GROUP BY customer_id
+)
+SELECT visit_count, COUNT(*) AS customer_count
+FROM customer_visits
+GROUP BY visit_count;
+```
+
+**דגשים:** נמנעים מקבוצה מדומה של ביקורים עם מזהה לקוח חסר.
+
+**פתרון חלופי — שאילתת משנה ב־FROM**
+
+```sql
+SELECT visit_count, COUNT(*) AS customer_count
+FROM (
+  SELECT customer_id, COUNT(*) AS visit_count
+  FROM `interview_shop_clean.visits`
+  WHERE started_at >= TIMESTAMP '2025-01-01 00:00:00+00' AND started_at < TIMESTAMP '2026-01-01 00:00:00+00' AND is_bot = FALSE AND customer_id IS NOT NULL
+  GROUP BY customer_id
+) AS customer_visits
+GROUP BY visit_count;
+```
+
+**בחירת כלי:** שאילתת המשנה מספקת שורה אחת ללקוח; ה־CTE נוח להבחנה בין קיבוץ לפי לקוח לבין קיבוץ לפי מספר ביקורים.
 
 <a id="q29"></a>
 
@@ -983,52 +1284,6 @@ GROUP BY spend_band;
 **בחירת דרך** · הפתרון הראשון מאפשר לבדוק את ההוצאה לפני הסיווג. בחלופה מסווגים כבר בשאילתה הפנימית, מהסף הגבוה לנמוך. בשני המקרים כל קונה נכנס למדרגה אחת. לפי סכמת התרגול סכומי ההזמנות ידועים.
 
 **בדיקה ידנית** · שתי הזמנות של 2,500 לאותו לקוח מציבות אותו פעם אחת ב־Medium. בדיוק 15,000 שייך ל־High. אם מדרגה ריקה היא אינה מופיעה. סכום הספירות שווה לתוצאת 3.
-
-<a id="q30"></a>
-
-### שאלה 1.30 — פילוח קונים לפי הוצאה
-
-> כמה קונים בשנת 2025 הוציאו במצטבר 5,000 ומעלה וכמה הוציאו פחות? החזר שורה אחת.
-
-**דפוס מרכזי:** אגרגציה על אגרגציה + מותנית.
-
-**מיומנויות נלוות:** SUM, COUNTIF.
-
-**שלבי פתרון ומבנה הטבלאות**
-
-| שלב | מה מייצגת שורה | עמודות עיקריות |
-|---|---|---|
-| customer_totals | לקוח | `customer_id`, `total_spend` |
-| פלט | כלל הקונים | `high_buyers`, `low_buyers` |
-
-```sql
-WITH customer_totals AS (
-  SELECT customer_id, SUM(amount) AS total_spend
-  FROM `interview_shop_clean.orders`
-  WHERE order_date >= DATE '2025-01-01' AND order_date < DATE '2026-01-01'
-  GROUP BY customer_id
-)
-SELECT COUNTIF(total_spend >= 5000) AS high_buyers,
-  COUNTIF(total_spend < 5000) AS low_buyers
-FROM customer_totals;
-```
-
-**דגשים:** הסף חל על סך הוצאת הלקוח, לא על הזמנה בודדת.
-
-**פתרון חלופי — שאילתת משנה ב־FROM**
-
-```sql
-SELECT COUNTIF(total_spend >= 5000) AS high_buyers,
-  COUNTIF(total_spend < 5000) AS low_buyers
-FROM (
-  SELECT customer_id, SUM(amount) AS total_spend
-  FROM `interview_shop_clean.orders`
-  WHERE order_date >= DATE '2025-01-01' AND order_date < DATE '2026-01-01'
-  GROUP BY customer_id
-) AS customer_totals;
-```
-
-**בחירת כלי:** שאילתת משנה ב־FROM יוצרת את סך ההוצאה שעליו מופעלים שני התנאים. CTE נוח כאשר רוצים לבדוק או להרחיב את מדדי הלקוח.
 
 <a id="q31"></a>
 
@@ -1128,14 +1383,13 @@ GROUP BY channel;
 
 **בחירת כלי:** שני המימושים שומרים על רמת לקוח בשלב הפנימי. CTE קריא יותר כאשר יש כמה מדדי לקוח; שאילתת המשנה שומרת את החישוב סמוך לשימוש בו.
 
-
 <a id="section-1-8"></a>
 
 ## תת־פרק 1.8 — אגרגציה מקדימה לפני חיבור
 
-**מטרת הלימוד** · לרכז נתוני פריטים ברמת ההזמנה כך שההכנסה מכל הזמנה תיספר פעם אחת.
+**מטרת הלימוד** · לעבור מסיכום יחידות להזמנה לסינון לפי הסכום, ואז לסימון הזמנות תוך שימור כלל הקונים.
 
-[לתוכן העניינים](#sections) · [1.33](#q33) · [1.34](#q34)
+[לתוכן העניינים](#sections) · [1.33](#q33) · [1.38](#q38) · [1.34](#q34)
 
 <a id="q33"></a>
 
@@ -1197,6 +1451,53 @@ GROUP BY customer_id;
 
 **בחירת כלי:** כאן MAX פועל בתוך קבוצה של הזמנה אחת, לא לקוח. שתי הדרכים מחזירות שורה לכל הזמנה לפני הסכימה ללקוח. הפתרון הראשון מונע את ההתנפחות מראש, והשני משחזר את הגרעין לאחר החיבור. זה אינו יתרון ביצועים מובטח; יש לבדוק את תוכנית הביצוע כשנדרש.
 
+<a id="q38"></a>
+
+### שאלה 1.38 — הזמנות מרובות יחידות והכנסותיהן
+
+> בשנת 2025, כמה הזמנות כללו לפחות חמש יחידות בסך הכול על פני כל שורות הפריטים שלהן, ומהי ההכנסה המצטברת מהן לאחר הנחות? החזר אפס אם אין כאלה.
+
+**דפוס מרכזי:** אגרגציה על אגרגציה.
+
+**מיומנויות נלוות:** קיבוץ פריטים לפני JOIN, מניעת fan-out.
+
+**שלבי פתרון ומבנה הטבלאות**
+
+| שלב | מה מייצגת שורה | עמודות עיקריות |
+|---|---|---|
+| order_units | הזמנה | `order_id`, `units` |
+| חיבור | הזמנה | `amount`, `units` |
+| פלט | כלל התקופה | `order_count`, `revenue` |
+
+```sql
+WITH order_units AS (
+  SELECT order_id, SUM(quantity) AS units
+  FROM `interview_shop_clean.order_items`
+  GROUP BY order_id
+)
+SELECT COUNT(*) AS order_count, COALESCE(SUM(o.amount), 0) AS revenue
+FROM `interview_shop_clean.orders` AS o
+JOIN order_units AS u USING (order_id)
+WHERE order_date >= DATE '2025-01-01' AND order_date < DATE '2026-01-01' AND u.units >= 5;
+```
+
+**דגשים:** סכום ההזמנה לא ניתן לסכימה אחרי חיבור גולמי לשורות פריטים.
+
+**פתרון חלופי — שאילתת משנה ב־FROM**
+
+```sql
+SELECT COUNT(*) AS order_count, COALESCE(SUM(o.amount), 0) AS revenue
+FROM `interview_shop_clean.orders` AS o
+JOIN (
+  SELECT order_id, SUM(quantity) AS units
+  FROM `interview_shop_clean.order_items`
+  GROUP BY order_id
+) AS u USING (order_id)
+WHERE order_date >= DATE '2025-01-01' AND order_date < DATE '2026-01-01' AND u.units >= 5;
+```
+
+**בחירת כלי:** שאילתת המשנה מבטיחה שורה אחת להזמנה לפני החיבור, בדיוק כמו ה־CTE. CTE נוח כדי לזהות את הקיבוץ המקדים ולבדוק את מניעת הכפלת ההכנסה.
+
 <a id="q34"></a>
 
 ### שאלה 1.34 — הוצאה על הזמנות עם פריטים יקרים
@@ -1256,14 +1557,13 @@ GROUP BY o.customer_id;
 
 **הקשר לתרגול:** בשאלה 24 ספרנו מזהים ייחודיים לאחר חיבור. כאן סוכמים סכומים מלאים של הזמנות, ולכן DISTINCT על המזהה בתוך COUNT כבר אינו מספיק. האגרגציה המקדימה מונעת התנפחות וגם מרכזת את התנאי ברמת ההזמנה.
 
-
 <a id="section-1-9"></a>
 
 ## תת־פרק 1.9 — שילוב חישובים בלתי תלויים
 
-**מטרת הלימוד** · לבחור מפתח משותף לסיכומים נפרדים ולשמר את אוכלוסיית הבסיס. שאלה 1.38 בודקת שוב את סיכום הפריטים לפני החיבור.
+**מטרת הלימוד** · לסכם שני מקורות בנפרד לפי הזמנה, לפצל תוצאות תשלום ולבסוף לחבר לפי לקוח ותאריך פעילות מתאים.
 
-[לתוכן העניינים](#sections) · [1.35](#q35) · [1.36](#q36) · [1.37](#q37) · [1.38](#q38)
+[לתוכן העניינים](#sections) · [1.35](#q35) · [1.36](#q36) · [1.37](#q37)
 
 <a id="q35"></a>
 
@@ -1474,347 +1774,13 @@ GROUP BY b.customer_id, b.total_spend;
 
 **בדיקה ידנית** · קונה עם שתי הזמנות ושלושה כישלונות, אחד מהם בלי הזמנה, צריך לקבל שלושה כישלונות ואת סכום שתי ההזמנות פעם אחת. לקוח עם כישלונות בלבד אינו מופיע.
 
-<a id="q38"></a>
-
-### שאלה 1.38 — הזמנות מרובות יחידות והכנסותיהן
-
-> בשנת 2025, כמה הזמנות כללו לפחות חמש יחידות בסך הכול על פני כל שורות הפריטים שלהן, ומהי ההכנסה המצטברת מהן לאחר הנחות? החזר אפס אם אין כאלה.
-
-**דפוס מרכזי:** אגרגציה על אגרגציה.
-
-**מיומנויות נלוות:** קיבוץ פריטים לפני JOIN, מניעת fan-out.
-
-**שלבי פתרון ומבנה הטבלאות**
-
-| שלב | מה מייצגת שורה | עמודות עיקריות |
-|---|---|---|
-| order_units | הזמנה | `order_id`, `units` |
-| חיבור | הזמנה | `amount`, `units` |
-| פלט | כלל התקופה | `order_count`, `revenue` |
-
-```sql
-WITH order_units AS (
-  SELECT order_id, SUM(quantity) AS units
-  FROM `interview_shop_clean.order_items`
-  GROUP BY order_id
-)
-SELECT COUNT(*) AS order_count, COALESCE(SUM(o.amount), 0) AS revenue
-FROM `interview_shop_clean.orders` AS o
-JOIN order_units AS u USING (order_id)
-WHERE order_date >= DATE '2025-01-01' AND order_date < DATE '2026-01-01' AND u.units >= 5;
-```
-
-**דגשים:** סכום ההזמנה לא ניתן לסכימה אחרי חיבור גולמי לשורות פריטים.
-
-**פתרון חלופי — שאילתת משנה ב־FROM**
-
-```sql
-SELECT COUNT(*) AS order_count, COALESCE(SUM(o.amount), 0) AS revenue
-FROM `interview_shop_clean.orders` AS o
-JOIN (
-  SELECT order_id, SUM(quantity) AS units
-  FROM `interview_shop_clean.order_items`
-  GROUP BY order_id
-) AS u USING (order_id)
-WHERE order_date >= DATE '2025-01-01' AND order_date < DATE '2026-01-01' AND u.units >= 5;
-```
-
-**בחירת כלי:** שאילתת המשנה מבטיחה שורה אחת להזמנה לפני החיבור, בדיוק כמו ה־CTE. CTE נוח כדי לזהות את הקיבוץ המקדים ולבדוק את מניעת הכפלת ההכנסה.
-
-
 <a id="section-1-10"></a>
 
-## תת־פרק 1.10 — תרגול אינטגרטיבי
+## תת־פרק 1.10 — תרגול מסכם והפניות למשפחה 4
 
-**מטרת הלימוד** · לבנות עצמאית סדר חישוב ולבדוק את ההכנסה, הספירות והאוכלוסייה שנשמרה.
+**מטרת הלימוד** · לסכם את המשפחה ב־1.46. את 1.42 ו־1.45 תרגלו כחיזוק אחרי 4.2 ו־4.22 בהתאמה.
 
-[לתוכן העניינים](#sections) · [1.39](#q39) · [1.40](#q40) · [1.41](#q41) · [1.42](#q42) · [1.43](#q43) · [1.44](#q44) · [1.45](#q45) · [1.46](#q46)
-
-<a id="q39"></a>
-
-### שאלה 1.39 — היקף רכישות יקרות
-
-> כמה הזמנות בשנת 2025 היו בסכום של לפחות 2,000?
-
-**דפוס מרכזי:** אגרגציה רגילה.
-
-**מיומנויות נלוות:** WHERE, COUNT.
-
-**שלבי פתרון ומבנה הטבלאות**
-
-| שלב | מה מייצגת שורה | עמודות עיקריות |
-|---|---|---|
-| מקור | הזמנה | `amount`, `order_date` |
-| פלט | כלל התקופה | `order_count` |
-
-```sql
-SELECT COUNT(*) AS order_count
-FROM `interview_shop_clean.orders`
-WHERE order_date >= DATE '2025-01-01' AND order_date < DATE '2026-01-01'
-  AND amount >= 2000;
-```
-
-**דגשים:** COUNTIF הוא חלופה תקינה; תנאי על שורה בודדת אינו יוצר שלב אגרגציה נוסף.
-
-<a id="q40"></a>
-
-### שאלה 1.40 — מספר קונים בעלי הוצאה גבוהה
-
-> כמה קונים בשנת 2025 הוציאו במצטבר לפחות 2,000?
-
-**דפוס מרכזי:** אגרגציה על אגרגציה.
-
-**מיומנויות נלוות:** SUM, COUNTIF.
-
-**שלבי פתרון ומבנה הטבלאות**
-
-| שלב | מה מייצגת שורה | עמודות עיקריות |
-|---|---|---|
-| customer_totals | לקוח | `customer_id`, `total_spend` |
-| פלט | כלל הקונים | `buyer_count` |
-
-```sql
-WITH customer_totals AS (
-  SELECT customer_id, SUM(amount) AS total_spend
-  FROM `interview_shop_clean.orders`
-  WHERE order_date >= DATE '2025-01-01' AND order_date < DATE '2026-01-01'
-  GROUP BY customer_id
-)
-SELECT COUNTIF(total_spend >= 2000) AS buyer_count
-FROM customer_totals;
-```
-
-**דגשים:** אותו סף כמו בשאלה הקודמת, אבל יחידת הבדיקה היא לקוח.
-
-**פתרון חלופי — שאילתת משנה ב־FROM**
-
-```sql
-SELECT COUNT(*) AS buyer_count
-FROM (
-  SELECT customer_id
-  FROM `interview_shop_clean.orders`
-  WHERE order_date >= DATE '2025-01-01' AND order_date < DATE '2026-01-01'
-  GROUP BY customer_id
-  HAVING SUM(amount) >= 2000
-) AS qualified_buyers;
-```
-
-**בחירת כלי:** HAVING מסנן את הקונים לאחר סיכום הוצאותיהם. ה־CTE המקורי משאיר את כל הקונים עד הספירה ולכן נוח להרחבה למדדים נוספים; שתי החלופות מחזירות 0 כשאין קונים מתאימים.
-
-<a id="q41"></a>
-
-### שאלה 1.41 — לקוחות עם שלוש הזמנות גדולות לפחות
-
-> לכל לקוח שביצע בשנת 2025 לפחות שלוש הזמנות בסכום של 1,000 ומעלה כל אחת, הצג את מזהה הלקוח, מספר ההזמנות הגדולות וסכומן הכולל.
-
-**סינון רשומות לפני סינון קבוצות**
-
-רק הזמנות גדולות משתתפות גם בספירה וגם בסכום. לאחר בחירתן אפשר לבדוק כמה נותרו לכל קונה.
-
-| מה מייצגת שורה | עמודות עיקריות |
-|---|---|
-| הזמנה גדולה ב־2025 | `customer_id, amount` |
-| לקוח עם שלוש הזמנות גדולות לפחות | `customer_id, large_order_count, large_order_amount` |
-
-**פתרון ראשי**
-
-```sql
-SELECT customer_id, COUNT(*) AS large_order_count,
-       SUM(amount) AS large_order_amount
-FROM `interview_shop_clean.orders`
-WHERE order_date >= DATE '2025-01-01' AND order_date < DATE '2026-01-01'
-  AND amount >= 1000
-GROUP BY customer_id
-HAVING COUNT(*) >= 3;
-```
-
-**פתרון חלופי**
-
-```sql
-SELECT customer_id,
-       COUNTIF(amount >= 1000) AS large_order_count,
-       SUM(CASE WHEN amount >= 1000 THEN amount ELSE 0 END) AS large_order_amount
-FROM `interview_shop_clean.orders`
-WHERE order_date >= DATE '2025-01-01' AND order_date < DATE '2026-01-01'
-GROUP BY customer_id
-HAVING COUNTIF(amount >= 1000) >= 3;
-```
-
-**בחירת דרך** · הפתרון הראשון מצמצם את הקלט מוקדם. החלופה שומרת את כל הזמנות השנה ומתאימה גם אם מוסיפים את מספר כלל ההזמנות, כמו בשאלה 17.
-
-**בדיקה ידנית** · בסכומים 100, 1,000, 1,200 ו־1,800 התשובה היא 3 ו־4,000. בשאלה 17 אותו לקוח מציג 4 הזמנות בסך הכול ו־3 גדולות.
-
-<a id="q42"></a>
-
-### שאלה 1.42 — היקף פעילות תשלומים חודשי
-
-> לכל חודש עם ניסיונות תשלום בשנת 2025, מהו מספר הניסיונות הכולל ומהו אחוז הניסיונות שנכשלו?
-
-**דפוס מרכזי:** אגרגציה מקובצת ומותנית.
-
-**מיומנויות נלוות:** DATE_TRUNC, SAFE_DIVIDE.
-
-**שלבי פתרון ומבנה הטבלאות**
-
-| שלב | מה מייצגת שורה | עמודות עיקריות |
-|---|---|---|
-| מקור | ניסיון תשלום | `attempted_at`, `status` |
-| פלט | חודש | `month`, `attempts`, `failure_pct` |
-
-```sql
-SELECT DATE_TRUNC(DATE(attempted_at), MONTH) AS month,
-  COUNT(*) AS attempts,
-  100 * SAFE_DIVIDE(COUNTIF(status = 'failed'), COUNT(*)) AS failure_pct
-FROM `interview_shop_clean.payments`
-WHERE attempted_at >= TIMESTAMP '2025-01-01 00:00:00+00' AND attempted_at < TIMESTAMP '2026-01-01 00:00:00+00'
-GROUP BY month;
-```
-
-**דגשים:** תאריך המרה ל־DATE לפי UTC; אין סינון של שורות failed לפני חישוב המכנה.
-
-<a id="q43"></a>
-
-### שאלה 1.43 — תדירות ביקורים של לקוחות
-
-> בשנת 2025, כמה לקוחות ביצעו ביקור אנושי אחד, כמה ביצעו שניים וכן הלאה? כלול רק לקוחות מזוהים שביקרו לפחות פעם אחת באותה שנה, והצג שורה לכל מספר ביקורים שבוצע בפועל.
-
-**דפוס מרכזי:** אגרגציה על אגרגציה.
-
-**מיומנויות נלוות:** שני קיבוצים, סינון אוכלוסייה.
-
-**שלבי פתרון ומבנה הטבלאות**
-
-| שלב | מה מייצגת שורה | עמודות עיקריות |
-|---|---|---|
-| customer_visits | לקוח | `customer_id`, `visit_count` |
-| פלט | מספר ביקורים | `visit_count`, `customer_count` |
-
-```sql
-WITH customer_visits AS (
-  SELECT customer_id, COUNT(*) AS visit_count
-  FROM `interview_shop_clean.visits`
-  WHERE started_at >= TIMESTAMP '2025-01-01 00:00:00+00' AND started_at < TIMESTAMP '2026-01-01 00:00:00+00' AND is_bot = FALSE AND customer_id IS NOT NULL
-  GROUP BY customer_id
-)
-SELECT visit_count, COUNT(*) AS customer_count
-FROM customer_visits
-GROUP BY visit_count;
-```
-
-**דגשים:** נמנעים מקבוצה מדומה של ביקורים עם מזהה לקוח חסר.
-
-**פתרון חלופי — שאילתת משנה ב־FROM**
-
-```sql
-SELECT visit_count, COUNT(*) AS customer_count
-FROM (
-  SELECT customer_id, COUNT(*) AS visit_count
-  FROM `interview_shop_clean.visits`
-  WHERE started_at >= TIMESTAMP '2025-01-01 00:00:00+00' AND started_at < TIMESTAMP '2026-01-01 00:00:00+00' AND is_bot = FALSE AND customer_id IS NOT NULL
-  GROUP BY customer_id
-) AS customer_visits
-GROUP BY visit_count;
-```
-
-**בחירת כלי:** שאילתת המשנה מספקת שורה אחת ללקוח; ה־CTE נוח להבחנה בין קיבוץ לפי לקוח לבין קיבוץ לפי מספר ביקורים.
-
-<a id="q44"></a>
-
-### שאלה 1.44 — מספר לקוחות ממוצע בחודש
-
-> מהו ממוצע מספר הקונים השונים בחודש בשנת 2025, בקרב חודשים שבהם בוצעה לפחות הזמנה אחת?
-
-**דפוס מרכזי:** אגרגציה על אגרגציה.
-
-**מיומנויות נלוות:** DATE_TRUNC, COUNT DISTINCT, AVG.
-
-**שלבי פתרון ומבנה הטבלאות**
-
-| שלב | מה מייצגת שורה | עמודות עיקריות |
-|---|---|---|
-| monthly_buyers | חודש | `month`, `buyer_count` |
-| פלט | כלל החודשים הפעילים | `avg_monthly_buyers` |
-
-```sql
-WITH monthly_buyers AS (
-  SELECT DATE_TRUNC(order_date, MONTH) AS month,
-    COUNT(DISTINCT customer_id) AS buyer_count
-  FROM `interview_shop_clean.orders`
-  WHERE order_date >= DATE '2025-01-01' AND order_date < DATE '2026-01-01'
-  GROUP BY month
-)
-SELECT AVG(buyer_count) AS avg_monthly_buyers
-FROM monthly_buyers;
-```
-
-**דגשים:** לקוח עשוי להיספר בחודשים שונים; ספירה שנתית חלקי 12 אינה שקולה.
-
-**פתרון חלופי — שאילתת משנה ב־FROM**
-
-```sql
-SELECT AVG(buyer_count) AS avg_monthly_buyers
-FROM (
-  SELECT DATE_TRUNC(order_date, MONTH) AS month,
-    COUNT(DISTINCT customer_id) AS buyer_count
-  FROM `interview_shop_clean.orders`
-  WHERE order_date >= DATE '2025-01-01' AND order_date < DATE '2026-01-01'
-  GROUP BY month
-) AS monthly_buyers;
-```
-
-**בחירת כלי:** שאילתת המשנה מבטאת במפורש את הספירה החודשית שעליה מחושב ממוצע. CTE מקל לזהות את רמת החודש או להוסיף מדדים חודשיים.
-
-<a id="q45"></a>
-
-### שאלה 1.45 — קונים פעילים ובעלי הוצאה גבוהה
-
-> לכל ערוץ גיוס עם קונים בשנת 2025, הצג את מספר הקונים הכולל ואת אחוז הקונים שביצעו לפחות שלוש הזמנות והוציאו במצטבר לפחות 5,000 באותה שנה.
-
-**דפוס מרכזי:** אגרגציה על אגרגציה + מקובצת ומותנית.
-
-**מיומנויות נלוות:** JOIN, COUNT, SUM, SAFE_DIVIDE.
-
-**שלבי פתרון ומבנה הטבלאות**
-
-| שלב | מה מייצגת שורה | עמודות עיקריות |
-|---|---|---|
-| customer_metrics | לקוח | `customer_id`, `channel`, `order_count`, `total_spend` |
-| פלט | ערוץ | `channel`, `buyers`, `qualified_pct` |
-
-```sql
-WITH customer_metrics AS (
-  SELECT o.customer_id, c.channel, COUNT(*) AS order_count,
-    SUM(o.amount) AS total_spend
-  FROM `interview_shop_clean.orders` AS o
-  JOIN `interview_shop_clean.customers` AS c USING (customer_id)
-  WHERE order_date >= DATE '2025-01-01' AND order_date < DATE '2026-01-01'
-  GROUP BY o.customer_id, c.channel
-)
-SELECT channel, COUNT(*) AS buyers,
-  100 * SAFE_DIVIDE(COUNTIF(order_count >= 3 AND total_spend >= 5000), COUNT(*)) AS qualified_pct
-FROM customer_metrics
-GROUP BY channel;
-```
-
-**דגשים:** שני התנאים חלים על אותו לקוח; המכנה כולל את כל הקונים, לא רק מי שעומד בתנאים.
-
-**פתרון חלופי — שאילתת משנה ב־FROM**
-
-```sql
-SELECT channel, COUNT(*) AS buyers,
-  100 * SAFE_DIVIDE(COUNTIF(order_count >= 3 AND total_spend >= 5000), COUNT(*)) AS qualified_pct
-FROM (
-  SELECT o.customer_id, c.channel, COUNT(*) AS order_count,
-    SUM(o.amount) AS total_spend
-  FROM `interview_shop_clean.orders` AS o
-  JOIN `interview_shop_clean.customers` AS c USING (customer_id)
-  WHERE order_date >= DATE '2025-01-01' AND order_date < DATE '2026-01-01'
-  GROUP BY o.customer_id, c.channel
-) AS customer_metrics
-GROUP BY channel;
-```
-
-**בחירת כלי:** שאילתת המשנה מתאימה כאשר מדדי הלקוח משמשים פעם אחת. CTE מקל לקרוא, לבדוק ולהרחיב את מספר ההזמנות, סך ההוצאה והספירה הסופית.
+[לתוכן העניינים](#sections) · [1.46](#q46) · [1.42](#q42) · [1.45](#q45)
 
 <a id="q46"></a>
 
@@ -1872,3 +1838,89 @@ GROUP BY c.channel;
 **בחירת דרך** · החלופה משתמשת בכלל משאלה 21. MAX משחזר את סכום ההזמנה רק משום שמזהה ההזמנה קובע סכום יחיד. SUM(DISTINCT amount) עלול לאחד בטעות הזמנות שונות בסכום זהה. שתי הגרסאות מניחות התאמה ללקוח יחיד.
 
 **בדיקה ידנית** · שתי הזמנות של אותו קונה בסך 2,500 כל אחת, באחת 2 ו־3 יחידות ובשנייה אין פריטים, צריכות לתרום קונה אחד, 5,000 הכנסה ו־5 יחידות. השוו הכנסה לכל ערוץ עם שאלה 18.
+
+**חיזוק במשפחה 4 בלבד** · 1.42 אחרי 4.2, ו־1.45 אחרי 4.22.
+
+<a id="q42"></a>
+
+**חיזוק לבחירה**
+
+### שאלה 1.42 — היקף פעילות תשלומים חודשי
+
+> לכל חודש עם ניסיונות תשלום בשנת 2025, מהו מספר הניסיונות הכולל ומהו אחוז הניסיונות שנכשלו?
+
+**דפוס מרכזי:** אגרגציה מקובצת ומותנית.
+
+**מיומנויות נלוות:** DATE_TRUNC, SAFE_DIVIDE.
+
+**שלבי פתרון ומבנה הטבלאות**
+
+| שלב | מה מייצגת שורה | עמודות עיקריות |
+|---|---|---|
+| מקור | ניסיון תשלום | `attempted_at`, `status` |
+| פלט | חודש | `month`, `attempts`, `failure_pct` |
+
+```sql
+SELECT DATE_TRUNC(DATE(attempted_at), MONTH) AS month,
+  COUNT(*) AS attempts,
+  100 * SAFE_DIVIDE(COUNTIF(status = 'failed'), COUNT(*)) AS failure_pct
+FROM `interview_shop_clean.payments`
+WHERE attempted_at >= TIMESTAMP '2025-01-01 00:00:00+00' AND attempted_at < TIMESTAMP '2026-01-01 00:00:00+00'
+GROUP BY month;
+```
+
+**דגשים:** תאריך המרה ל־DATE לפי UTC; אין סינון של שורות failed לפני חישוב המכנה.
+
+<a id="q45"></a>
+
+**חיזוק לבחירה**
+
+### שאלה 1.45 — קונים פעילים ובעלי הוצאה גבוהה
+
+> לכל ערוץ גיוס עם קונים בשנת 2025, הצג את מספר הקונים הכולל ואת אחוז הקונים שביצעו לפחות שלוש הזמנות והוציאו במצטבר לפחות 5,000 באותה שנה.
+
+**דפוס מרכזי:** אגרגציה על אגרגציה + מקובצת ומותנית.
+
+**מיומנויות נלוות:** JOIN, COUNT, SUM, SAFE_DIVIDE.
+
+**שלבי פתרון ומבנה הטבלאות**
+
+| שלב | מה מייצגת שורה | עמודות עיקריות |
+|---|---|---|
+| customer_metrics | לקוח | `customer_id`, `channel`, `order_count`, `total_spend` |
+| פלט | ערוץ | `channel`, `buyers`, `qualified_pct` |
+
+```sql
+WITH customer_metrics AS (
+  SELECT o.customer_id, c.channel, COUNT(*) AS order_count,
+    SUM(o.amount) AS total_spend
+  FROM `interview_shop_clean.orders` AS o
+  JOIN `interview_shop_clean.customers` AS c USING (customer_id)
+  WHERE order_date >= DATE '2025-01-01' AND order_date < DATE '2026-01-01'
+  GROUP BY o.customer_id, c.channel
+)
+SELECT channel, COUNT(*) AS buyers,
+  100 * SAFE_DIVIDE(COUNTIF(order_count >= 3 AND total_spend >= 5000), COUNT(*)) AS qualified_pct
+FROM customer_metrics
+GROUP BY channel;
+```
+
+**דגשים:** שני התנאים חלים על אותו לקוח; המכנה כולל את כל הקונים, לא רק מי שעומד בתנאים.
+
+**פתרון חלופי — שאילתת משנה ב־FROM**
+
+```sql
+SELECT channel, COUNT(*) AS buyers,
+  100 * SAFE_DIVIDE(COUNTIF(order_count >= 3 AND total_spend >= 5000), COUNT(*)) AS qualified_pct
+FROM (
+  SELECT o.customer_id, c.channel, COUNT(*) AS order_count,
+    SUM(o.amount) AS total_spend
+  FROM `interview_shop_clean.orders` AS o
+  JOIN `interview_shop_clean.customers` AS c USING (customer_id)
+  WHERE order_date >= DATE '2025-01-01' AND order_date < DATE '2026-01-01'
+  GROUP BY o.customer_id, c.channel
+) AS customer_metrics
+GROUP BY channel;
+```
+
+**בחירת כלי:** שאילתת המשנה מתאימה כאשר מדדי הלקוח משמשים פעם אחת. CTE מקל לקרוא, לבדוק ולהרחיב את מספר ההזמנות, סך ההוצאה והספירה הסופית.
