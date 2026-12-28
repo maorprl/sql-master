@@ -4,7 +4,7 @@
 
 **[מסלול הלימוד](LEARNING-PATH.md)** · [סכמה וכללי עבודה](SCHEMA.md) · [ביקורת רוחבית](CROSS-FAMILY-REVIEW.md) · [שיטת הביקורת](PEDAGOGICAL-REVIEW-METHODOLOGY.md)
 
-בשמונה המשפחות 174 שאלות ו־226 פתרונות, מהם 52 חלופות. המסלול המומלץ כולל 95 שאלות ליבה ו־18 שאלות שילוב. 60 שאלות חיזוק זמינות לפי הצורך. למי שסיים עד 1.24, ממשיכים ב[הוצאה שנתית ממוצעת לקונה](family-01-aggregations/QUESTIONS.md#q27).
+בשמונה המשפחות 174 שאלות ו־226 פתרונות, מהם 52 חלופות. המסלול המומלץ כולל 95 שאלות ליבה ו־18 שאלות שילוב. 60 שאלות חיזוק זמינות לפי הצורך. למי שסיים עד 1.27, ממשיכים ב[הוצאה שנתית ממוצעת לקונה](family-01-aggregations/QUESTIONS.md#q28).
 
 ## [שלב 2 — תרגול משולב](stage-2/README.md)
 
@@ -25,20 +25,20 @@
 
 ## מפתח 55 תתי־הפרקים
 
-מספר תת־פרק ומזהה שאלה הם שני סימונים נפרדים. לדוגמה, תת־פרק 1.6 מתחיל בשאלה 1.25. לתרגול בלי רמזים פתחו את השאלות. לעיון לפי מיומנות פתחו את הפתרונות.
+מספר תת־פרק ומזהה שאלה הם שני סימונים נפרדים. לדוגמה, תת־פרק 1.6 מתחיל בשאלה 1.28. לתרגול בלי רמזים פתחו את השאלות. לעיון לפי מיומנות פתחו את הפתרונות.
 
 ### משפחה 1 — אגרגציות
 
-- **1.1** · [אגרגציות בסיסיות](family-01-aggregations/SOLUTIONS.md#section-1-1) · [שאלות 1, 2, 3, 39](family-01-aggregations/QUESTIONS.md#section-1-1)
-- **1.2** · [אגרגציות מקובצות](family-01-aggregations/SOLUTIONS.md#section-1-2) · [שאלות 4, 5, 26, 6, 7](family-01-aggregations/QUESTIONS.md#section-1-2)
-- **1.3** · [סינון רשומות וקבוצות](family-01-aggregations/SOLUTIONS.md#section-1-3) · [שאלות 8, 9, 41](family-01-aggregations/QUESTIONS.md#section-1-3)
-- **1.4** · [אגרגציות מותנות](family-01-aggregations/SOLUTIONS.md#section-1-4) · [שאלות 10, 11, 12, 13, 14, 15, 16, 17](family-01-aggregations/QUESTIONS.md#section-1-4)
-- **1.5** · [אגרגציות וחיבור טבלאות](family-01-aggregations/SOLUTIONS.md#section-1-5) · [שאלות 18, 19, 20, 21, 22, 23, 24](family-01-aggregations/QUESTIONS.md#section-1-5)
-- **1.6** · [אגרגציה על אגרגציה עם תוצאה כללית](family-01-aggregations/SOLUTIONS.md#section-1-6) · [שאלות 27, 25, 40, 30, 44](family-01-aggregations/QUESTIONS.md#section-1-6)
-- **1.7** · [אגרגציה על אגרגציה עם קיבוץ נוסף](family-01-aggregations/SOLUTIONS.md#section-1-7) · [שאלות 47, 28, 43, 29, 31, 32](family-01-aggregations/QUESTIONS.md#section-1-7)
-- **1.8** · [אגרגציה מקדימה לפני חיבור](family-01-aggregations/SOLUTIONS.md#section-1-8) · [שאלות 33, 38, 34](family-01-aggregations/QUESTIONS.md#section-1-8)
-- **1.9** · [שילוב חישובים בלתי תלויים](family-01-aggregations/SOLUTIONS.md#section-1-9) · [שאלות 35, 36, 37](family-01-aggregations/QUESTIONS.md#section-1-9)
-- **1.10** · [תרגול מסכם והפניות למשפחה 4](family-01-aggregations/SOLUTIONS.md#section-1-10) · [שאלות 46, 42, 45](family-01-aggregations/QUESTIONS.md#section-1-10)
+- **1.1** · [אגרגציות בסיסיות](family-01-aggregations/SOLUTIONS.md#section-1-1) · [שאלות 1, 2, 3, 4](family-01-aggregations/QUESTIONS.md#section-1-1)
+- **1.2** · [אגרגציות מקובצות](family-01-aggregations/SOLUTIONS.md#section-1-2) · [שאלות 5, 6, 7, 8, 9](family-01-aggregations/QUESTIONS.md#section-1-2)
+- **1.3** · [סינון רשומות וקבוצות](family-01-aggregations/SOLUTIONS.md#section-1-3) · [שאלות 10, 11, 12](family-01-aggregations/QUESTIONS.md#section-1-3)
+- **1.4** · [אגרגציות מותנות](family-01-aggregations/SOLUTIONS.md#section-1-4) · [שאלות 13, 14, 15, 16, 17, 18, 19, 20](family-01-aggregations/QUESTIONS.md#section-1-4)
+- **1.5** · [אגרגציות וחיבור טבלאות](family-01-aggregations/SOLUTIONS.md#section-1-5) · [שאלות 21, 22, 23, 24, 25, 26, 27](family-01-aggregations/QUESTIONS.md#section-1-5)
+- **1.6** · [אגרגציה על אגרגציה עם תוצאה כללית](family-01-aggregations/SOLUTIONS.md#section-1-6) · [שאלות 28, 29, 30, 31, 32](family-01-aggregations/QUESTIONS.md#section-1-6)
+- **1.7** · [אגרגציה על אגרגציה עם קיבוץ נוסף](family-01-aggregations/SOLUTIONS.md#section-1-7) · [שאלות 33, 34, 35, 36, 37, 38](family-01-aggregations/QUESTIONS.md#section-1-7)
+- **1.8** · [אגרגציה מקדימה לפני חיבור](family-01-aggregations/SOLUTIONS.md#section-1-8) · [שאלות 39, 40, 41](family-01-aggregations/QUESTIONS.md#section-1-8)
+- **1.9** · [שילוב חישובים בלתי תלויים](family-01-aggregations/SOLUTIONS.md#section-1-9) · [שאלות 42, 43, 44](family-01-aggregations/QUESTIONS.md#section-1-9)
+- **1.10** · [תרגול מסכם והפניות למשפחה 4](family-01-aggregations/SOLUTIONS.md#section-1-10) · [שאלות 45, 46, 47](family-01-aggregations/QUESTIONS.md#section-1-10)
 
 ### משפחה 2 — השוואה והצמדה של מדדים ברמות פירוט שונות
 
@@ -112,6 +112,6 @@
 2. כתבו פתרון עצמאי. רק אחריו פתחו את אותו מזהה במסמך הפתרונות ובדקו את ההנחות ואת החלופות.
 3. אם ההחלטה עדיין קשה, בחרו תרגיל חיזוק לפי המיפוי הרוחבי. לתרגול מעורב השתמשו בקישורים הממוספרים במסלול.
 
-המזהה מורכב ממספר משפחה וממספר מקומי. לדוגמה, 1.25 היא תמיד ״קונים חוזרים״. מספרים מקומיים בלי קידומת מתייחסים למשפחה הנוכחית. היסטוריית Git שומרת גרסאות קודמות.
+המספור מורכב ממספר משפחה וממספר מקומי לפי סדר ההקניה. היסטוריית Git שומרת גרסאות קודמות.
 
 התרגילים נועדו ללמידה. בדיקות SQL נעשו על נתונים סינתטיים לאחר המרה ל־DuckDB. לא בוצעה הרצה ישירה ב־BigQuery.

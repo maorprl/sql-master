@@ -2,13 +2,13 @@
 
 [ראשי](README.md) · [סכמה](SCHEMA.md) · [מפת מיומנויות ותלויות](CROSS-FAMILY-REVIEW.md)
 
-113 שאלות במסלול המשפחות. ליבה מלמדת החלטה או כלי, שילוב בודק בחירה עצמאית וחיזוק זמין לפי הצורך. המסלול הוא המלצה פדגוגית. לאחר 1.24 נשארות 96 שאלות במסלול, בהנחה שהחומר הקודם מובן.
+113 שאלות במסלול המשפחות. ליבה מלמדת החלטה או כלי, שילוב בודק בחירה עצמאית וחיזוק זמין לפי הצורך. המסלול הוא המלצה פדגוגית. לאחר 1.27 נשארות 96 שאלות במסלול, בהנחה שהחומר הקודם מובן.
 
 עמודת המזהה פותחת את השאלה עצמה. עמודת תת־הפרק פותחת את קבוצת השאלות שלה.
 
 אחרי המשפחות עברו ל[שלב 2 — תרגול משולב](stage-2/README.md). 18 שאלות הן חזרה ורק שבע נוספות למניין.
 
-אחרי 1.24 המשיכו ל־[1.27](family-01-aggregations/QUESTIONS.md#q27). אם טרם פתרתם את [1.26](family-01-aggregations/QUESTIONS.md#q26), השלימו אותה לצד 1.5. במשפחה 4 אפשר לתרגל את [1.42](family-01-aggregations/QUESTIONS.md#q42) אחרי 4.2 ואת [1.45](family-01-aggregations/QUESTIONS.md#q45) אחרי 4.22.
+אחרי 1.27 המשיכו ל־[1.28](family-01-aggregations/QUESTIONS.md#q28). אם טרם פתרתם את [1.7](family-01-aggregations/QUESTIONS.md#q7), השלימו אותה לצד 1.6. במשפחה 4 אפשר לתרגל את [1.46](family-01-aggregations/QUESTIONS.md#q46) אחרי 4.2 ואת [1.47](family-01-aggregations/QUESTIONS.md#q47) אחרי 4.22.
 
 ## סדר התרגול
 
@@ -17,37 +17,37 @@
 | 1 | [1.1](family-01-aggregations/QUESTIONS.md#q1) | היקף הזמנות | [1.1](family-01-aggregations/QUESTIONS.md#section-1-1) | ליבה | [1.1](family-01-aggregations/SOLUTIONS.md#q1) |
 | 2 | [1.2](family-01-aggregations/QUESTIONS.md#q2) | הכנסה שנתית ושווי הזמנה ממוצע | [1.1](family-01-aggregations/QUESTIONS.md#section-1-1) | ליבה | [1.2](family-01-aggregations/SOLUTIONS.md#q2) |
 | 3 | [1.3](family-01-aggregations/QUESTIONS.md#q3) | מספר קונים | [1.1](family-01-aggregations/QUESTIONS.md#section-1-1) | ליבה | [1.3](family-01-aggregations/SOLUTIONS.md#q3) |
-| 4 | [1.4](family-01-aggregations/QUESTIONS.md#q4) | פעילות לקוחות | [1.2](family-01-aggregations/QUESTIONS.md#section-1-2) | ליבה | [1.4](family-01-aggregations/SOLUTIONS.md#q4) |
-| 5 | [1.5](family-01-aggregations/QUESTIONS.md#q5) | הכנסות חודשיות | [1.2](family-01-aggregations/QUESTIONS.md#section-1-2) | ליבה | [1.5](family-01-aggregations/SOLUTIONS.md#q5) |
-| 6 | [1.26](family-01-aggregations/QUESTIONS.md#q26) | פעילות חודשית לפי לקוח | [1.2](family-01-aggregations/QUESTIONS.md#section-1-2) | ליבה | [1.26](family-01-aggregations/SOLUTIONS.md#q26) |
-| 7 | [1.8](family-01-aggregations/QUESTIONS.md#q8) | רשימת קונים חוזרים | [1.3](family-01-aggregations/QUESTIONS.md#section-1-3) | ליבה | [1.8](family-01-aggregations/SOLUTIONS.md#q8) |
-| 8 | [1.10](family-01-aggregations/QUESTIONS.md#q10) | התפלגות סכומי הזמנות | [1.4](family-01-aggregations/QUESTIONS.md#section-1-4) | ליבה | [1.10](family-01-aggregations/SOLUTIONS.md#q10) |
-| 9 | [1.11](family-01-aggregations/QUESTIONS.md#q11) | קונים לפי סכום הזמנה | [1.4](family-01-aggregations/QUESTIONS.md#section-1-4) | ליבה | [1.11](family-01-aggregations/SOLUTIONS.md#q11) |
-| 10 | [1.12](family-01-aggregations/QUESTIONS.md#q12) | הכנסות לפי סכום הזמנה | [1.4](family-01-aggregations/QUESTIONS.md#section-1-4) | ליבה | [1.12](family-01-aggregations/SOLUTIONS.md#q12) |
-| 11 | [1.13](family-01-aggregations/QUESTIONS.md#q13) | שווי לפי מדרגת הזמנה | [1.4](family-01-aggregations/QUESTIONS.md#section-1-4) | ליבה | [1.13](family-01-aggregations/SOLUTIONS.md#q13) |
-| 12 | [1.17](family-01-aggregations/QUESTIONS.md#q17) | קונים עם הזמנות גדולות | [1.4](family-01-aggregations/QUESTIONS.md#section-1-4) | שילוב | [1.17](family-01-aggregations/SOLUTIONS.md#q17) |
-| 13 | [1.18](family-01-aggregations/QUESTIONS.md#q18) | הכנסה לפי ערוץ | [1.5](family-01-aggregations/QUESTIONS.md#section-1-5) | ליבה | [1.18](family-01-aggregations/SOLUTIONS.md#q18) |
-| 14 | [1.19](family-01-aggregations/QUESTIONS.md#q19) | יחידות שנרכשו לפי לקוח | [1.5](family-01-aggregations/QUESTIONS.md#section-1-5) | ליבה | [1.19](family-01-aggregations/SOLUTIONS.md#q19) |
-| 15 | [1.20](family-01-aggregations/QUESTIONS.md#q20) | מספר הזמנות המכילות פריטים | [1.5](family-01-aggregations/QUESTIONS.md#section-1-5) | ליבה | [1.20](family-01-aggregations/SOLUTIONS.md#q20) |
-| 16 | [1.21](family-01-aggregations/QUESTIONS.md#q21) | סכום הזמנה וכמות יחידות | [1.5](family-01-aggregations/QUESTIONS.md#section-1-5) | ליבה | [1.21](family-01-aggregations/SOLUTIONS.md#q21) |
-| 17 | [1.24](family-01-aggregations/QUESTIONS.md#q24) | הזמנות לפי מחיר יחידה | [1.5](family-01-aggregations/QUESTIONS.md#section-1-5) | ליבה | [1.24](family-01-aggregations/SOLUTIONS.md#q24) |
-| 18 | [1.27](family-01-aggregations/QUESTIONS.md#q27) | הוצאה שנתית ממוצעת לקונה | [1.6](family-01-aggregations/QUESTIONS.md#section-1-6) | ליבה | [1.27](family-01-aggregations/SOLUTIONS.md#q27) |
-| 19 | [1.25](family-01-aggregations/QUESTIONS.md#q25) | קונים חוזרים | [1.6](family-01-aggregations/QUESTIONS.md#section-1-6) | ליבה | [1.25](family-01-aggregations/SOLUTIONS.md#q25) |
-| 20 | [1.30](family-01-aggregations/QUESTIONS.md#q30) | פילוח קונים לפי הוצאה | [1.6](family-01-aggregations/QUESTIONS.md#section-1-6) | ליבה | [1.30](family-01-aggregations/SOLUTIONS.md#q30) |
-| 21 | [1.44](family-01-aggregations/QUESTIONS.md#q44) | מספר לקוחות ממוצע בחודש | [1.6](family-01-aggregations/QUESTIONS.md#section-1-6) | ליבה | [1.44](family-01-aggregations/SOLUTIONS.md#q44) |
-| 22 | [1.47](family-01-aggregations/QUESTIONS.md#q47) | קונים לפי מספר הזמנות מתוך סיכום נתון | [1.7](family-01-aggregations/QUESTIONS.md#section-1-7) | ליבה | [1.47](family-01-aggregations/SOLUTIONS.md#q47) |
-| 23 | [1.28](family-01-aggregations/QUESTIONS.md#q28) | התפלגות תדירות רכישה | [1.7](family-01-aggregations/QUESTIONS.md#section-1-7) | ליבה | [1.28](family-01-aggregations/SOLUTIONS.md#q28) |
-| 24 | [1.43](family-01-aggregations/QUESTIONS.md#q43) | תדירות ביקורים של לקוחות | [1.7](family-01-aggregations/QUESTIONS.md#section-1-7) | ליבה | [1.43](family-01-aggregations/SOLUTIONS.md#q43) |
-| 25 | [1.29](family-01-aggregations/QUESTIONS.md#q29) | התפלגות קונים לפי מדרגת הוצאה | [1.7](family-01-aggregations/QUESTIONS.md#section-1-7) | ליבה | [1.29](family-01-aggregations/SOLUTIONS.md#q29) |
-| 26 | [1.31](family-01-aggregations/QUESTIONS.md#q31) | הוצאה ממוצעת לקונה לפי ערוץ | [1.7](family-01-aggregations/QUESTIONS.md#section-1-7) | ליבה | [1.31](family-01-aggregations/SOLUTIONS.md#q31) |
-| 27 | [1.32](family-01-aggregations/QUESTIONS.md#q32) | מדרגות הוצאה לפי ערוץ | [1.7](family-01-aggregations/QUESTIONS.md#section-1-7) | ליבה | [1.32](family-01-aggregations/SOLUTIONS.md#q32) |
-| 28 | [1.33](family-01-aggregations/QUESTIONS.md#q33) | הכנסות ויחידות לפי לקוח | [1.8](family-01-aggregations/QUESTIONS.md#section-1-8) | ליבה | [1.33](family-01-aggregations/SOLUTIONS.md#q33) |
-| 29 | [1.38](family-01-aggregations/QUESTIONS.md#q38) | הזמנות מרובות יחידות והכנסותיהן | [1.8](family-01-aggregations/QUESTIONS.md#section-1-8) | ליבה | [1.38](family-01-aggregations/SOLUTIONS.md#q38) |
-| 30 | [1.34](family-01-aggregations/QUESTIONS.md#q34) | הוצאה על הזמנות עם פריטים יקרים | [1.8](family-01-aggregations/QUESTIONS.md#section-1-8) | ליבה | [1.34](family-01-aggregations/SOLUTIONS.md#q34) |
-| 31 | [1.35](family-01-aggregations/QUESTIONS.md#q35) | יחידות וניסיונות תשלום להזמנה | [1.9](family-01-aggregations/QUESTIONS.md#section-1-9) | ליבה | [1.35](family-01-aggregations/SOLUTIONS.md#q35) |
-| 32 | [1.36](family-01-aggregations/QUESTIONS.md#q36) | יחידות ותוצאות תשלום להזמנה | [1.9](family-01-aggregations/QUESTIONS.md#section-1-9) | ליבה | [1.36](family-01-aggregations/SOLUTIONS.md#q36) |
-| 33 | [1.37](family-01-aggregations/QUESTIONS.md#q37) | הוצאה שנתית וניסיונות תשלום כושלים | [1.9](family-01-aggregations/QUESTIONS.md#section-1-9) | שילוב | [1.37](family-01-aggregations/SOLUTIONS.md#q37) |
-| 34 | [1.46](family-01-aggregations/QUESTIONS.md#q46) | פעילות קונים והיקף מכירות לפי ערוץ | [1.10](family-01-aggregations/QUESTIONS.md#section-1-10) | שילוב | [1.46](family-01-aggregations/SOLUTIONS.md#q46) |
+| 4 | [1.5](family-01-aggregations/QUESTIONS.md#q5) | פעילות לקוחות | [1.2](family-01-aggregations/QUESTIONS.md#section-1-2) | ליבה | [1.5](family-01-aggregations/SOLUTIONS.md#q5) |
+| 5 | [1.6](family-01-aggregations/QUESTIONS.md#q6) | הכנסות חודשיות | [1.2](family-01-aggregations/QUESTIONS.md#section-1-2) | ליבה | [1.6](family-01-aggregations/SOLUTIONS.md#q6) |
+| 6 | [1.7](family-01-aggregations/QUESTIONS.md#q7) | פעילות חודשית לפי לקוח | [1.2](family-01-aggregations/QUESTIONS.md#section-1-2) | ליבה | [1.7](family-01-aggregations/SOLUTIONS.md#q7) |
+| 7 | [1.10](family-01-aggregations/QUESTIONS.md#q10) | רשימת קונים חוזרים | [1.3](family-01-aggregations/QUESTIONS.md#section-1-3) | ליבה | [1.10](family-01-aggregations/SOLUTIONS.md#q10) |
+| 8 | [1.13](family-01-aggregations/QUESTIONS.md#q13) | התפלגות סכומי הזמנות | [1.4](family-01-aggregations/QUESTIONS.md#section-1-4) | ליבה | [1.13](family-01-aggregations/SOLUTIONS.md#q13) |
+| 9 | [1.14](family-01-aggregations/QUESTIONS.md#q14) | קונים לפי סכום הזמנה | [1.4](family-01-aggregations/QUESTIONS.md#section-1-4) | ליבה | [1.14](family-01-aggregations/SOLUTIONS.md#q14) |
+| 10 | [1.15](family-01-aggregations/QUESTIONS.md#q15) | הכנסות לפי סכום הזמנה | [1.4](family-01-aggregations/QUESTIONS.md#section-1-4) | ליבה | [1.15](family-01-aggregations/SOLUTIONS.md#q15) |
+| 11 | [1.16](family-01-aggregations/QUESTIONS.md#q16) | שווי לפי מדרגת הזמנה | [1.4](family-01-aggregations/QUESTIONS.md#section-1-4) | ליבה | [1.16](family-01-aggregations/SOLUTIONS.md#q16) |
+| 12 | [1.20](family-01-aggregations/QUESTIONS.md#q20) | קונים עם הזמנות גדולות | [1.4](family-01-aggregations/QUESTIONS.md#section-1-4) | שילוב | [1.20](family-01-aggregations/SOLUTIONS.md#q20) |
+| 13 | [1.21](family-01-aggregations/QUESTIONS.md#q21) | הכנסה לפי ערוץ | [1.5](family-01-aggregations/QUESTIONS.md#section-1-5) | ליבה | [1.21](family-01-aggregations/SOLUTIONS.md#q21) |
+| 14 | [1.22](family-01-aggregations/QUESTIONS.md#q22) | יחידות שנרכשו לפי לקוח | [1.5](family-01-aggregations/QUESTIONS.md#section-1-5) | ליבה | [1.22](family-01-aggregations/SOLUTIONS.md#q22) |
+| 15 | [1.23](family-01-aggregations/QUESTIONS.md#q23) | מספר הזמנות המכילות פריטים | [1.5](family-01-aggregations/QUESTIONS.md#section-1-5) | ליבה | [1.23](family-01-aggregations/SOLUTIONS.md#q23) |
+| 16 | [1.24](family-01-aggregations/QUESTIONS.md#q24) | סכום הזמנה וכמות יחידות | [1.5](family-01-aggregations/QUESTIONS.md#section-1-5) | ליבה | [1.24](family-01-aggregations/SOLUTIONS.md#q24) |
+| 17 | [1.27](family-01-aggregations/QUESTIONS.md#q27) | הזמנות לפי מחיר יחידה | [1.5](family-01-aggregations/QUESTIONS.md#section-1-5) | ליבה | [1.27](family-01-aggregations/SOLUTIONS.md#q27) |
+| 18 | [1.28](family-01-aggregations/QUESTIONS.md#q28) | הוצאה שנתית ממוצעת לקונה | [1.6](family-01-aggregations/QUESTIONS.md#section-1-6) | ליבה | [1.28](family-01-aggregations/SOLUTIONS.md#q28) |
+| 19 | [1.29](family-01-aggregations/QUESTIONS.md#q29) | קונים חוזרים | [1.6](family-01-aggregations/QUESTIONS.md#section-1-6) | ליבה | [1.29](family-01-aggregations/SOLUTIONS.md#q29) |
+| 20 | [1.31](family-01-aggregations/QUESTIONS.md#q31) | פילוח קונים לפי הוצאה | [1.6](family-01-aggregations/QUESTIONS.md#section-1-6) | ליבה | [1.31](family-01-aggregations/SOLUTIONS.md#q31) |
+| 21 | [1.32](family-01-aggregations/QUESTIONS.md#q32) | מספר לקוחות ממוצע בחודש | [1.6](family-01-aggregations/QUESTIONS.md#section-1-6) | ליבה | [1.32](family-01-aggregations/SOLUTIONS.md#q32) |
+| 22 | [1.33](family-01-aggregations/QUESTIONS.md#q33) | קונים לפי מספר הזמנות מתוך סיכום נתון | [1.7](family-01-aggregations/QUESTIONS.md#section-1-7) | ליבה | [1.33](family-01-aggregations/SOLUTIONS.md#q33) |
+| 23 | [1.34](family-01-aggregations/QUESTIONS.md#q34) | התפלגות תדירות רכישה | [1.7](family-01-aggregations/QUESTIONS.md#section-1-7) | ליבה | [1.34](family-01-aggregations/SOLUTIONS.md#q34) |
+| 24 | [1.35](family-01-aggregations/QUESTIONS.md#q35) | תדירות ביקורים של לקוחות | [1.7](family-01-aggregations/QUESTIONS.md#section-1-7) | ליבה | [1.35](family-01-aggregations/SOLUTIONS.md#q35) |
+| 25 | [1.36](family-01-aggregations/QUESTIONS.md#q36) | התפלגות קונים לפי מדרגת הוצאה | [1.7](family-01-aggregations/QUESTIONS.md#section-1-7) | ליבה | [1.36](family-01-aggregations/SOLUTIONS.md#q36) |
+| 26 | [1.37](family-01-aggregations/QUESTIONS.md#q37) | הוצאה ממוצעת לקונה לפי ערוץ | [1.7](family-01-aggregations/QUESTIONS.md#section-1-7) | ליבה | [1.37](family-01-aggregations/SOLUTIONS.md#q37) |
+| 27 | [1.38](family-01-aggregations/QUESTIONS.md#q38) | מדרגות הוצאה לפי ערוץ | [1.7](family-01-aggregations/QUESTIONS.md#section-1-7) | ליבה | [1.38](family-01-aggregations/SOLUTIONS.md#q38) |
+| 28 | [1.39](family-01-aggregations/QUESTIONS.md#q39) | הכנסות ויחידות לפי לקוח | [1.8](family-01-aggregations/QUESTIONS.md#section-1-8) | ליבה | [1.39](family-01-aggregations/SOLUTIONS.md#q39) |
+| 29 | [1.40](family-01-aggregations/QUESTIONS.md#q40) | הזמנות מרובות יחידות והכנסותיהן | [1.8](family-01-aggregations/QUESTIONS.md#section-1-8) | ליבה | [1.40](family-01-aggregations/SOLUTIONS.md#q40) |
+| 30 | [1.41](family-01-aggregations/QUESTIONS.md#q41) | הוצאה על הזמנות עם פריטים יקרים | [1.8](family-01-aggregations/QUESTIONS.md#section-1-8) | ליבה | [1.41](family-01-aggregations/SOLUTIONS.md#q41) |
+| 31 | [1.42](family-01-aggregations/QUESTIONS.md#q42) | יחידות וניסיונות תשלום להזמנה | [1.9](family-01-aggregations/QUESTIONS.md#section-1-9) | ליבה | [1.42](family-01-aggregations/SOLUTIONS.md#q42) |
+| 32 | [1.43](family-01-aggregations/QUESTIONS.md#q43) | יחידות ותוצאות תשלום להזמנה | [1.9](family-01-aggregations/QUESTIONS.md#section-1-9) | ליבה | [1.43](family-01-aggregations/SOLUTIONS.md#q43) |
+| 33 | [1.44](family-01-aggregations/QUESTIONS.md#q44) | הוצאה שנתית וניסיונות תשלום כושלים | [1.9](family-01-aggregations/QUESTIONS.md#section-1-9) | שילוב | [1.44](family-01-aggregations/SOLUTIONS.md#q44) |
+| 34 | [1.45](family-01-aggregations/QUESTIONS.md#q45) | פעילות קונים והיקף מכירות לפי ערוץ | [1.10](family-01-aggregations/QUESTIONS.md#section-1-10) | שילוב | [1.45](family-01-aggregations/SOLUTIONS.md#q45) |
 | 35 | [2.1](family-02-reference-metrics/QUESTIONS.md#q1) | הזמנות חריגות בגודלן | [2.1](family-02-reference-metrics/QUESTIONS.md#section-2-1) | ליבה | [2.1](family-02-reference-metrics/SOLUTIONS.md#q1) |
 | 36 | [2.3](family-02-reference-metrics/QUESTIONS.md#q3) | ממוצע הזמנה לקונה | [2.1](family-02-reference-metrics/QUESTIONS.md#section-2-1) | ליבה | [2.3](family-02-reference-metrics/SOLUTIONS.md#q3) |
 | 37 | [2.4](family-02-reference-metrics/QUESTIONS.md#q4) | רף מהשנה הקודמת | [2.2](family-02-reference-metrics/QUESTIONS.md#section-2-2) | ליבה | [2.4](family-02-reference-metrics/SOLUTIONS.md#q4) |
@@ -134,7 +134,7 @@
 
 **אגרגציות**
 
-[1.39](family-01-aggregations/QUESTIONS.md#q39) · [1.6](family-01-aggregations/QUESTIONS.md#q6) · [1.7](family-01-aggregations/QUESTIONS.md#q7) · [1.9](family-01-aggregations/QUESTIONS.md#q9) · [1.41](family-01-aggregations/QUESTIONS.md#q41) · [1.14](family-01-aggregations/QUESTIONS.md#q14) · [1.15](family-01-aggregations/QUESTIONS.md#q15) · [1.16](family-01-aggregations/QUESTIONS.md#q16) · [1.22](family-01-aggregations/QUESTIONS.md#q22) · [1.23](family-01-aggregations/QUESTIONS.md#q23) · [1.40](family-01-aggregations/QUESTIONS.md#q40) · [1.42](family-01-aggregations/QUESTIONS.md#q42) · [1.45](family-01-aggregations/QUESTIONS.md#q45)
+[1.5](family-01-aggregations/QUESTIONS.md#q4) · [1.10](family-01-aggregations/QUESTIONS.md#q8) · [1.11](family-01-aggregations/QUESTIONS.md#q9) · [1.14](family-01-aggregations/QUESTIONS.md#q11) · [1.15](family-01-aggregations/QUESTIONS.md#q12) · [1.20](family-01-aggregations/QUESTIONS.md#q17) · [1.21](family-01-aggregations/QUESTIONS.md#q18) · [1.22](family-01-aggregations/QUESTIONS.md#q19) · [1.29](family-01-aggregations/QUESTIONS.md#q25) · [1.7](family-01-aggregations/QUESTIONS.md#q26) · [1.31](family-01-aggregations/QUESTIONS.md#q30) · [1.45](family-01-aggregations/QUESTIONS.md#q46) · [1.33](family-01-aggregations/QUESTIONS.md#q47)
 
 **השוואה והצמדת מדדים ברמות פירוט שונות**
 
@@ -168,4 +168,4 @@
 
 לרצף מדורג כולל ההשלמות פתחו את [שלב 2](stage-2/README.md). לרענון בסדר מעורב ולניסיון עצמאי, פתחו כל קישור בלי לעיין קודם בפתרון.
 
-[3.21](family-03-existence/QUESTIONS.md#q21) · [2.26](family-02-reference-metrics/QUESTIONS.md#q26) · [5.24](family-05-ranking/QUESTIONS.md#q24) · [1.17](family-01-aggregations/QUESTIONS.md#q17) · [3.19](family-03-existence/QUESTIONS.md#q19) · [1.37](family-01-aggregations/QUESTIONS.md#q37) · [4.13](family-04-ratios/QUESTIONS.md#q13) · [4.22](family-04-ratios/QUESTIONS.md#q22) · [1.46](family-01-aggregations/QUESTIONS.md#q46) · [5.16](family-05-ranking/QUESTIONS.md#q16) · [2.20](family-02-reference-metrics/QUESTIONS.md#q20) · [2.13](family-02-reference-metrics/QUESTIONS.md#q13) · [6.9](family-06-population/QUESTIONS.md#q9) · [7.9](family-07-event-sequences/QUESTIONS.md#q9) · [8.9](family-08-time-series/QUESTIONS.md#q9) · [6.10](family-06-population/QUESTIONS.md#q10) · [7.10](family-07-event-sequences/QUESTIONS.md#q10) · [8.10](family-08-time-series/QUESTIONS.md#q10)
+[3.21](family-03-existence/QUESTIONS.md#q21) · [2.26](family-02-reference-metrics/QUESTIONS.md#q26) · [5.24](family-05-ranking/QUESTIONS.md#q24) · [1.23](family-01-aggregations/QUESTIONS.md#q20) · [3.19](family-03-existence/QUESTIONS.md#q19) · [1.32](family-01-aggregations/QUESTIONS.md#q44) · [4.13](family-04-ratios/QUESTIONS.md#q13) · [4.22](family-04-ratios/QUESTIONS.md#q22) · [1.47](family-01-aggregations/QUESTIONS.md#q45) · [5.16](family-05-ranking/QUESTIONS.md#q16) · [2.20](family-02-reference-metrics/QUESTIONS.md#q20) · [2.13](family-02-reference-metrics/QUESTIONS.md#q13) · [6.9](family-06-population/QUESTIONS.md#q9) · [7.9](family-07-event-sequences/QUESTIONS.md#q9) · [8.9](family-08-time-series/QUESTIONS.md#q9) · [6.10](family-06-population/QUESTIONS.md#q10) · [7.10](family-07-event-sequences/QUESTIONS.md#q10) · [8.10](family-08-time-series/QUESTIONS.md#q10)
