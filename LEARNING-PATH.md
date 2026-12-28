@@ -2,7 +2,7 @@
 
 [ראשי](README.md) · [סכמה](SCHEMA.md) · [מפת מיומנויות ותלויות](CROSS-FAMILY-REVIEW.md)
 
-80 שאלות במסלול המלא. ליבה מלמדת החלטה או כלי, שילוב בודק בחירה עצמאית וחיזוק זמין לפי הצורך. המסלול הוא המלצה פדגוגית. לאחר 1.24 נשארות 64 שאלות במסלול, בהנחה שהחומר הקודם מובן.
+104 שאלות במסלול המלא. ליבה מלמדת החלטה או כלי, שילוב בודק בחירה עצמאית וחיזוק זמין לפי הצורך. המסלול הוא המלצה פדגוגית. לאחר 1.24 נשארות 88 שאלות במסלול, בהנחה שהחומר הקודם מובן.
 
 עמודת המזהה פותחת את השאלה עצמה. עמודת תת־הפרק פותחת את קבוצת השאלות שלה.
 
@@ -90,6 +90,30 @@
 | 78 | [5.19](family-05-ranking/QUESTIONS.md#q19) | שיעור הקונים עד כל סכום | [5.6](family-05-ranking/QUESTIONS.md#section-5-6) | ליבה | [5.19](family-05-ranking/SOLUTIONS.md#q19) |
 | 79 | [5.21](family-05-ranking/QUESTIONS.md#q21) | ניסיון התשלום המייצג | [5.7](family-05-ranking/QUESTIONS.md#section-5-7) | ליבה | [5.21](family-05-ranking/SOLUTIONS.md#q21) |
 | 80 | [5.24](family-05-ranking/QUESTIONS.md#q24) | הזמנה אחרונה שלא שולמה בהצלחה | [5.8](family-05-ranking/QUESTIONS.md#section-5-8) | שילוב | [5.24](family-05-ranking/SOLUTIONS.md#q24) |
+| 81 | [6.1](family-06-population/QUESTIONS.md#q1) | פעילות שנתית לכל לקוח | [6.1](family-06-population/QUESTIONS.md#section-6-1) | ליבה | [6.1](family-06-population/SOLUTIONS.md#q1) |
+| 82 | [6.2](family-06-population/QUESTIONS.md#q2) | שווי הזמנה בקרב לקוחות רשומים | [6.1](family-06-population/QUESTIONS.md#section-6-1) | ליבה | [6.2](family-06-population/SOLUTIONS.md#q2) |
+| 83 | [6.3](family-06-population/QUESTIONS.md#q3) | לקוחות ללא רכישה מול לקוחות קונים | [6.2](family-06-population/QUESTIONS.md#section-6-2) | ליבה | [6.3](family-06-population/SOLUTIONS.md#q3) |
+| 84 | [6.5](family-06-population/QUESTIONS.md#q5) | דוח הכנסה חודשי מלא | [6.3](family-06-population/QUESTIONS.md#section-6-3) | ליבה | [6.5](family-06-population/SOLUTIONS.md#q5) |
+| 85 | [6.6](family-06-population/QUESTIONS.md#q6) | כל ערוץ בכל חודש | [6.3](family-06-population/QUESTIONS.md#section-6-3) | ליבה | [6.6](family-06-population/SOLUTIONS.md#q6) |
+| 86 | [6.7](family-06-population/QUESTIONS.md#q7) | חודשי פעילות אפשריים | [6.4](family-06-population/QUESTIONS.md#section-6-4) | ליבה | [6.7](family-06-population/SOLUTIONS.md#q7) |
+| 87 | [6.9](family-06-population/QUESTIONS.md#q9) | המרה בכל ערוץ וחודש | [6.5](family-06-population/QUESTIONS.md#section-6-5) | שילוב | [6.9](family-06-population/SOLUTIONS.md#q9) |
+| 88 | [6.10](family-06-population/QUESTIONS.md#q10) | קניות ותקלות בחודש | [6.5](family-06-population/QUESTIONS.md#section-6-5) | שילוב | [6.10](family-06-population/SOLUTIONS.md#q10) |
+| 89 | [7.1](family-07-event-sequences/QUESTIONS.md#q1) | מחיר הקנייה הקודמת | [7.1](family-07-event-sequences/QUESTIONS.md#section-7-1) | ליבה | [7.1](family-07-event-sequences/SOLUTIONS.md#q1) |
+| 90 | [7.2](family-07-event-sequences/QUESTIONS.md#q2) | ימים עד הרכישה הבאה | [7.1](family-07-event-sequences/QUESTIONS.md#section-7-1) | ליבה | [7.2](family-07-event-sequences/SOLUTIONS.md#q2) |
+| 91 | [7.3](family-07-event-sequences/QUESTIONS.md#q3) | קנייה קודמת מעבר לגבול השנה | [7.2](family-07-event-sequences/QUESTIONS.md#section-7-2) | ליבה | [7.3](family-07-event-sequences/SOLUTIONS.md#q3) |
+| 92 | [7.5](family-07-event-sequences/QUESTIONS.md#q5) | הקנייה הפותחת והמסיימת | [7.3](family-07-event-sequences/QUESTIONS.md#section-7-3) | ליבה | [7.5](family-07-event-sequences/SOLUTIONS.md#q5) |
+| 93 | [7.7](family-07-event-sequences/QUESTIONS.md#q7) | חזרה אחרי הפסקה | [7.4](family-07-event-sequences/QUESTIONS.md#section-7-4) | ליבה | [7.7](family-07-event-sequences/SOLUTIONS.md#q7) |
+| 94 | [7.8](family-07-event-sequences/QUESTIONS.md#q8) | מספר תקופת הקנייה | [7.4](family-07-event-sequences/QUESTIONS.md#section-7-4) | ליבה | [7.8](family-07-event-sequences/SOLUTIONS.md#q8) |
+| 95 | [7.9](family-07-event-sequences/QUESTIONS.md#q9) | סיכום תקופות קנייה | [7.5](family-07-event-sequences/QUESTIONS.md#section-7-5) | שילוב | [7.9](family-07-event-sequences/SOLUTIONS.md#q9) |
+| 96 | [7.10](family-07-event-sequences/QUESTIONS.md#q10) | התאוששות מיידית מכישלון תשלום | [7.5](family-07-event-sequences/QUESTIONS.md#section-7-5) | שילוב | [7.10](family-07-event-sequences/SOLUTIONS.md#q10) |
+| 97 | [8.1](family-08-time-series/QUESTIONS.md#q1) | הכנסה מול החודש הקודם | [8.1](family-08-time-series/QUESTIONS.md#section-8-1) | ליבה | [8.1](family-08-time-series/SOLUTIONS.md#q1) |
+| 98 | [8.3](family-08-time-series/QUESTIONS.md#q3) | הכנסה מצטברת לערוץ | [8.2](family-08-time-series/QUESTIONS.md#section-8-2) | ליבה | [8.3](family-08-time-series/SOLUTIONS.md#q3) |
+| 99 | [8.4](family-08-time-series/QUESTIONS.md#q4) | ממוצע של שלושה חודשים | [8.2](family-08-time-series/QUESTIONS.md#section-8-2) | ליבה | [8.4](family-08-time-series/SOLUTIONS.md#q4) |
+| 100 | [8.5](family-08-time-series/QUESTIONS.md#q5) | שבעת ימי המכירה האחרונים | [8.3](family-08-time-series/QUESTIONS.md#section-8-3) | ליבה | [8.5](family-08-time-series/SOLUTIONS.md#q5) |
+| 101 | [8.6](family-08-time-series/QUESTIONS.md#q6) | שבעת הימים הקלנדריים האחרונים | [8.3](family-08-time-series/QUESTIONS.md#section-8-3) | ליבה | [8.6](family-08-time-series/SOLUTIONS.md#q6) |
+| 102 | [8.7](family-08-time-series/QUESTIONS.md#q7) | שינוי מול החודש המקביל | [8.4](family-08-time-series/QUESTIONS.md#section-8-4) | ליבה | [8.7](family-08-time-series/SOLUTIONS.md#q7) |
+| 103 | [8.9](family-08-time-series/QUESTIONS.md#q9) | ערוצים מובילים בממוצע נע | [8.5](family-08-time-series/QUESTIONS.md#section-8-5) | שילוב | [8.9](family-08-time-series/SOLUTIONS.md#q9) |
+| 104 | [8.10](family-08-time-series/QUESTIONS.md#q10) | ערוצים עם הגידול הגדול ביותר בהכנסה לביקור | [8.5](family-08-time-series/QUESTIONS.md#section-8-5) | שילוב | [8.10](family-08-time-series/SOLUTIONS.md#q10) |
 
 ## חיזוק לפי צורך
 
@@ -115,8 +139,20 @@
 
 [5.2](family-05-ranking/QUESTIONS.md#q2) · [5.3](family-05-ranking/QUESTIONS.md#q3) · [5.4](family-05-ranking/QUESTIONS.md#q4) · [5.5](family-05-ranking/QUESTIONS.md#q5) · [5.10](family-05-ranking/QUESTIONS.md#q10) · [5.13](family-05-ranking/QUESTIONS.md#q13) · [5.14](family-05-ranking/QUESTIONS.md#q14) · [5.20](family-05-ranking/QUESTIONS.md#q20) · [5.22](family-05-ranking/QUESTIONS.md#q22) · [5.23](family-05-ranking/QUESTIONS.md#q23) · [5.25](family-05-ranking/QUESTIONS.md#q25) · [5.26](family-05-ranking/QUESTIONS.md#q26)
 
+**השלמת אוכלוסייה**
+
+[6.4](family-06-population/QUESTIONS.md#q4) · [6.8](family-06-population/QUESTIONS.md#q8)
+
+**רצף אירועים**
+
+[7.4](family-07-event-sequences/QUESTIONS.md#q4) · [7.6](family-07-event-sequences/QUESTIONS.md#q6)
+
+**סדרות זמן**
+
+[8.2](family-08-time-series/QUESTIONS.md#q2) · [8.8](family-08-time-series/QUESTIONS.md#q8)
+
 ## תרגול שילוב מעורב
 
 לניסיון עצמאי, פתחו כל קישור בלי לעיין קודם בפתרון.
 
-[3.21](family-03-existence/QUESTIONS.md#q21) · [2.26](family-02-reference-metrics/QUESTIONS.md#q26) · [5.24](family-05-ranking/QUESTIONS.md#q24) · [1.17](family-01-aggregations/QUESTIONS.md#q17) · [3.19](family-03-existence/QUESTIONS.md#q19) · [1.37](family-01-aggregations/QUESTIONS.md#q37) · [4.13](family-04-ratios/QUESTIONS.md#q13) · [4.22](family-04-ratios/QUESTIONS.md#q22) · [1.46](family-01-aggregations/QUESTIONS.md#q46) · [5.16](family-05-ranking/QUESTIONS.md#q16) · [2.20](family-02-reference-metrics/QUESTIONS.md#q20) · [2.13](family-02-reference-metrics/QUESTIONS.md#q13)
+[3.21](family-03-existence/QUESTIONS.md#q21) · [2.26](family-02-reference-metrics/QUESTIONS.md#q26) · [5.24](family-05-ranking/QUESTIONS.md#q24) · [1.17](family-01-aggregations/QUESTIONS.md#q17) · [3.19](family-03-existence/QUESTIONS.md#q19) · [1.37](family-01-aggregations/QUESTIONS.md#q37) · [4.13](family-04-ratios/QUESTIONS.md#q13) · [4.22](family-04-ratios/QUESTIONS.md#q22) · [1.46](family-01-aggregations/QUESTIONS.md#q46) · [5.16](family-05-ranking/QUESTIONS.md#q16) · [2.20](family-02-reference-metrics/QUESTIONS.md#q20) · [2.13](family-02-reference-metrics/QUESTIONS.md#q13) · [6.9](family-06-population/QUESTIONS.md#q9) · [7.9](family-07-event-sequences/QUESTIONS.md#q9) · [8.9](family-08-time-series/QUESTIONS.md#q9) · [6.10](family-06-population/QUESTIONS.md#q10) · [7.10](family-07-event-sequences/QUESTIONS.md#q10) · [8.10](family-08-time-series/QUESTIONS.md#q10)

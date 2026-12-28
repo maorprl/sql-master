@@ -4,7 +4,7 @@
 
 **[מסלול הלימוד](LEARNING-PATH.md)** · [סכמה וכללי עבודה](SCHEMA.md) · [ביקורת רוחבית](CROSS-FAMILY-REVIEW.md) · [שיטת הביקורת](PEDAGOGICAL-REVIEW-METHODOLOGY.md)
 
-במאגר 143 שאלות ו־190 פתרונות, מהם 47 חלופות. המסלול המומלץ כולל 68 שאלות ליבה ו־12 שאלות שילוב. 63 שאלות חיזוק זמינות לפי הצורך. למי שסיים עד 1.24, ממשיכים ב[קונים חוזרים](family-01-aggregations/QUESTIONS.md#q25).
+במאגר 173 שאלות ו־225 פתרונות, מהם 52 חלופות. המסלול המומלץ כולל 86 שאלות ליבה ו־18 שאלות שילוב. 69 שאלות חיזוק זמינות לפי הצורך. למי שסיים עד 1.24, ממשיכים ב[קונים חוזרים](family-01-aggregations/QUESTIONS.md#q25).
 
 ## משפחות
 
@@ -15,8 +15,11 @@
 | 3 · קיום והיעדר פעילות | [21 שאלות](family-03-existence/QUESTIONS.md) | [21 ראשיים ו־9 חלופות](family-03-existence/SOLUTIONS.md) | [ביקורת](family-03-existence/PEDAGOGICAL-REVIEW.md) |
 | 4 · שיעורים ויחסים | [22 שאלות](family-04-ratios/QUESTIONS.md) | [22 ראשיים ו־4 חלופות](family-04-ratios/SOLUTIONS.md) | [ביקורת](family-04-ratios/PEDAGOGICAL-REVIEW.md) |
 | 5 · דירוג ובחירת רשומות | [26 שאלות](family-05-ranking/QUESTIONS.md) | [26 ראשיים ו־6 חלופות](family-05-ranking/SOLUTIONS.md) | [ביקורת](family-05-ranking/PEDAGOGICAL-REVIEW.md) |
+| 6 · השלמת אוכלוסייה | [10 שאלות](family-06-population/QUESTIONS.md) | [10 ראשיים ו־2 חלופות](family-06-population/SOLUTIONS.md) | [ביקורת](family-06-population/PEDAGOGICAL-REVIEW.md) |
+| 7 · רצף אירועים | [10 שאלות](family-07-event-sequences/QUESTIONS.md) | [10 ראשיים ו־2 חלופות](family-07-event-sequences/SOLUTIONS.md) | [ביקורת](family-07-event-sequences/PEDAGOGICAL-REVIEW.md) |
+| 8 · סדרות זמן | [10 שאלות](family-08-time-series/QUESTIONS.md) | [10 ראשיים ו־1 חלופות](family-08-time-series/SOLUTIONS.md) | [ביקורת](family-08-time-series/PEDAGOGICAL-REVIEW.md) |
 
-## מפתח 40 תתי־הפרקים
+## מפתח 55 תתי־הפרקים
 
 מספר תת־פרק ומזהה שאלה הם שני סימונים נפרדים. לדוגמה, תת־פרק 1.6 מתחיל בשאלה 1.25. לתרגול בלי רמזים פתחו את השאלות. לעיון לפי מיומנות פתחו את הפתרונות.
 
@@ -74,6 +77,30 @@
 - **5.6** · [דירוג יחסי וחלוקה לקבוצות](family-05-ranking/SOLUTIONS.md#section-5-6) · [שאלות 17–20](family-05-ranking/QUESTIONS.md#section-5-6)
 - **5.7** · [בחירה לפי סדר עדיפויות עסקי](family-05-ranking/SOLUTIONS.md#section-5-7) · [שאלות 21–22](family-05-ranking/QUESTIONS.md#section-5-7)
 - **5.8** · [תרגול עצמאי משולב](family-05-ranking/SOLUTIONS.md#section-5-8) · [שאלות 23–26](family-05-ranking/QUESTIONS.md#section-5-8)
+
+### משפחה 6 — השלמת אוכלוסייה
+
+- **6.1** · [שימור ישויות ללא פעילות](family-06-population/SOLUTIONS.md#section-6-1) · [שאלות 1–2](family-06-population/QUESTIONS.md#section-6-1)
+- **6.2** · [שימור קבוצות ומפתחות](family-06-population/SOLUTIONS.md#section-6-2) · [שאלות 3–4](family-06-population/QUESTIONS.md#section-6-2)
+- **6.3** · [לוח מלא ומכפלת ממדים](family-06-population/SOLUTIONS.md#section-6-3) · [שאלות 5–6](family-06-population/QUESTIONS.md#section-6-3)
+- **6.4** · [אוכלוסייה מוגבלת וכללים מובנים](family-06-population/SOLUTIONS.md#section-6-4) · [שאלות 7–8](family-06-population/QUESTIONS.md#section-6-4)
+- **6.5** · [שילוב מקורות על לוח מלא](family-06-population/SOLUTIONS.md#section-6-5) · [שאלות 9–10](family-06-population/QUESTIONS.md#section-6-5)
+
+### משפחה 7 — רצף אירועים
+
+- **7.1** · [אירוע קודם ואירוע הבא](family-07-event-sequences/SOLUTIONS.md#section-7-1) · [שאלות 1–2](family-07-event-sequences/QUESTIONS.md#section-7-1)
+- **7.2** · [סינון לפני ואחרי מציאת השכן](family-07-event-sequences/SOLUTIONS.md#section-7-2) · [שאלות 3–4](family-07-event-sequences/QUESTIONS.md#section-7-2)
+- **7.3** · [ערכי קצה והיסטים](family-07-event-sequences/SOLUTIONS.md#section-7-3) · [שאלות 5–6](family-07-event-sequences/QUESTIONS.md#section-7-3)
+- **7.4** · [חלון על תוצאה של חלון קודם](family-07-event-sequences/SOLUTIONS.md#section-7-4) · [שאלות 7–8](family-07-event-sequences/QUESTIONS.md#section-7-4)
+- **7.5** · [תרגול עצמאי ברצפים](family-07-event-sequences/SOLUTIONS.md#section-7-5) · [שאלות 9–10](family-07-event-sequences/QUESTIONS.md#section-7-5)
+
+### משפחה 8 — סדרות זמן
+
+- **8.1** · [השוואה לתקופה קודמת](family-08-time-series/SOLUTIONS.md#section-8-1) · [שאלות 1–2](family-08-time-series/QUESTIONS.md#section-8-1)
+- **8.2** · [צבירה וממוצע נע](family-08-time-series/SOLUTIONS.md#section-8-2) · [שאלות 3–4](family-08-time-series/QUESTIONS.md#section-8-2)
+- **8.3** · [מספר שורות לעומת מרחק בזמן](family-08-time-series/SOLUTIONS.md#section-8-3) · [שאלות 5–6](family-08-time-series/QUESTIONS.md#section-8-3)
+- **8.4** · [השוואה שנתית ואחוזונים](family-08-time-series/SOLUTIONS.md#section-8-4) · [שאלות 7–8](family-08-time-series/QUESTIONS.md#section-8-4)
+- **8.5** · [תכנון חישובים תלויים ודירוג](family-08-time-series/SOLUTIONS.md#section-8-5) · [שאלות 9–10](family-08-time-series/QUESTIONS.md#section-8-5)
 
 ## איך מתרגלים
 

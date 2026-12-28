@@ -1,4 +1,4 @@
-# ביקורת רוחבית · משפחות 1–5
+# ביקורת רוחבית · משפחות 1–8
 
 [מסלול הלימוד](LEARNING-PATH.md) · [שיטת הביקורת](PEDAGOGICAL-REVIEW-METHODOLOGY.md)
 
@@ -11,7 +11,10 @@
 | 3 · קיום והיעדר פעילות | 11 | 2 | 8 | 21 |
 | 4 · שיעורים ויחסים | 9 | 2 | 11 | 22 |
 | 5 · דירוג ובחירת רשומות | 12 | 2 | 12 | 26 |
-| **סה״כ** | **68** | **12** | **63** | **143** |
+| 6 · השלמת אוכלוסייה | 6 | 2 | 2 | 10 |
+| 7 · רצף אירועים | 6 | 2 | 2 | 10 |
+| 8 · סדרות זמן | 6 | 2 | 2 | 10 |
+| **סה״כ** | **86** | **18** | **69** | **173** |
 
 ## חפיפות שמצדיקות השוואה
 
@@ -30,6 +33,10 @@
 | [4.14](family-04-ratios/QUESTIONS.md#q14) · [4.15](family-04-ratios/QUESTIONS.md#q15) | ניסיון תשלום לעומת לקוח. | חיזוק ל־4.2 ו־4.3, במיוחד כשיש כישלונות חוזרים. |
 | [5.3](family-05-ranking/QUESTIONS.md#q3) · [5.4](family-05-ranking/QUESTIONS.md#q4) · [5.5](family-05-ranking/QUESTIONS.md#q5) · [5.6](family-05-ranking/QUESTIONS.md#q6) · [5.7](family-05-ranking/QUESTIONS.md#q7) · [5.8](family-05-ranking/QUESTIONS.md#q8) | אותן שלוש שיטות דירוג באוכלוסייה אחת או בקבוצות. | לפתור 6–8. במקרה של קושי לחזור למקבילה הכללית 3–5. |
 | [5.11](family-05-ranking/QUESTIONS.md#q11) · [5.12](family-05-ranking/QUESTIONS.md#q12) · [5.25](family-05-ranking/QUESTIONS.md#q25) · [5.26](family-05-ranking/QUESTIONS.md#q26) | סינון לפני הבחירה או אחריה. | לפתור 11–12 ולשמור 25–26 למבחן חוזר על מדד מחושב. |
+| 3.1, 6.3 | סינון לפי פעילות מול שמירת כל הקבוצות | השוו למקור 38 שהועבר ל־6.3. |
+| 5.9, 7.5 | בחירת שורה אחרונה מול הצמדת ערכה לכל השורות | בדקו את מספר שורות הפלט. |
+| 7.1, 8.1 | אירוע קודם מול חודש קלנדרי קודם | בשני נדרש לוח מלא. |
+| 8.5, 8.6 | שבעה ימי פעילות מול שבעה ימים קלנדריים | בדקו על מקור עם ימים חסרים. |
 
 ## תלויות ופערים
 
@@ -37,8 +44,12 @@
 - ב־1.25 השוו CTE לטבלה נגזרת ב־FROM. ב־2.1 וב־2.3 משתמשים בערך יחיד בסינון שורה וקבוצה. ב־2.12 מופיעה שאילתת משנה מתואמת. חזרו לחלופה המתואמת ב־2.9 לאחר 2.12.
 - 2.13 נלמדת אחרי 5.9 בגלל הצורך להכריע בסדר של הזמנות מאותו יום. מסגרת החלון מופיעה בחלופה.
 - לפעולות על קבוצות ולסיכון של NOT IN עם ערך חסר קראו את החלופות של 3.6, 3.9, 3.10 ו־3.15.
-- חסרה הקניה מפורשת של שאילתת משנה סקלרית ב־SELECT, מתואמת ולא מתואמת. 2.2 ו־2.15 מציגות דרכי הצמדה אחרות. עיגול מכסה באמצעות CEIL מופיע בחיזוק 5.20.
+- שאילתת משנה סקלרית ב־SELECT מוצגת בחלופה המתואמת של 6.1 ובפתרון הראשי הלא מתואם של 6.2. עיגול מכסה באמצעות CEIL מופיע בחיזוק 5.20.
 - המסלול טרם תוקף מול ביצועי הלומד בכל השאלות או מול מדגם ראיונות. בדיקות קוד מקומיות אינן אימות מול נתוני הפרויקט.
+
+## חישובים רב־שלביים
+
+ב־6.10 מסכמים הכנסות וכישלונות באופן עצמאי. ב־7.8 מחשבים חלון מעל דגל שהתקבל מחלון קודם. ב־8.10 משלבים בין שני המבנים. רצף התלות הארוך שם הוא ערוצים או חודשים, לוח עם הכנסה, יחס, ערך קודם, שינוי ולבסוף דירוג. יש חמש רמות CTE לפני הפלט. מספר הרמות מתאר את הפתרון המוצג ואינו יעד לתלמיד.
 
 ## כיסוי טכני
 
@@ -46,46 +57,60 @@
 
 | כלי | הופעה ראשונה במסלול | במסלול | בחיזוק |
 |---|---|---:|---:|
-| `AVG` | [1.2](family-01-aggregations/SOLUTIONS.md#q2) | 17 | 16 |
-| `CASE / IF` | [1.11](family-01-aggregations/SOLUTIONS.md#q11) | 9 | 4 |
+| `AVG` | [1.2](family-01-aggregations/SOLUTIONS.md#q2) | 20 | 16 |
+| `CASE / IF` | [1.11](family-01-aggregations/SOLUTIONS.md#q11) | 13 | 4 |
 | `CEIL` | רק בחיזוק [5.20](family-05-ranking/SOLUTIONS.md#q20) | 0 | 1 |
-| `COALESCE` | [1.35](family-01-aggregations/SOLUTIONS.md#q35) | 3 | 5 |
-| `COUNT` | [1.1](family-01-aggregations/SOLUTIONS.md#q1) | 33 | 27 |
-| `COUNTIF` | [1.10](family-01-aggregations/SOLUTIONS.md#q10) | 11 | 17 |
-| `CROSS JOIN` | [2.1](family-02-reference-metrics/SOLUTIONS.md#q1) בחלופה | 3 | 3 |
-| `CTE` | [1.25](family-01-aggregations/SOLUTIONS.md#q25) | 36 | 31 |
+| `COALESCE` | [1.35](family-01-aggregations/SOLUTIONS.md#q35) | 15 | 8 |
+| `COUNT` | [1.1](family-01-aggregations/SOLUTIONS.md#q1) | 41 | 27 |
+| `COUNTIF` | [1.10](family-01-aggregations/SOLUTIONS.md#q10) | 12 | 17 |
+| `CROSS JOIN` | [2.1](family-02-reference-metrics/SOLUTIONS.md#q1) בחלופה | 8 | 3 |
+| `CTE` | [1.25](family-01-aggregations/SOLUTIONS.md#q25) | 55 | 36 |
 | `CUME_DIST` | [5.19](family-05-ranking/SOLUTIONS.md#q19) | 1 | 0 |
-| `DATE_TRUNC` | [1.5](family-01-aggregations/SOLUTIONS.md#q5) | 3 | 3 |
+| `DATE_TRUNC` | [1.5](family-01-aggregations/SOLUTIONS.md#q5) | 14 | 5 |
 | `DENSE_RANK` | [5.8](family-05-ranking/SOLUTIONS.md#q8) | 2 | 2 |
-| `DISTINCT` | [1.3](family-01-aggregations/SOLUTIONS.md#q3) | 17 | 8 |
+| `DISTINCT` | [1.3](family-01-aggregations/SOLUTIONS.md#q3) | 23 | 9 |
 | `EXCEPT` | [3.10](family-03-existence/SOLUTIONS.md#q10) בחלופה | 1 | 0 |
-| `EXISTS` | [3.1](family-03-existence/SOLUTIONS.md#q1) | 14 | 8 |
-| `EXTRACT` | [1.26](family-01-aggregations/SOLUTIONS.md#q26) בחלופה | 1 | 1 |
+| `EXISTS` | [3.1](family-03-existence/SOLUTIONS.md#q1) | 15 | 8 |
+| `EXTRACT` | [1.26](family-01-aggregations/SOLUTIONS.md#q26) בחלופה | 1 | 2 |
 | `FROM (…)` | [1.25](family-01-aggregations/SOLUTIONS.md#q25) בחלופה | 5 | 8 |
-| `GROUP BY` | [1.4](family-01-aggregations/SOLUTIONS.md#q4) | 43 | 40 |
+| `GROUP BY` | [1.4](family-01-aggregations/SOLUTIONS.md#q4) | 60 | 43 |
 | `HAVING` | [1.8](family-01-aggregations/SOLUTIONS.md#q8) | 12 | 7 |
 | `IN (…)` | [3.6](family-03-existence/SOLUTIONS.md#q6) בחלופה | 2 | 0 |
 | `INTERSECT` | [3.9](family-03-existence/SOLUTIONS.md#q9) בחלופה | 1 | 0 |
-| `IS NOT DISTINCT FROM` | [2.26](family-02-reference-metrics/SOLUTIONS.md#q26) | 2 | 1 |
-| `JOIN` | [1.18](family-01-aggregations/SOLUTIONS.md#q18) | 31 | 30 |
-| `LEFT JOIN` | [1.24](family-01-aggregations/SOLUTIONS.md#q24) | 9 | 7 |
+| `IS NOT DISTINCT FROM` | [2.26](family-02-reference-metrics/SOLUTIONS.md#q26) | 7 | 1 |
+| `JOIN` | [1.18](family-01-aggregations/SOLUTIONS.md#q18) | 46 | 34 |
+| `LEFT JOIN` | [1.24](family-01-aggregations/SOLUTIONS.md#q24) | 23 | 11 |
 | `LIMIT` | [5.1](family-05-ranking/SOLUTIONS.md#q1) | 1 | 1 |
-| `MAX/MIN` | [1.21](family-01-aggregations/SOLUTIONS.md#q21) | 6 | 2 |
+| `MAX/MIN` | [1.21](family-01-aggregations/SOLUTIONS.md#q21) | 7 | 2 |
 | `NOT EXISTS` | [3.2](family-03-existence/SOLUTIONS.md#q2) | 6 | 6 |
 | `NOT IN` | [3.6](family-03-existence/SOLUTIONS.md#q6) בחלופה | 1 | 0 |
 | `NTILE` | [5.17](family-05-ranking/SOLUTIONS.md#q17) | 1 | 1 |
-| `NULL` | [1.13](family-01-aggregations/SOLUTIONS.md#q13) | 19 | 6 |
-| `OVER` | [2.14](family-02-reference-metrics/SOLUTIONS.md#q14) | 22 | 14 |
-| `PARTITION BY` | [2.15](family-02-reference-metrics/SOLUTIONS.md#q15) | 17 | 7 |
+| `NULL` | [1.13](family-01-aggregations/SOLUTIONS.md#q13) | 26 | 6 |
+| `OVER` | [2.14](family-02-reference-metrics/SOLUTIONS.md#q14) | 38 | 18 |
+| `PARTITION BY` | [2.15](family-02-reference-metrics/SOLUTIONS.md#q15) | 28 | 10 |
 | `PERCENT_RANK` | [5.18](family-05-ranking/SOLUTIONS.md#q18) | 1 | 0 |
-| `QUALIFY` | [2.16](family-02-reference-metrics/SOLUTIONS.md#q16) | 12 | 11 |
-| `RANK` | [5.7](family-05-ranking/SOLUTIONS.md#q7) | 2 | 2 |
-| `ROWS` | [2.13](family-02-reference-metrics/SOLUTIONS.md#q13) בחלופה | 1 | 0 |
+| `QUALIFY` | [2.16](family-02-reference-metrics/SOLUTIONS.md#q16) | 15 | 12 |
+| `RANK` | [5.7](family-05-ranking/SOLUTIONS.md#q7) | 4 | 2 |
+| `ROWS` | [2.13](family-02-reference-metrics/SOLUTIONS.md#q13) בחלופה | 8 | 0 |
 | `ROW_NUMBER` | [5.6](family-05-ranking/SOLUTIONS.md#q6) | 6 | 7 |
-| `SAFE_DIVIDE` | [2.21](family-02-reference-metrics/SOLUTIONS.md#q21) | 14 | 14 |
-| `SUM` | [1.2](family-01-aggregations/SOLUTIONS.md#q2) | 26 | 27 |
+| `SAFE_DIVIDE` | [2.21](family-02-reference-metrics/SOLUTIONS.md#q21) | 16 | 15 |
+| `SUM` | [1.2](family-01-aggregations/SOLUTIONS.md#q2) | 40 | 30 |
 | `UNION` | [3.15](family-03-existence/SOLUTIONS.md#q15) בחלופה | 1 | 0 |
 | `WHERE / HAVING (…)` | [2.1](family-02-reference-metrics/SOLUTIONS.md#q1) | 9 | 6 |
+| `DATE_DIFF` | [7.2](family-07-event-sequences/SOLUTIONS.md#q2) | 4 | 0 |
+| `FIRST_VALUE` | [7.5](family-07-event-sequences/SOLUTIONS.md#q5) | 1 | 0 |
+| `GENERATE_DATE_ARRAY` | [6.5](family-06-population/SOLUTIONS.md#q5) | 11 | 2 |
+| `LAG` | [7.1](family-07-event-sequences/SOLUTIONS.md#q1) | 8 | 3 |
+| `LAST_VALUE` | [7.5](family-07-event-sequences/SOLUTIONS.md#q5) | 1 | 0 |
+| `LEAD` | [7.2](family-07-event-sequences/SOLUTIONS.md#q2) | 2 | 0 |
+| `PERCENTILE_CONT` | רק בחיזוק [8.8](family-08-time-series/SOLUTIONS.md#q8) | 0 | 1 |
+| `PERCENTILE_DISC` | רק בחיזוק [8.8](family-08-time-series/SOLUTIONS.md#q8) | 0 | 1 |
+| `RANGE` | [8.6](family-08-time-series/SOLUTIONS.md#q6) | 1 | 0 |
+| `SELECT (…)` | [6.1](family-06-population/SOLUTIONS.md#q1) בחלופה | 2 | 0 |
+| `STRUCT` | רק בחיזוק [6.8](family-06-population/SOLUTIONS.md#q8) | 0 | 1 |
+| `UNIX_DATE` | [8.6](family-08-time-series/SOLUTIONS.md#q6) | 1 | 0 |
+| `UNNEST` | [6.5](family-06-population/SOLUTIONS.md#q5) | 11 | 3 |
+| `WINDOW` | [7.10](family-07-event-sequences/SOLUTIONS.md#q10) | 2 | 0 |
 
 ## מיפוי פרטני
 
@@ -258,3 +283,48 @@
 | [5.24](family-05-ranking/QUESTIONS.md#q24) · הזמנה אחרונה שלא שולמה בהצלחה | קודם ההזמנה האחרונה ורק אז שלילת הצלחה | [5.9](family-05-ranking/QUESTIONS.md#q9) · [3.6](family-03-existence/QUESTIONS.md#q6) | `CTE`, `EXISTS`, `NOT EXISTS`, `OVER`, `PARTITION BY`, `QUALIFY`, `ROW_NUMBER` |
 | [5.25](family-05-ranking/QUESTIONS.md#q25) · הקונים המובילים מבין הפעילים | סף פעילות לפני חלוקת המקומות | [5.11](family-05-ranking/QUESTIONS.md#q11) · [5.15](family-05-ranking/QUESTIONS.md#q15) | `COUNT`, `SUM`, `GROUP BY`, `HAVING`, `JOIN`, `CTE`, `OVER`, `PARTITION BY`, `QUALIFY`, `ROW_NUMBER` |
 | [5.26](family-05-ranking/QUESTIONS.md#q26) · פעילים מתוך מובילי הערוץ | בדיקת הזכאות אחרי הבחירה בלי מילוי מקומות | [5.12](family-05-ranking/QUESTIONS.md#q12) · [5.15](family-05-ranking/QUESTIONS.md#q15) | `COUNT`, `SUM`, `GROUP BY`, `JOIN`, `CTE`, `OVER`, `PARTITION BY`, `QUALIFY`, `ROW_NUMBER` |
+
+### 6 · השלמת אוכלוסייה
+
+| שאלה | החלטה או דגש | קשרים | כלים נבחרים |
+|---|---|---|---|
+| [6.1](family-06-population/QUESTIONS.md#q1) · פעילות שנתית לכל לקוח | מגדירים קודם מי חייב להישאר. מגבילים את תאריך ההזמנה בתוך החיבור וסופרים מפתח של הזמנה. | [1.20](family-01-aggregations/QUESTIONS.md#q20) | `COUNT`, `GROUP BY`, `JOIN`, `LEFT JOIN`, `SELECT (…)` |
+| [6.2](family-06-population/QUESTIONS.md#q2) · שווי הזמנה בקרב לקוחות רשומים | הכנסה ניתנת לסכימה גם כשאין פעילות. לממוצע ללא תצפיות אין ערך. השאילתה הפנימית אינה תלויה בלקוח. | [6.1](family-06-population/QUESTIONS.md#q1) | `AVG`, `COALESCE`, `GROUP BY`, `JOIN`, `LEFT JOIN`, `SELECT (…)`, `SUM` |
+| [6.3](family-06-population/QUESTIONS.md#q3) · לקוחות ללא רכישה מול לקוחות קונים | מצמצמים את ההזמנות לרשימת קונים ייחודית. כך כל לקוח נספר פעם אחת. | [6.1](family-06-population/QUESTIONS.md#q1) · [3.1](family-03-existence/QUESTIONS.md#q1) | `COUNT`, `COUNTIF`, `CTE`, `DISTINCT`, `EXISTS`, `GROUP BY`, `JOIN`, `LEFT JOIN`, `NULL` |
+| [6.4](family-06-population/QUESTIONS.md#q4) · תמונת הקטלוג | הזמן שייך להזמנה. מסכמים את שורות הפריט בתקופה ואז משלימים מהקטלוג. | [6.1](family-06-population/QUESTIONS.md#q1) · [1.33](family-01-aggregations/QUESTIONS.md#q33) | `COALESCE`, `CTE`, `GROUP BY`, `JOIN`, `LEFT JOIN`, `SUM` |
+| [6.5](family-06-population/QUESTIONS.md#q5) · דוח הכנסה חודשי מלא | מייצרים מערך תאריכי התחלה. UNNEST יוצר שורה לכל חודש גם בלי הזמנה. | [1.5](family-01-aggregations/QUESTIONS.md#q5) | `COALESCE`, `CTE`, `DATE_TRUNC`, `GENERATE_DATE_ARRAY`, `GROUP BY`, `JOIN`, `LEFT JOIN`, `SUM`, `UNNEST` |
+| [6.6](family-06-population/QUESTIONS.md#q6) · כל ערוץ בכל חודש | יוצרים רשימת ערוצים ייחודית לפני המכפלה. מצרפים מכירות לפי שני המפתחות. | [6.3](family-06-population/QUESTIONS.md#q3) · [6.5](family-06-population/QUESTIONS.md#q5) | `COALESCE`, `CROSS JOIN`, `CTE`, `DATE_TRUNC`, `DISTINCT`, `GENERATE_DATE_ARRAY`, `GROUP BY`, `IS NOT DISTINCT FROM`, `JOIN`, `LEFT JOIN`, `SUM`, `UNNEST` |
+| [6.7](family-06-population/QUESTIONS.md#q7) · חודשי פעילות אפשריים | תנאי ההרשמה מגביל את הלוח עצמו. תנאי המכירה שייך לסיכום בלבד. | [6.5](family-06-population/QUESTIONS.md#q5) | `COALESCE`, `COUNT`, `CTE`, `DATE_TRUNC`, `GENERATE_DATE_ARRAY`, `GROUP BY`, `JOIN`, `LEFT JOIN`, `UNNEST` |
+| [6.8](family-06-population/QUESTIONS.md#q8) · יעדים רבעוניים ומכירות | רשימת STRUCT כוללת מספר רבעון וסכום. פריסת המערך מגדירה את האוכלוסייה. | [6.5](family-06-population/QUESTIONS.md#q5) | `COALESCE`, `CTE`, `EXTRACT`, `GROUP BY`, `JOIN`, `LEFT JOIN`, `STRUCT`, `SUM`, `UNNEST` |
+| [6.9](family-06-population/QUESTIONS.md#q9) · המרה בכל ערוץ וחודש | סופרים ביקורים לפני ההצמדה ללוח. אין מזהה הזמנה בביקור שלא המיר. | [6.6](family-06-population/QUESTIONS.md#q6) · [4.17](family-04-ratios/QUESTIONS.md#q17) | `COALESCE`, `COUNT`, `CROSS JOIN`, `CTE`, `DATE_TRUNC`, `DISTINCT`, `GENERATE_DATE_ARRAY`, `GROUP BY`, `IS NOT DISTINCT FROM`, `JOIN`, `LEFT JOIN`, `SAFE_DIVIDE`, `UNNEST` |
+| [6.10](family-06-population/QUESTIONS.md#q10) · קניות ותקלות בחודש | כל מקור משתמש בתאריך שלו. מול הלוח נדרשת לכל היותר התאמה אחת מכל מקור. | [6.7](family-06-population/QUESTIONS.md#q7) · [1.37](family-01-aggregations/QUESTIONS.md#q37) | `COALESCE`, `COUNT`, `CTE`, `DATE_TRUNC`, `GENERATE_DATE_ARRAY`, `GROUP BY`, `JOIN`, `LEFT JOIN`, `SUM`, `UNNEST` |
+
+### 7 · רצף אירועים
+
+| שאלה | החלטה או דגש | קשרים | כלים נבחרים |
+|---|---|---|---|
+| [7.1](family-07-event-sequences/QUESTIONS.md#q1) · מחיר הקנייה הקודמת | כל לקוח מתחיל רצף חדש. באותו יום מזהה גבוה מציין סדר מאוחר יותר. | [5.9](family-05-ranking/QUESTIONS.md#q9) | `LAG`, `OVER`, `PARTITION BY` |
+| [7.2](family-07-event-sequences/QUESTIONS.md#q2) · ימים עד הרכישה הבאה | מתקדמים שורה אחת בתוך הלקוח ומחסרים את התאריך הנוכחי מהבא. | [7.1](family-07-event-sequences/QUESTIONS.md#q1) | `DATE_DIFF`, `LEAD`, `OVER`, `PARTITION BY` |
+| [7.3](family-07-event-sequences/QUESTIONS.md#q3) · קנייה קודמת מעבר לגבול השנה | את המסנן התחתון דוחים עד שהערך הקודם כבר חושב. | [7.1](family-07-event-sequences/QUESTIONS.md#q1) · [2.18](family-02-reference-metrics/QUESTIONS.md#q18) | `CTE`, `LAG`, `OVER`, `PARTITION BY`, `QUALIFY` |
+| [7.4](family-07-event-sequences/QUESTIONS.md#q4) · ירידה בשווי ההזמנה | משווים ישירות לשורה הקודמת ומסננים לאחר החלון. | [7.1](family-07-event-sequences/QUESTIONS.md#q1) | `LAG`, `OVER`, `PARTITION BY`, `QUALIFY` |
+| [7.5](family-07-event-sequences/QUESTIONS.md#q5) · הקנייה הפותחת והמסיימת | עם סדר בחלון, מסגרת ברירת המחדל עלולה להסתיים בשורה הנוכחית. מציינים במפורש את סוף חלוקת הלקוח. | [7.1](family-07-event-sequences/QUESTIONS.md#q1) | `FIRST_VALUE`, `LAST_VALUE`, `OVER`, `PARTITION BY`, `ROWS` |
+| [7.6](family-07-event-sequences/QUESTIONS.md#q6) · שלוש קניות בעלייה | בודקים שני מעברים ולא רק שההזמנה הנוכחית גבוהה מזו שלפני שתיים. | [7.1](family-07-event-sequences/QUESTIONS.md#q1) | `CTE`, `LAG`, `OVER`, `PARTITION BY` |
+| [7.7](family-07-event-sequences/QUESTIONS.md#q7) · חזרה אחרי הפסקה | מחשבים תאריך קודם בשלב נפרד כדי לבדוק גם את גבול הרצף הראשון. | [7.1](family-07-event-sequences/QUESTIONS.md#q1) | `CASE / IF`, `CTE`, `DATE_DIFF`, `LAG`, `NULL`, `OVER`, `PARTITION BY` |
+| [7.8](family-07-event-sequences/QUESTIONS.md#q8) · מספר תקופת הקנייה | בחלון השני סוכמים את הדגלים שנגזרו מהחלון הראשון. מעבירים את התוצאה דרך CTE כדי להפריד את החישובים. | [7.7](family-07-event-sequences/QUESTIONS.md#q7) | `CASE / IF`, `CTE`, `DATE_DIFF`, `LAG`, `NULL`, `OVER`, `PARTITION BY`, `ROWS`, `SUM` |
+| [7.9](family-07-event-sequences/QUESTIONS.md#q9) · סיכום תקופות קנייה | מסכמים רק לאחר הקצאת המספר ומשתמשים בשני מפתחות כדי להפריד לקוחות. | [7.8](family-07-event-sequences/QUESTIONS.md#q8) · [1.4](family-01-aggregations/QUESTIONS.md#q4) | `CASE / IF`, `COUNT`, `CTE`, `DATE_DIFF`, `GROUP BY`, `LAG`, `MAX/MIN`, `NULL`, `OVER`, `PARTITION BY`, `ROWS`, `SUM` |
+| [7.10](family-07-event-sequences/QUESTIONS.md#q10) · התאוששות מיידית מכישלון תשלום | משאירים הצלחות ברצף עד אחרי מציאת השכן. בדיקת זמן מדויקת מונעת עיגול של שניות. | [7.2](family-07-event-sequences/QUESTIONS.md#q2) · [3.21](family-03-existence/QUESTIONS.md#q21) | `CTE`, `LEAD`, `NULL`, `OVER`, `PARTITION BY`, `WINDOW` |
+
+### 8 · סדרות זמן
+
+| שאלה | החלטה או דגש | קשרים | כלים נבחרים |
+|---|---|---|---|
+| [8.1](family-08-time-series/QUESTIONS.md#q1) · הכנסה מול החודש הקודם | משלימים חודשים לפני חיפוש הקודם, כדי שפברואר ריק יהיה הקודם של מרץ. | [6.5](family-06-population/QUESTIONS.md#q5) · [7.1](family-07-event-sequences/QUESTIONS.md#q1) | `COALESCE`, `CTE`, `DATE_TRUNC`, `GENERATE_DATE_ARRAY`, `GROUP BY`, `JOIN`, `LAG`, `LEFT JOIN`, `OVER`, `SUM`, `UNNEST` |
+| [8.2](family-08-time-series/QUESTIONS.md#q2) · שיעור שינוי חודשי | החודש הקודם הוא המכנה. מכירות של אפס אחרי חודש חיובי הן ירידה מלאה. | [8.1](family-08-time-series/QUESTIONS.md#q1) · [4.20](family-04-ratios/QUESTIONS.md#q20) | `COALESCE`, `CTE`, `DATE_TRUNC`, `GENERATE_DATE_ARRAY`, `GROUP BY`, `JOIN`, `LAG`, `LEFT JOIN`, `OVER`, `SAFE_DIVIDE`, `SUM`, `UNNEST` |
+| [8.3](family-08-time-series/QUESTIONS.md#q3) · הכנסה מצטברת לערוץ | מאתחלים את הסכום בנפרד לכל ערוץ. הלוח המלא מבטיח שגם חודש שקט יוצג. | [6.6](family-06-population/QUESTIONS.md#q6) · [7.8](family-07-event-sequences/QUESTIONS.md#q8) | `COALESCE`, `CROSS JOIN`, `CTE`, `DATE_TRUNC`, `DISTINCT`, `GENERATE_DATE_ARRAY`, `GROUP BY`, `IS NOT DISTINCT FROM`, `JOIN`, `LEFT JOIN`, `OVER`, `PARTITION BY`, `ROWS`, `SUM`, `UNNEST` |
+| [8.4](family-08-time-series/QUESTIONS.md#q4) · ממוצע של שלושה חודשים | מספר השורות בחלון קובע אם התקופה מלאה. ממוצע לבדו משתמש גם במסגרת חלקית. | [8.1](family-08-time-series/QUESTIONS.md#q1) | `AVG`, `CASE / IF`, `COALESCE`, `COUNT`, `CTE`, `DATE_TRUNC`, `GENERATE_DATE_ARRAY`, `GROUP BY`, `JOIN`, `LEFT JOIN`, `NULL`, `OVER`, `ROWS`, `SUM`, `UNNEST`, `WINDOW` |
+| [8.5](family-08-time-series/QUESTIONS.md#q5) · שבעת ימי המכירה האחרונים | כאן מדלגים על ימים ללא מכירות. כל שורה היא יום עם פעילות. | [8.4](family-08-time-series/QUESTIONS.md#q4) | `CTE`, `GROUP BY`, `OVER`, `ROWS`, `SUM` |
+| [8.6](family-08-time-series/QUESTIONS.md#q6) · שבעת הימים הקלנדריים האחרונים | ממירים את התאריך למספר ימים כדי להגדיר מרחק קלנדרי. אין צורך להציג יום ללא מכירות. | [8.5](family-08-time-series/QUESTIONS.md#q5) | `CTE`, `GROUP BY`, `JOIN`, `OVER`, `RANGE`, `SUM`, `UNIX_DATE` |
+| [8.7](family-08-time-series/QUESTIONS.md#q7) · שינוי מול החודש המקביל | השהיה של 12 שורות מייצגת שנה רק אם קיימת שורה לכל חודש. מסננים את 2025 אחרי ההשוואה. | [8.1](family-08-time-series/QUESTIONS.md#q1) | `COALESCE`, `CTE`, `DATE_TRUNC`, `GENERATE_DATE_ARRAY`, `GROUP BY`, `JOIN`, `LAG`, `LEFT JOIN`, `OVER`, `SUM`, `UNNEST` |
+| [8.8](family-08-time-series/QUESTIONS.md#q8) · שני מדדי אמצע חודשיים | האחוזון הרציף יכול ליפול בין תצפיות. הבדיד מחזיר ערך שנצפה. מצמצמים רק אחרי החישוב. | [6.5](family-06-population/QUESTIONS.md#q5) · [2.14](family-02-reference-metrics/QUESTIONS.md#q14) | `CTE`, `DATE_TRUNC`, `DISTINCT`, `GENERATE_DATE_ARRAY`, `JOIN`, `LEFT JOIN`, `OVER`, `PARTITION BY`, `PERCENTILE_CONT`, `PERCENTILE_DISC`, `UNNEST` |
+| [8.9](family-08-time-series/QUESTIONS.md#q9) · ערוצים מובילים בממוצע נע | החלון הראשון נע לאורך החודשים בתוך ערוץ. השני משווה בין הערוצים בתוך חודש. קובעים את תקופת הפלט רק אחרי חישוב הממוצע. | [8.3](family-08-time-series/QUESTIONS.md#q3) · [8.4](family-08-time-series/QUESTIONS.md#q4) · [5.15](family-05-ranking/QUESTIONS.md#q15) | `AVG`, `COALESCE`, `CROSS JOIN`, `CTE`, `DATE_TRUNC`, `DISTINCT`, `GENERATE_DATE_ARRAY`, `GROUP BY`, `IS NOT DISTINCT FROM`, `JOIN`, `LEFT JOIN`, `OVER`, `PARTITION BY`, `QUALIFY`, `RANK`, `ROWS`, `SUM`, `UNNEST` |
+| [8.10](family-08-time-series/QUESTIONS.md#q10) · ערוצים עם הגידול הגדול ביותר בהכנסה לביקור | סוכמים הזמנות וביקורים בנפרד. שומרים חודשים ריקים עד אחרי חישוב ההשהיה, אחרת משווים בטעות לחודש הפעיל האחרון. | [6.10](family-06-population/QUESTIONS.md#q10) · [8.1](family-08-time-series/QUESTIONS.md#q1) · [5.7](family-05-ranking/QUESTIONS.md#q7) | `COALESCE`, `COUNT`, `CROSS JOIN`, `CTE`, `DATE_TRUNC`, `DISTINCT`, `GENERATE_DATE_ARRAY`, `GROUP BY`, `IS NOT DISTINCT FROM`, `JOIN`, `LAG`, `LEFT JOIN`, `NULL`, `OVER`, `PARTITION BY`, `QUALIFY`, `RANK`, `SAFE_DIVIDE`, `SUM`, `UNNEST` |
