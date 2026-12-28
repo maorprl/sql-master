@@ -2,9 +2,11 @@
 
 [ראשי](README.md) · [סכמה](SCHEMA.md) · [מפת מיומנויות ותלויות](CROSS-FAMILY-REVIEW.md)
 
-104 שאלות במסלול המלא. ליבה מלמדת החלטה או כלי, שילוב בודק בחירה עצמאית וחיזוק זמין לפי הצורך. המסלול הוא המלצה פדגוגית. לאחר 1.24 נשארות 88 שאלות במסלול, בהנחה שהחומר הקודם מובן.
+104 שאלות במסלול המשפחות. ליבה מלמדת החלטה או כלי, שילוב בודק בחירה עצמאית וחיזוק זמין לפי הצורך. המסלול הוא המלצה פדגוגית. לאחר 1.24 נשארות 88 שאלות במסלול, בהנחה שהחומר הקודם מובן.
 
 עמודת המזהה פותחת את השאלה עצמה. עמודת תת־הפרק פותחת את קבוצת השאלות שלה.
+
+אחרי המשפחות עברו ל[שלב 2 — תרגול משולב](stage-2/README.md). 18 שאלות הן חזרה ורק שבע נוספות למניין.
 
 ## סדר התרגול
 
@@ -153,6 +155,6 @@
 
 ## תרגול שילוב מעורב
 
-לניסיון עצמאי, פתחו כל קישור בלי לעיין קודם בפתרון.
+לרצף מדורג כולל ההשלמות פתחו את [שלב 2](stage-2/README.md). לרענון בסדר מעורב ולניסיון עצמאי, פתחו כל קישור בלי לעיין קודם בפתרון.
 
 [3.21](family-03-existence/QUESTIONS.md#q21) · [2.26](family-02-reference-metrics/QUESTIONS.md#q26) · [5.24](family-05-ranking/QUESTIONS.md#q24) · [1.17](family-01-aggregations/QUESTIONS.md#q17) · [3.19](family-03-existence/QUESTIONS.md#q19) · [1.37](family-01-aggregations/QUESTIONS.md#q37) · [4.13](family-04-ratios/QUESTIONS.md#q13) · [4.22](family-04-ratios/QUESTIONS.md#q22) · [1.46](family-01-aggregations/QUESTIONS.md#q46) · [5.16](family-05-ranking/QUESTIONS.md#q16) · [2.20](family-02-reference-metrics/QUESTIONS.md#q20) · [2.13](family-02-reference-metrics/QUESTIONS.md#q13) · [6.9](family-06-population/QUESTIONS.md#q9) · [7.9](family-07-event-sequences/QUESTIONS.md#q9) · [8.9](family-08-time-series/QUESTIONS.md#q9) · [6.10](family-06-population/QUESTIONS.md#q10) · [7.10](family-07-event-sequences/QUESTIONS.md#q10) · [8.10](family-08-time-series/QUESTIONS.md#q10)
