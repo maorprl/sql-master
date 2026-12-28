@@ -16,6 +16,65 @@
 | 4 · שיעורים ויחסים | [22 שאלות](family-04-ratios/QUESTIONS.md) | [22 ראשיים ו־4 חלופות](family-04-ratios/SOLUTIONS.md) | [ביקורת](family-04-ratios/PEDAGOGICAL-REVIEW.md) |
 | 5 · דירוג ובחירת רשומות | [26 שאלות](family-05-ranking/QUESTIONS.md) | [26 ראשיים ו־6 חלופות](family-05-ranking/SOLUTIONS.md) | [ביקורת](family-05-ranking/PEDAGOGICAL-REVIEW.md) |
 
+## מפתח 40 תתי־הפרקים
+
+מספר תת־פרק ומזהה שאלה הם שני סימונים נפרדים. לדוגמה, תת־פרק 1.6 מתחיל בשאלה 1.25. לתרגול בלי רמזים פתחו את השאלות. לעיון לפי מיומנות פתחו את הפתרונות.
+
+### משפחה 1 — אגרגציות
+
+- **1.1** · [אגרגציות בסיסיות](family-01-aggregations/SOLUTIONS.md#section-1-1) · [שאלות 1–3](family-01-aggregations/QUESTIONS.md#section-1-1)
+- **1.2** · [אגרגציות מקובצות](family-01-aggregations/SOLUTIONS.md#section-1-2) · [שאלות 4–7](family-01-aggregations/QUESTIONS.md#section-1-2)
+- **1.3** · [סינון רשומות וקבוצות](family-01-aggregations/SOLUTIONS.md#section-1-3) · [שאלות 8–9](family-01-aggregations/QUESTIONS.md#section-1-3)
+- **1.4** · [אגרגציות מותנות](family-01-aggregations/SOLUTIONS.md#section-1-4) · [שאלות 10–17](family-01-aggregations/QUESTIONS.md#section-1-4)
+- **1.5** · [אגרגציות וחיבור טבלאות](family-01-aggregations/SOLUTIONS.md#section-1-5) · [שאלות 18–24](family-01-aggregations/QUESTIONS.md#section-1-5)
+- **1.6** · [אגרגציה על אגרגציה](family-01-aggregations/SOLUTIONS.md#section-1-6) · [שאלות 25–27](family-01-aggregations/QUESTIONS.md#section-1-6)
+- **1.7** · [סיווג והתפלגות](family-01-aggregations/SOLUTIONS.md#section-1-7) · [שאלות 28–32](family-01-aggregations/QUESTIONS.md#section-1-7)
+- **1.8** · [אגרגציה מקדימה לפני חיבור](family-01-aggregations/SOLUTIONS.md#section-1-8) · [שאלות 33–34](family-01-aggregations/QUESTIONS.md#section-1-8)
+- **1.9** · [שילוב חישובים בלתי תלויים](family-01-aggregations/SOLUTIONS.md#section-1-9) · [שאלות 35–38](family-01-aggregations/QUESTIONS.md#section-1-9)
+- **1.10** · [תרגול אינטגרטיבי](family-01-aggregations/SOLUTIONS.md#section-1-10) · [שאלות 39–46](family-01-aggregations/QUESTIONS.md#section-1-10)
+
+### משפחה 2 — השוואה והצמדה של מדדים ברמות פירוט שונות
+
+- **2.1** · [השוואה למדד כללי](family-02-reference-metrics/SOLUTIONS.md#section-2-1) · [שאלות 1–3](family-02-reference-metrics/QUESTIONS.md#section-2-1)
+- **2.2** · [הפרדת אוכלוסיית החישוב מאוכלוסיית התוצאה](family-02-reference-metrics/SOLUTIONS.md#section-2-2) · [שאלות 4–5](family-02-reference-metrics/QUESTIONS.md#section-2-2)
+- **2.3** · [השוואה למדד המבוסס על אגרגציה קודמת](family-02-reference-metrics/SOLUTIONS.md#section-2-3) · [שאלות 6–8](family-02-reference-metrics/QUESTIONS.md#section-2-3)
+- **2.4** · [השוואה למדד קבוצתי](family-02-reference-metrics/SOLUTIONS.md#section-2-4) · [שאלות 9–11](family-02-reference-metrics/QUESTIONS.md#section-2-4)
+- **2.5** · [מדד ייחוס התלוי ברשומה הנוכחית](family-02-reference-metrics/SOLUTIONS.md#section-2-5) · [שאלות 12–13](family-02-reference-metrics/QUESTIONS.md#section-2-5)
+- **2.6** · [פונקציות חלון בסיסיות](family-02-reference-metrics/SOLUTIONS.md#section-2-6) · [שאלות 14–18](family-02-reference-metrics/QUESTIONS.md#section-2-6)
+- **2.7** · [שילוב מספר מדדי ייחוס וחישוב תרומה לשלם](family-02-reference-metrics/SOLUTIONS.md#section-2-7) · [שאלות 19–21](family-02-reference-metrics/QUESTIONS.md#section-2-7)
+- **2.8** · [תרגול עצמאי משולב](family-02-reference-metrics/SOLUTIONS.md#section-2-8) · [שאלות 22–28](family-02-reference-metrics/QUESTIONS.md#section-2-8)
+
+### משפחה 3 — קיום והיעדר פעילות
+
+- **3.1** · [קיום והיעדר פעילות בסיסיים](family-03-existence/SOLUTIONS.md#section-3-1) · [שאלות 1–2](family-03-existence/QUESTIONS.md#section-3-1)
+- **3.2** · [קיום והיעדר פעילות העומדת בתנאי](family-03-existence/SOLUTIONS.md#section-3-2) · [שאלות 3–5](family-03-existence/QUESTIONS.md#section-3-2)
+- **3.3** · [מפתחות חסרים וקשרים עקיפים](family-03-existence/SOLUTIONS.md#section-3-3) · [שאלות 6–8](family-03-existence/QUESTIONS.md#section-3-3)
+- **3.4** · [שילוב מספר דרישות קיום](family-03-existence/SOLUTIONS.md#section-3-4) · [שאלות 9–12](family-03-existence/QUESTIONS.md#section-3-4)
+- **3.5** · [קיום והיעדר לפי תנאי מצטבר](family-03-existence/SOLUTIONS.md#section-3-5) · [שאלות 13–14](family-03-existence/QUESTIONS.md#section-3-5)
+- **3.6** · [פעולות בין אוכלוסיות](family-03-existence/SOLUTIONS.md#section-3-6) · [שאלות 15–17](family-03-existence/QUESTIONS.md#section-3-6)
+- **3.7** · [תרגול עצמאי משולב](family-03-existence/SOLUTIONS.md#section-3-7) · [שאלות 18–21](family-03-existence/QUESTIONS.md#section-3-7)
+
+### משפחה 4 — שיעורים ויחסים
+
+- **4.1** · [הגדרת אוכלוסיות המונה והמכנה](family-04-ratios/SOLUTIONS.md#section-4-1) · [שאלות 1–3](family-04-ratios/QUESTIONS.md#section-4-1)
+- **4.2** · [זכאות המבוססת על מדד מחושב](family-04-ratios/SOLUTIONS.md#section-4-2) · [שאלות 4–5](family-04-ratios/QUESTIONS.md#section-4-2)
+- **4.3** · [שימור אוכלוסיית הבסיס](family-04-ratios/SOLUTIONS.md#section-4-3) · [שאלות 6–8](family-04-ratios/QUESTIONS.md#section-4-3)
+- **4.4** · [יחס בין מדדים ברמות פירוט ובמקורות שונים](family-04-ratios/SOLUTIONS.md#section-4-4) · [שאלות 9–10](family-04-ratios/QUESTIONS.md#section-4-4)
+- **4.5** · [יחס כולל, ממוצע יחסים וממוצע משוקלל](family-04-ratios/SOLUTIONS.md#section-4-5) · [שאלות 11–12](family-04-ratios/QUESTIONS.md#section-4-5)
+- **4.6** · [חישובים יחסיים לפי קבוצות](family-04-ratios/SOLUTIONS.md#section-4-6) · [שאלות 13–17](family-04-ratios/QUESTIONS.md#section-4-6)
+- **4.7** · [תרגול עצמאי משולב](family-04-ratios/SOLUTIONS.md#section-4-7) · [שאלות 18–22](family-04-ratios/QUESTIONS.md#section-4-7)
+
+### משפחה 5 — דירוג ובחירת רשומות
+
+- **5.1** · [בחירת רשומות מכלל האוכלוסייה](family-05-ranking/SOLUTIONS.md#section-5-1) · [שאלות 1–2](family-05-ranking/QUESTIONS.md#section-5-1)
+- **5.2** · [דירוג וטיפול בשוויון](family-05-ranking/SOLUTIONS.md#section-5-2) · [שאלות 3–5](family-05-ranking/QUESTIONS.md#section-5-2)
+- **5.3** · [דירוג ובחירה בתוך קבוצה](family-05-ranking/SOLUTIONS.md#section-5-3) · [שאלות 6–8](family-05-ranking/QUESTIONS.md#section-5-3)
+- **5.4** · [בחירת רשומות לפי מיקום וסדר הסינון](family-05-ranking/SOLUTIONS.md#section-5-4) · [שאלות 9–13](family-05-ranking/QUESTIONS.md#section-5-4)
+- **5.5** · [דירוג לפי מדד מחושב](family-05-ranking/SOLUTIONS.md#section-5-5) · [שאלות 14–16](family-05-ranking/QUESTIONS.md#section-5-5)
+- **5.6** · [דירוג יחסי וחלוקה לקבוצות](family-05-ranking/SOLUTIONS.md#section-5-6) · [שאלות 17–20](family-05-ranking/QUESTIONS.md#section-5-6)
+- **5.7** · [בחירה לפי סדר עדיפויות עסקי](family-05-ranking/SOLUTIONS.md#section-5-7) · [שאלות 21–22](family-05-ranking/QUESTIONS.md#section-5-7)
+- **5.8** · [תרגול עצמאי משולב](family-05-ranking/SOLUTIONS.md#section-5-8) · [שאלות 23–26](family-05-ranking/QUESTIONS.md#section-5-8)
+
 ## איך מתרגלים
 
 1. פתחו שאלה אחת מתוך המסלול. נסחו את יחידת הפלט, האוכלוסייה והחישובים הדרושים לפני כתיבת הקוד.

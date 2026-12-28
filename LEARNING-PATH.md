@@ -4,90 +4,92 @@
 
 80 שאלות במסלול המלא. ליבה מלמדת החלטה או כלי, שילוב בודק בחירה עצמאית וחיזוק זמין לפי הצורך. המסלול הוא המלצה פדגוגית. לאחר 1.24 נשארות 64 שאלות במסלול, בהנחה שהחומר הקודם מובן.
 
+עמודת המזהה פותחת את השאלה עצמה. עמודת תת־הפרק פותחת את קבוצת השאלות שלה.
+
 ## סדר התרגול
 
-| שלב | מזהה | שאלה | סוג | רפרנס |
-|---:|---|---|---|---|
-| 1 | [1.1](family-01-aggregations/QUESTIONS.md#q1) | היקף הזמנות | ליבה | [1.1](family-01-aggregations/SOLUTIONS.md#q1) |
-| 2 | [1.2](family-01-aggregations/QUESTIONS.md#q2) | הכנסה שנתית ושווי הזמנה ממוצע | ליבה | [1.2](family-01-aggregations/SOLUTIONS.md#q2) |
-| 3 | [1.3](family-01-aggregations/QUESTIONS.md#q3) | מספר קונים | ליבה | [1.3](family-01-aggregations/SOLUTIONS.md#q3) |
-| 4 | [1.4](family-01-aggregations/QUESTIONS.md#q4) | פעילות לקוחות | ליבה | [1.4](family-01-aggregations/SOLUTIONS.md#q4) |
-| 5 | [1.5](family-01-aggregations/QUESTIONS.md#q5) | הכנסות חודשיות | ליבה | [1.5](family-01-aggregations/SOLUTIONS.md#q5) |
-| 6 | [1.8](family-01-aggregations/QUESTIONS.md#q8) | רשימת קונים חוזרים | ליבה | [1.8](family-01-aggregations/SOLUTIONS.md#q8) |
-| 7 | [1.10](family-01-aggregations/QUESTIONS.md#q10) | התפלגות סכומי הזמנות | ליבה | [1.10](family-01-aggregations/SOLUTIONS.md#q10) |
-| 8 | [1.11](family-01-aggregations/QUESTIONS.md#q11) | קונים לפי סכום הזמנה | ליבה | [1.11](family-01-aggregations/SOLUTIONS.md#q11) |
-| 9 | [1.12](family-01-aggregations/QUESTIONS.md#q12) | הכנסות לפי סכום הזמנה | ליבה | [1.12](family-01-aggregations/SOLUTIONS.md#q12) |
-| 10 | [1.13](family-01-aggregations/QUESTIONS.md#q13) | שווי לפי מדרגת הזמנה | ליבה | [1.13](family-01-aggregations/SOLUTIONS.md#q13) |
-| 11 | [1.17](family-01-aggregations/QUESTIONS.md#q17) | קונים עם הזמנות גדולות | שילוב | [1.17](family-01-aggregations/SOLUTIONS.md#q17) |
-| 12 | [1.18](family-01-aggregations/QUESTIONS.md#q18) | הכנסה לפי ערוץ | ליבה | [1.18](family-01-aggregations/SOLUTIONS.md#q18) |
-| 13 | [1.19](family-01-aggregations/QUESTIONS.md#q19) | יחידות שנרכשו לפי לקוח | ליבה | [1.19](family-01-aggregations/SOLUTIONS.md#q19) |
-| 14 | [1.20](family-01-aggregations/QUESTIONS.md#q20) | מספר הזמנות המכילות פריטים | ליבה | [1.20](family-01-aggregations/SOLUTIONS.md#q20) |
-| 15 | [1.21](family-01-aggregations/QUESTIONS.md#q21) | סכום הזמנה וכמות יחידות | ליבה | [1.21](family-01-aggregations/SOLUTIONS.md#q21) |
-| 16 | [1.24](family-01-aggregations/QUESTIONS.md#q24) | הזמנות לפי מחיר יחידה | ליבה | [1.24](family-01-aggregations/SOLUTIONS.md#q24) |
-| 17 | [1.25](family-01-aggregations/QUESTIONS.md#q25) | קונים חוזרים | ליבה | [1.25](family-01-aggregations/SOLUTIONS.md#q25) |
-| 18 | [1.26](family-01-aggregations/QUESTIONS.md#q26) | פעילות חודשית לפי לקוח | ליבה | [1.26](family-01-aggregations/SOLUTIONS.md#q26) |
-| 19 | [1.28](family-01-aggregations/QUESTIONS.md#q28) | התפלגות תדירות רכישה | ליבה | [1.28](family-01-aggregations/SOLUTIONS.md#q28) |
-| 20 | [1.29](family-01-aggregations/QUESTIONS.md#q29) | התפלגות קונים לפי מדרגת הוצאה | ליבה | [1.29](family-01-aggregations/SOLUTIONS.md#q29) |
-| 21 | [1.33](family-01-aggregations/QUESTIONS.md#q33) | הכנסות ויחידות לפי לקוח | ליבה | [1.33](family-01-aggregations/SOLUTIONS.md#q33) |
-| 22 | [1.34](family-01-aggregations/QUESTIONS.md#q34) | הוצאה על הזמנות עם פריטים יקרים | ליבה | [1.34](family-01-aggregations/SOLUTIONS.md#q34) |
-| 23 | [1.35](family-01-aggregations/QUESTIONS.md#q35) | יחידות וניסיונות תשלום להזמנה | ליבה | [1.35](family-01-aggregations/SOLUTIONS.md#q35) |
-| 24 | [1.37](family-01-aggregations/QUESTIONS.md#q37) | הוצאה שנתית וניסיונות תשלום כושלים | שילוב | [1.37](family-01-aggregations/SOLUTIONS.md#q37) |
-| 25 | [1.46](family-01-aggregations/QUESTIONS.md#q46) | פעילות קונים והיקף מכירות לפי ערוץ | שילוב | [1.46](family-01-aggregations/SOLUTIONS.md#q46) |
-| 26 | [2.1](family-02-reference-metrics/QUESTIONS.md#q1) | הזמנות חריגות בגודלן | ליבה | [2.1](family-02-reference-metrics/SOLUTIONS.md#q1) |
-| 27 | [2.3](family-02-reference-metrics/QUESTIONS.md#q3) | ממוצע הזמנה לקונה | ליבה | [2.3](family-02-reference-metrics/SOLUTIONS.md#q3) |
-| 28 | [2.4](family-02-reference-metrics/QUESTIONS.md#q4) | רף מהשנה הקודמת | ליבה | [2.4](family-02-reference-metrics/SOLUTIONS.md#q4) |
-| 29 | [2.6](family-02-reference-metrics/QUESTIONS.md#q6) | תדירות רכישה גבוהה | ליבה | [2.6](family-02-reference-metrics/SOLUTIONS.md#q6) |
-| 30 | [2.8](family-02-reference-metrics/QUESTIONS.md#q8) | קונים קבועים מעל הממוצע | ליבה | [2.8](family-02-reference-metrics/SOLUTIONS.md#q8) |
-| 31 | [2.9](family-02-reference-metrics/QUESTIONS.md#q9) | הזמנות מעל הממוצע האישי | ליבה | [2.9](family-02-reference-metrics/SOLUTIONS.md#q9) |
-| 32 | [2.12](family-02-reference-metrics/QUESTIONS.md#q12) | מחירי קטלוג בתוך קטגוריה | ליבה | [2.12](family-02-reference-metrics/SOLUTIONS.md#q12) |
-| 33 | [2.14](family-02-reference-metrics/QUESTIONS.md#q14) | שווי הזמנה לצד הממוצע | ליבה | [2.14](family-02-reference-metrics/SOLUTIONS.md#q14) |
-| 34 | [2.15](family-02-reference-metrics/QUESTIONS.md#q15) | פרופיל הזמנה אישי | ליבה | [2.15](family-02-reference-metrics/SOLUTIONS.md#q15) |
-| 35 | [2.16](family-02-reference-metrics/QUESTIONS.md#q16) | חריגות אישיות לבדיקה | ליבה | [2.16](family-02-reference-metrics/SOLUTIONS.md#q16) |
-| 36 | [2.17](family-02-reference-metrics/QUESTIONS.md#q17) | מכירות מוצרים מעל המקובל | ליבה | [2.17](family-02-reference-metrics/SOLUTIONS.md#q17) |
-| 37 | [2.18](family-02-reference-metrics/QUESTIONS.md#q18) | הזמנות חריגות בדצמבר | ליבה | [2.18](family-02-reference-metrics/SOLUTIONS.md#q18) |
-| 38 | [2.20](family-02-reference-metrics/QUESTIONS.md#q20) | הזמנות בולטות בשני קני מידה | שילוב | [2.20](family-02-reference-metrics/SOLUTIONS.md#q20) |
-| 39 | [2.21](family-02-reference-metrics/QUESTIONS.md#q21) | תרומת מוצר לקטגוריה | ליבה | [2.21](family-02-reference-metrics/SOLUTIONS.md#q21) |
-| 40 | [2.26](family-02-reference-metrics/QUESTIONS.md#q26) | קונים מעל ממוצע הערוץ | שילוב | [2.26](family-02-reference-metrics/SOLUTIONS.md#q26) |
-| 41 | [2.28](family-02-reference-metrics/QUESTIONS.md#q28) | הזמנה כפולה מהרגיל | ליבה | [2.28](family-02-reference-metrics/SOLUTIONS.md#q28) |
-| 42 | [3.1](family-03-existence/QUESTIONS.md#q1) | לקוחות שקנו השנה | ליבה | [3.1](family-03-existence/SOLUTIONS.md#q1) |
-| 43 | [3.2](family-03-existence/QUESTIONS.md#q2) | לקוחות ללא הזמנות | ליבה | [3.2](family-03-existence/SOLUTIONS.md#q2) |
-| 44 | [3.5](family-03-existence/QUESTIONS.md#q5) | קונים של הזמנות קטנות בלבד | ליבה | [3.5](family-03-existence/SOLUTIONS.md#q5) |
-| 45 | [3.6](family-03-existence/QUESTIONS.md#q6) | הזמנות ללא תשלום מוצלח | ליבה | [3.6](family-03-existence/SOLUTIONS.md#q6) |
-| 46 | [3.8](family-03-existence/QUESTIONS.md#q8) | קונים של מוצר מסוים | ליבה | [3.8](family-03-existence/SOLUTIONS.md#q8) |
-| 47 | [3.9](family-03-existence/QUESTIONS.md#q9) | לקוחות שחזרו לקנות | ליבה | [3.9](family-03-existence/SOLUTIONS.md#q9) |
-| 48 | [3.10](family-03-existence/QUESTIONS.md#q10) | קונים שלא חזרו | ליבה | [3.10](family-03-existence/SOLUTIONS.md#q10) |
-| 49 | [3.11](family-03-existence/QUESTIONS.md#q11) | קנייה משתי קטגוריות | ליבה | [3.11](family-03-existence/SOLUTIONS.md#q11) |
-| 50 | [3.12](family-03-existence/QUESTIONS.md#q12) | שתי קטגוריות בסל אחד | ליבה | [3.12](family-03-existence/SOLUTIONS.md#q12) |
-| 51 | [3.15](family-03-existence/QUESTIONS.md#q15) | ביקור או קנייה | ליבה | [3.15](family-03-existence/SOLUTIONS.md#q15) |
-| 52 | [3.16](family-03-existence/QUESTIONS.md#q16) | פעילות מסוג אחד בלבד | ליבה | [3.16](family-03-existence/SOLUTIONS.md#q16) |
-| 53 | [3.19](family-03-existence/QUESTIONS.md#q19) | קנייה מכל הקטגוריות | שילוב | [3.19](family-03-existence/SOLUTIONS.md#q19) |
-| 54 | [3.21](family-03-existence/QUESTIONS.md#q21) | תשלום שהצליח וגם נכשל | שילוב | [3.21](family-03-existence/SOLUTIONS.md#q21) |
-| 55 | [4.2](family-04-ratios/QUESTIONS.md#q2) | מעבר מסל לקופה | ליבה | [4.2](family-04-ratios/SOLUTIONS.md#q2) |
-| 56 | [4.3](family-04-ratios/QUESTIONS.md#q3) | מבקרים שקנו | ליבה | [4.3](family-04-ratios/SOLUTIONS.md#q3) |
-| 57 | [4.5](family-04-ratios/QUESTIONS.md#q5) | הוצאה גבוהה בקרב קונים חוזרים | ליבה | [4.5](family-04-ratios/SOLUTIONS.md#q5) |
-| 58 | [4.6](family-04-ratios/QUESTIONS.md#q6) | רכישה בקרב נרשמי ינואר | ליבה | [4.6](family-04-ratios/SOLUTIONS.md#q6) |
-| 59 | [4.10](family-04-ratios/QUESTIONS.md#q10) | עומס תשלומים ביחס למכירות | ליבה | [4.10](family-04-ratios/SOLUTIONS.md#q10) |
-| 60 | [4.11](family-04-ratios/QUESTIONS.md#q11) | חודש טיפוסי לעומת הביקור הטיפוסי | ליבה | [4.11](family-04-ratios/SOLUTIONS.md#q11) |
-| 61 | [4.12](family-04-ratios/QUESTIONS.md#q12) | מחיר ליחידה שנמכרה | ליבה | [4.12](family-04-ratios/SOLUTIONS.md#q12) |
-| 62 | [4.13](family-04-ratios/QUESTIONS.md#q13) | המרות לפי ערוץ | שילוב | [4.13](family-04-ratios/SOLUTIONS.md#q13) |
-| 63 | [4.17](family-04-ratios/QUESTIONS.md#q17) | המרת סלים בערוצים פעילים | ליבה | [4.17](family-04-ratios/SOLUTIONS.md#q17) |
-| 64 | [4.20](family-04-ratios/QUESTIONS.md#q20) | שינוי בהכנסה השנתית | ליבה | [4.20](family-04-ratios/SOLUTIONS.md#q20) |
-| 65 | [4.22](family-04-ratios/QUESTIONS.md#q22) | קונים מקטגוריות שונות | שילוב | [4.22](family-04-ratios/SOLUTIONS.md#q22) |
-| 66 | [5.1](family-05-ranking/QUESTIONS.md#q1) | עשר ההזמנות הגדולות | ליבה | [5.1](family-05-ranking/SOLUTIONS.md#q1) |
-| 67 | [5.6](family-05-ranking/QUESTIONS.md#q6) | שלוש הזמנות לכל לקוח | ליבה | [5.6](family-05-ranking/SOLUTIONS.md#q6) |
-| 68 | [5.7](family-05-ranking/QUESTIONS.md#q7) | שלוש הראשונות וכל השוות | ליבה | [5.7](family-05-ranking/SOLUTIONS.md#q7) |
-| 69 | [5.8](family-05-ranking/QUESTIONS.md#q8) | שלוש מדרגות ההוצאה הגבוהות | ליבה | [5.8](family-05-ranking/SOLUTIONS.md#q8) |
-| 70 | [5.9](family-05-ranking/QUESTIONS.md#q9) | ההזמנה האחרונה בשנה | ליבה | [5.9](family-05-ranking/SOLUTIONS.md#q9) |
-| 71 | [2.13](family-02-reference-metrics/QUESTIONS.md#q13) | שיא אישי חדש | שילוב | [2.13](family-02-reference-metrics/SOLUTIONS.md#q13) |
-| 72 | [5.11](family-05-ranking/QUESTIONS.md#q11) | הרכישה הגדולה הראשונה | ליבה | [5.11](family-05-ranking/SOLUTIONS.md#q11) |
-| 73 | [5.12](family-05-ranking/QUESTIONS.md#q12) | קנייה גדולה כבר בהתחלה | ליבה | [5.12](family-05-ranking/SOLUTIONS.md#q12) |
-| 74 | [5.15](family-05-ranking/QUESTIONS.md#q15) | מובילי ערוצי הגיוס | ליבה | [5.15](family-05-ranking/SOLUTIONS.md#q15) |
-| 75 | [5.16](family-05-ranking/QUESTIONS.md#q16) | ערוצים לפי הצלחה בקופה | שילוב | [5.16](family-05-ranking/SOLUTIONS.md#q16) |
-| 76 | [5.17](family-05-ranking/QUESTIONS.md#q17) | ארבע קבוצות קונים | ליבה | [5.17](family-05-ranking/SOLUTIONS.md#q17) |
-| 77 | [5.18](family-05-ranking/QUESTIONS.md#q18) | מיקום יחסי בהוצאה | ליבה | [5.18](family-05-ranking/SOLUTIONS.md#q18) |
-| 78 | [5.19](family-05-ranking/QUESTIONS.md#q19) | שיעור הקונים עד כל סכום | ליבה | [5.19](family-05-ranking/SOLUTIONS.md#q19) |
-| 79 | [5.21](family-05-ranking/QUESTIONS.md#q21) | ניסיון התשלום המייצג | ליבה | [5.21](family-05-ranking/SOLUTIONS.md#q21) |
-| 80 | [5.24](family-05-ranking/QUESTIONS.md#q24) | הזמנה אחרונה שלא שולמה בהצלחה | שילוב | [5.24](family-05-ranking/SOLUTIONS.md#q24) |
+| שלב | מזהה | שאלה | תת־פרק | סוג | רפרנס |
+|---:|---|---|---|---|---|
+| 1 | [1.1](family-01-aggregations/QUESTIONS.md#q1) | היקף הזמנות | [1.1](family-01-aggregations/QUESTIONS.md#section-1-1) | ליבה | [1.1](family-01-aggregations/SOLUTIONS.md#q1) |
+| 2 | [1.2](family-01-aggregations/QUESTIONS.md#q2) | הכנסה שנתית ושווי הזמנה ממוצע | [1.1](family-01-aggregations/QUESTIONS.md#section-1-1) | ליבה | [1.2](family-01-aggregations/SOLUTIONS.md#q2) |
+| 3 | [1.3](family-01-aggregations/QUESTIONS.md#q3) | מספר קונים | [1.1](family-01-aggregations/QUESTIONS.md#section-1-1) | ליבה | [1.3](family-01-aggregations/SOLUTIONS.md#q3) |
+| 4 | [1.4](family-01-aggregations/QUESTIONS.md#q4) | פעילות לקוחות | [1.2](family-01-aggregations/QUESTIONS.md#section-1-2) | ליבה | [1.4](family-01-aggregations/SOLUTIONS.md#q4) |
+| 5 | [1.5](family-01-aggregations/QUESTIONS.md#q5) | הכנסות חודשיות | [1.2](family-01-aggregations/QUESTIONS.md#section-1-2) | ליבה | [1.5](family-01-aggregations/SOLUTIONS.md#q5) |
+| 6 | [1.8](family-01-aggregations/QUESTIONS.md#q8) | רשימת קונים חוזרים | [1.3](family-01-aggregations/QUESTIONS.md#section-1-3) | ליבה | [1.8](family-01-aggregations/SOLUTIONS.md#q8) |
+| 7 | [1.10](family-01-aggregations/QUESTIONS.md#q10) | התפלגות סכומי הזמנות | [1.4](family-01-aggregations/QUESTIONS.md#section-1-4) | ליבה | [1.10](family-01-aggregations/SOLUTIONS.md#q10) |
+| 8 | [1.11](family-01-aggregations/QUESTIONS.md#q11) | קונים לפי סכום הזמנה | [1.4](family-01-aggregations/QUESTIONS.md#section-1-4) | ליבה | [1.11](family-01-aggregations/SOLUTIONS.md#q11) |
+| 9 | [1.12](family-01-aggregations/QUESTIONS.md#q12) | הכנסות לפי סכום הזמנה | [1.4](family-01-aggregations/QUESTIONS.md#section-1-4) | ליבה | [1.12](family-01-aggregations/SOLUTIONS.md#q12) |
+| 10 | [1.13](family-01-aggregations/QUESTIONS.md#q13) | שווי לפי מדרגת הזמנה | [1.4](family-01-aggregations/QUESTIONS.md#section-1-4) | ליבה | [1.13](family-01-aggregations/SOLUTIONS.md#q13) |
+| 11 | [1.17](family-01-aggregations/QUESTIONS.md#q17) | קונים עם הזמנות גדולות | [1.4](family-01-aggregations/QUESTIONS.md#section-1-4) | שילוב | [1.17](family-01-aggregations/SOLUTIONS.md#q17) |
+| 12 | [1.18](family-01-aggregations/QUESTIONS.md#q18) | הכנסה לפי ערוץ | [1.5](family-01-aggregations/QUESTIONS.md#section-1-5) | ליבה | [1.18](family-01-aggregations/SOLUTIONS.md#q18) |
+| 13 | [1.19](family-01-aggregations/QUESTIONS.md#q19) | יחידות שנרכשו לפי לקוח | [1.5](family-01-aggregations/QUESTIONS.md#section-1-5) | ליבה | [1.19](family-01-aggregations/SOLUTIONS.md#q19) |
+| 14 | [1.20](family-01-aggregations/QUESTIONS.md#q20) | מספר הזמנות המכילות פריטים | [1.5](family-01-aggregations/QUESTIONS.md#section-1-5) | ליבה | [1.20](family-01-aggregations/SOLUTIONS.md#q20) |
+| 15 | [1.21](family-01-aggregations/QUESTIONS.md#q21) | סכום הזמנה וכמות יחידות | [1.5](family-01-aggregations/QUESTIONS.md#section-1-5) | ליבה | [1.21](family-01-aggregations/SOLUTIONS.md#q21) |
+| 16 | [1.24](family-01-aggregations/QUESTIONS.md#q24) | הזמנות לפי מחיר יחידה | [1.5](family-01-aggregations/QUESTIONS.md#section-1-5) | ליבה | [1.24](family-01-aggregations/SOLUTIONS.md#q24) |
+| 17 | [1.25](family-01-aggregations/QUESTIONS.md#q25) | קונים חוזרים | [1.6](family-01-aggregations/QUESTIONS.md#section-1-6) | ליבה | [1.25](family-01-aggregations/SOLUTIONS.md#q25) |
+| 18 | [1.26](family-01-aggregations/QUESTIONS.md#q26) | פעילות חודשית לפי לקוח | [1.6](family-01-aggregations/QUESTIONS.md#section-1-6) | ליבה | [1.26](family-01-aggregations/SOLUTIONS.md#q26) |
+| 19 | [1.28](family-01-aggregations/QUESTIONS.md#q28) | התפלגות תדירות רכישה | [1.7](family-01-aggregations/QUESTIONS.md#section-1-7) | ליבה | [1.28](family-01-aggregations/SOLUTIONS.md#q28) |
+| 20 | [1.29](family-01-aggregations/QUESTIONS.md#q29) | התפלגות קונים לפי מדרגת הוצאה | [1.7](family-01-aggregations/QUESTIONS.md#section-1-7) | ליבה | [1.29](family-01-aggregations/SOLUTIONS.md#q29) |
+| 21 | [1.33](family-01-aggregations/QUESTIONS.md#q33) | הכנסות ויחידות לפי לקוח | [1.8](family-01-aggregations/QUESTIONS.md#section-1-8) | ליבה | [1.33](family-01-aggregations/SOLUTIONS.md#q33) |
+| 22 | [1.34](family-01-aggregations/QUESTIONS.md#q34) | הוצאה על הזמנות עם פריטים יקרים | [1.8](family-01-aggregations/QUESTIONS.md#section-1-8) | ליבה | [1.34](family-01-aggregations/SOLUTIONS.md#q34) |
+| 23 | [1.35](family-01-aggregations/QUESTIONS.md#q35) | יחידות וניסיונות תשלום להזמנה | [1.9](family-01-aggregations/QUESTIONS.md#section-1-9) | ליבה | [1.35](family-01-aggregations/SOLUTIONS.md#q35) |
+| 24 | [1.37](family-01-aggregations/QUESTIONS.md#q37) | הוצאה שנתית וניסיונות תשלום כושלים | [1.9](family-01-aggregations/QUESTIONS.md#section-1-9) | שילוב | [1.37](family-01-aggregations/SOLUTIONS.md#q37) |
+| 25 | [1.46](family-01-aggregations/QUESTIONS.md#q46) | פעילות קונים והיקף מכירות לפי ערוץ | [1.10](family-01-aggregations/QUESTIONS.md#section-1-10) | שילוב | [1.46](family-01-aggregations/SOLUTIONS.md#q46) |
+| 26 | [2.1](family-02-reference-metrics/QUESTIONS.md#q1) | הזמנות חריגות בגודלן | [2.1](family-02-reference-metrics/QUESTIONS.md#section-2-1) | ליבה | [2.1](family-02-reference-metrics/SOLUTIONS.md#q1) |
+| 27 | [2.3](family-02-reference-metrics/QUESTIONS.md#q3) | ממוצע הזמנה לקונה | [2.1](family-02-reference-metrics/QUESTIONS.md#section-2-1) | ליבה | [2.3](family-02-reference-metrics/SOLUTIONS.md#q3) |
+| 28 | [2.4](family-02-reference-metrics/QUESTIONS.md#q4) | רף מהשנה הקודמת | [2.2](family-02-reference-metrics/QUESTIONS.md#section-2-2) | ליבה | [2.4](family-02-reference-metrics/SOLUTIONS.md#q4) |
+| 29 | [2.6](family-02-reference-metrics/QUESTIONS.md#q6) | תדירות רכישה גבוהה | [2.3](family-02-reference-metrics/QUESTIONS.md#section-2-3) | ליבה | [2.6](family-02-reference-metrics/SOLUTIONS.md#q6) |
+| 30 | [2.8](family-02-reference-metrics/QUESTIONS.md#q8) | קונים קבועים מעל הממוצע | [2.3](family-02-reference-metrics/QUESTIONS.md#section-2-3) | ליבה | [2.8](family-02-reference-metrics/SOLUTIONS.md#q8) |
+| 31 | [2.9](family-02-reference-metrics/QUESTIONS.md#q9) | הזמנות מעל הממוצע האישי | [2.4](family-02-reference-metrics/QUESTIONS.md#section-2-4) | ליבה | [2.9](family-02-reference-metrics/SOLUTIONS.md#q9) |
+| 32 | [2.12](family-02-reference-metrics/QUESTIONS.md#q12) | מחירי קטלוג בתוך קטגוריה | [2.5](family-02-reference-metrics/QUESTIONS.md#section-2-5) | ליבה | [2.12](family-02-reference-metrics/SOLUTIONS.md#q12) |
+| 33 | [2.14](family-02-reference-metrics/QUESTIONS.md#q14) | שווי הזמנה לצד הממוצע | [2.6](family-02-reference-metrics/QUESTIONS.md#section-2-6) | ליבה | [2.14](family-02-reference-metrics/SOLUTIONS.md#q14) |
+| 34 | [2.15](family-02-reference-metrics/QUESTIONS.md#q15) | פרופיל הזמנה אישי | [2.6](family-02-reference-metrics/QUESTIONS.md#section-2-6) | ליבה | [2.15](family-02-reference-metrics/SOLUTIONS.md#q15) |
+| 35 | [2.16](family-02-reference-metrics/QUESTIONS.md#q16) | חריגות אישיות לבדיקה | [2.6](family-02-reference-metrics/QUESTIONS.md#section-2-6) | ליבה | [2.16](family-02-reference-metrics/SOLUTIONS.md#q16) |
+| 36 | [2.17](family-02-reference-metrics/QUESTIONS.md#q17) | מכירות מוצרים מעל המקובל | [2.6](family-02-reference-metrics/QUESTIONS.md#section-2-6) | ליבה | [2.17](family-02-reference-metrics/SOLUTIONS.md#q17) |
+| 37 | [2.18](family-02-reference-metrics/QUESTIONS.md#q18) | הזמנות חריגות בדצמבר | [2.6](family-02-reference-metrics/QUESTIONS.md#section-2-6) | ליבה | [2.18](family-02-reference-metrics/SOLUTIONS.md#q18) |
+| 38 | [2.20](family-02-reference-metrics/QUESTIONS.md#q20) | הזמנות בולטות בשני קני מידה | [2.7](family-02-reference-metrics/QUESTIONS.md#section-2-7) | שילוב | [2.20](family-02-reference-metrics/SOLUTIONS.md#q20) |
+| 39 | [2.21](family-02-reference-metrics/QUESTIONS.md#q21) | תרומת מוצר לקטגוריה | [2.7](family-02-reference-metrics/QUESTIONS.md#section-2-7) | ליבה | [2.21](family-02-reference-metrics/SOLUTIONS.md#q21) |
+| 40 | [2.26](family-02-reference-metrics/QUESTIONS.md#q26) | קונים מעל ממוצע הערוץ | [2.8](family-02-reference-metrics/QUESTIONS.md#section-2-8) | שילוב | [2.26](family-02-reference-metrics/SOLUTIONS.md#q26) |
+| 41 | [2.28](family-02-reference-metrics/QUESTIONS.md#q28) | הזמנה כפולה מהרגיל | [2.8](family-02-reference-metrics/QUESTIONS.md#section-2-8) | ליבה | [2.28](family-02-reference-metrics/SOLUTIONS.md#q28) |
+| 42 | [3.1](family-03-existence/QUESTIONS.md#q1) | לקוחות שקנו השנה | [3.1](family-03-existence/QUESTIONS.md#section-3-1) | ליבה | [3.1](family-03-existence/SOLUTIONS.md#q1) |
+| 43 | [3.2](family-03-existence/QUESTIONS.md#q2) | לקוחות ללא הזמנות | [3.1](family-03-existence/QUESTIONS.md#section-3-1) | ליבה | [3.2](family-03-existence/SOLUTIONS.md#q2) |
+| 44 | [3.5](family-03-existence/QUESTIONS.md#q5) | קונים של הזמנות קטנות בלבד | [3.2](family-03-existence/QUESTIONS.md#section-3-2) | ליבה | [3.5](family-03-existence/SOLUTIONS.md#q5) |
+| 45 | [3.6](family-03-existence/QUESTIONS.md#q6) | הזמנות ללא תשלום מוצלח | [3.3](family-03-existence/QUESTIONS.md#section-3-3) | ליבה | [3.6](family-03-existence/SOLUTIONS.md#q6) |
+| 46 | [3.8](family-03-existence/QUESTIONS.md#q8) | קונים של מוצר מסוים | [3.3](family-03-existence/QUESTIONS.md#section-3-3) | ליבה | [3.8](family-03-existence/SOLUTIONS.md#q8) |
+| 47 | [3.9](family-03-existence/QUESTIONS.md#q9) | לקוחות שחזרו לקנות | [3.4](family-03-existence/QUESTIONS.md#section-3-4) | ליבה | [3.9](family-03-existence/SOLUTIONS.md#q9) |
+| 48 | [3.10](family-03-existence/QUESTIONS.md#q10) | קונים שלא חזרו | [3.4](family-03-existence/QUESTIONS.md#section-3-4) | ליבה | [3.10](family-03-existence/SOLUTIONS.md#q10) |
+| 49 | [3.11](family-03-existence/QUESTIONS.md#q11) | קנייה משתי קטגוריות | [3.4](family-03-existence/QUESTIONS.md#section-3-4) | ליבה | [3.11](family-03-existence/SOLUTIONS.md#q11) |
+| 50 | [3.12](family-03-existence/QUESTIONS.md#q12) | שתי קטגוריות בסל אחד | [3.4](family-03-existence/QUESTIONS.md#section-3-4) | ליבה | [3.12](family-03-existence/SOLUTIONS.md#q12) |
+| 51 | [3.15](family-03-existence/QUESTIONS.md#q15) | ביקור או קנייה | [3.6](family-03-existence/QUESTIONS.md#section-3-6) | ליבה | [3.15](family-03-existence/SOLUTIONS.md#q15) |
+| 52 | [3.16](family-03-existence/QUESTIONS.md#q16) | פעילות מסוג אחד בלבד | [3.6](family-03-existence/QUESTIONS.md#section-3-6) | ליבה | [3.16](family-03-existence/SOLUTIONS.md#q16) |
+| 53 | [3.19](family-03-existence/QUESTIONS.md#q19) | קנייה מכל הקטגוריות | [3.7](family-03-existence/QUESTIONS.md#section-3-7) | שילוב | [3.19](family-03-existence/SOLUTIONS.md#q19) |
+| 54 | [3.21](family-03-existence/QUESTIONS.md#q21) | תשלום שהצליח וגם נכשל | [3.7](family-03-existence/QUESTIONS.md#section-3-7) | שילוב | [3.21](family-03-existence/SOLUTIONS.md#q21) |
+| 55 | [4.2](family-04-ratios/QUESTIONS.md#q2) | מעבר מסל לקופה | [4.1](family-04-ratios/QUESTIONS.md#section-4-1) | ליבה | [4.2](family-04-ratios/SOLUTIONS.md#q2) |
+| 56 | [4.3](family-04-ratios/QUESTIONS.md#q3) | מבקרים שקנו | [4.1](family-04-ratios/QUESTIONS.md#section-4-1) | ליבה | [4.3](family-04-ratios/SOLUTIONS.md#q3) |
+| 57 | [4.5](family-04-ratios/QUESTIONS.md#q5) | הוצאה גבוהה בקרב קונים חוזרים | [4.2](family-04-ratios/QUESTIONS.md#section-4-2) | ליבה | [4.5](family-04-ratios/SOLUTIONS.md#q5) |
+| 58 | [4.6](family-04-ratios/QUESTIONS.md#q6) | רכישה בקרב נרשמי ינואר | [4.3](family-04-ratios/QUESTIONS.md#section-4-3) | ליבה | [4.6](family-04-ratios/SOLUTIONS.md#q6) |
+| 59 | [4.10](family-04-ratios/QUESTIONS.md#q10) | עומס תשלומים ביחס למכירות | [4.4](family-04-ratios/QUESTIONS.md#section-4-4) | ליבה | [4.10](family-04-ratios/SOLUTIONS.md#q10) |
+| 60 | [4.11](family-04-ratios/QUESTIONS.md#q11) | חודש טיפוסי לעומת הביקור הטיפוסי | [4.5](family-04-ratios/QUESTIONS.md#section-4-5) | ליבה | [4.11](family-04-ratios/SOLUTIONS.md#q11) |
+| 61 | [4.12](family-04-ratios/QUESTIONS.md#q12) | מחיר ליחידה שנמכרה | [4.5](family-04-ratios/QUESTIONS.md#section-4-5) | ליבה | [4.12](family-04-ratios/SOLUTIONS.md#q12) |
+| 62 | [4.13](family-04-ratios/QUESTIONS.md#q13) | המרות לפי ערוץ | [4.6](family-04-ratios/QUESTIONS.md#section-4-6) | שילוב | [4.13](family-04-ratios/SOLUTIONS.md#q13) |
+| 63 | [4.17](family-04-ratios/QUESTIONS.md#q17) | המרת סלים בערוצים פעילים | [4.6](family-04-ratios/QUESTIONS.md#section-4-6) | ליבה | [4.17](family-04-ratios/SOLUTIONS.md#q17) |
+| 64 | [4.20](family-04-ratios/QUESTIONS.md#q20) | שינוי בהכנסה השנתית | [4.7](family-04-ratios/QUESTIONS.md#section-4-7) | ליבה | [4.20](family-04-ratios/SOLUTIONS.md#q20) |
+| 65 | [4.22](family-04-ratios/QUESTIONS.md#q22) | קונים מקטגוריות שונות | [4.7](family-04-ratios/QUESTIONS.md#section-4-7) | שילוב | [4.22](family-04-ratios/SOLUTIONS.md#q22) |
+| 66 | [5.1](family-05-ranking/QUESTIONS.md#q1) | עשר ההזמנות הגדולות | [5.1](family-05-ranking/QUESTIONS.md#section-5-1) | ליבה | [5.1](family-05-ranking/SOLUTIONS.md#q1) |
+| 67 | [5.6](family-05-ranking/QUESTIONS.md#q6) | שלוש הזמנות לכל לקוח | [5.3](family-05-ranking/QUESTIONS.md#section-5-3) | ליבה | [5.6](family-05-ranking/SOLUTIONS.md#q6) |
+| 68 | [5.7](family-05-ranking/QUESTIONS.md#q7) | שלוש הראשונות וכל השוות | [5.3](family-05-ranking/QUESTIONS.md#section-5-3) | ליבה | [5.7](family-05-ranking/SOLUTIONS.md#q7) |
+| 69 | [5.8](family-05-ranking/QUESTIONS.md#q8) | שלוש מדרגות ההוצאה הגבוהות | [5.3](family-05-ranking/QUESTIONS.md#section-5-3) | ליבה | [5.8](family-05-ranking/SOLUTIONS.md#q8) |
+| 70 | [5.9](family-05-ranking/QUESTIONS.md#q9) | ההזמנה האחרונה בשנה | [5.4](family-05-ranking/QUESTIONS.md#section-5-4) | ליבה | [5.9](family-05-ranking/SOLUTIONS.md#q9) |
+| 71 | [2.13](family-02-reference-metrics/QUESTIONS.md#q13) | שיא אישי חדש | [2.5](family-02-reference-metrics/QUESTIONS.md#section-2-5) | שילוב | [2.13](family-02-reference-metrics/SOLUTIONS.md#q13) |
+| 72 | [5.11](family-05-ranking/QUESTIONS.md#q11) | הרכישה הגדולה הראשונה | [5.4](family-05-ranking/QUESTIONS.md#section-5-4) | ליבה | [5.11](family-05-ranking/SOLUTIONS.md#q11) |
+| 73 | [5.12](family-05-ranking/QUESTIONS.md#q12) | קנייה גדולה כבר בהתחלה | [5.4](family-05-ranking/QUESTIONS.md#section-5-4) | ליבה | [5.12](family-05-ranking/SOLUTIONS.md#q12) |
+| 74 | [5.15](family-05-ranking/QUESTIONS.md#q15) | מובילי ערוצי הגיוס | [5.5](family-05-ranking/QUESTIONS.md#section-5-5) | ליבה | [5.15](family-05-ranking/SOLUTIONS.md#q15) |
+| 75 | [5.16](family-05-ranking/QUESTIONS.md#q16) | ערוצים לפי הצלחה בקופה | [5.5](family-05-ranking/QUESTIONS.md#section-5-5) | שילוב | [5.16](family-05-ranking/SOLUTIONS.md#q16) |
+| 76 | [5.17](family-05-ranking/QUESTIONS.md#q17) | ארבע קבוצות קונים | [5.6](family-05-ranking/QUESTIONS.md#section-5-6) | ליבה | [5.17](family-05-ranking/SOLUTIONS.md#q17) |
+| 77 | [5.18](family-05-ranking/QUESTIONS.md#q18) | מיקום יחסי בהוצאה | [5.6](family-05-ranking/QUESTIONS.md#section-5-6) | ליבה | [5.18](family-05-ranking/SOLUTIONS.md#q18) |
+| 78 | [5.19](family-05-ranking/QUESTIONS.md#q19) | שיעור הקונים עד כל סכום | [5.6](family-05-ranking/QUESTIONS.md#section-5-6) | ליבה | [5.19](family-05-ranking/SOLUTIONS.md#q19) |
+| 79 | [5.21](family-05-ranking/QUESTIONS.md#q21) | ניסיון התשלום המייצג | [5.7](family-05-ranking/QUESTIONS.md#section-5-7) | ליבה | [5.21](family-05-ranking/SOLUTIONS.md#q21) |
+| 80 | [5.24](family-05-ranking/QUESTIONS.md#q24) | הזמנה אחרונה שלא שולמה בהצלחה | [5.8](family-05-ranking/QUESTIONS.md#section-5-8) | שילוב | [5.24](family-05-ranking/SOLUTIONS.md#q24) |
 
 ## חיזוק לפי צורך
 
