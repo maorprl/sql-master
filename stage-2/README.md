@@ -2,7 +2,7 @@
 
 [מסלול הלימוד](../LEARNING-PATH.md) · [שאלות חדשות](QUESTIONS.md) · [פתרונות חדשים](SOLUTIONS.md) · [סכמה](../SCHEMA.md)
 
-25 תחנות. 18 מהן מפנות לכל שאלות השילוב שכבר במסלול. אם פתרתם אותן עצמאית, אפשר לחזור רק למקומות שבהם התקשיתם ולפתור את שבע ההשלמות. מספר התחנה מציין סדר בלבד. מזהי המשפחות נשארו קבועים.
+25 תחנות. 18 מהן מפנות לכל שאלות השילוב שכבר במסלול. אם פתרתם אותן עצמאית, אפשר לחזור רק למקומות שבהם התקשיתם ולפתור את שבע ההשלמות. מספר התחנה מציין סדר בלבד. הקישורים מותאמים לתשע המשפחות.
 
 לפני פתיחת הפתרון, הגדירו מה מייצגת שורה בתוצאה, איזה חישוב חייב להקדים את הבא ואיזה מקרה קצה יחשוף טעות. אחרי הפתרון, הסבירו מה ישתבש אם תשנו את הסדר.
 
@@ -10,26 +10,26 @@
 
 | תחנה | שאלה | פתרון |
 |---|---|---|
-| 1 | [קונים עם הזמנות גדולות](../family-01-aggregations/QUESTIONS.md#q17) | [בדיקה](../family-01-aggregations/SOLUTIONS.md#q17) |
-| 2 | [המרות לפי ערוץ](../family-04-ratios/QUESTIONS.md#q13) | [בדיקה](../family-04-ratios/SOLUTIONS.md#q13) |
+| 1 | [קונים עם הזמנות גדולות](../family-01-aggregations/QUESTIONS.md#q20) | [בדיקה](../family-01-aggregations/SOLUTIONS.md#q20) |
+| 2 | [המרות לפי ערוץ](../family-05-ratios/QUESTIONS.md#q13) | [בדיקה](../family-05-ratios/SOLUTIONS.md#q13) |
 | 3 | [תשלום שהצליח וגם נכשל](../family-03-existence/QUESTIONS.md#q21) | [בדיקה](../family-03-existence/SOLUTIONS.md#q21) |
-| 4 | [הזמנות בולטות בשני קני מידה](../family-02-reference-metrics/QUESTIONS.md#q20) | [בדיקה](../family-02-reference-metrics/SOLUTIONS.md#q20) |
+| 4 | [הזמנות בולטות בשני קני מידה](../family-04-window-metrics/QUESTIONS.md#q10) | [בדיקה](../family-04-window-metrics/SOLUTIONS.md#q10) |
 | 5 | [קנייה מכל הקטגוריות](../family-03-existence/QUESTIONS.md#q19) | [בדיקה](../family-03-existence/SOLUTIONS.md#q19) |
-| 6 | [הזמנה אחרונה שלא שולמה בהצלחה](../family-05-ranking/QUESTIONS.md#q24) | [בדיקה](../family-05-ranking/SOLUTIONS.md#q24) |
-| 7 | [התאוששות מיידית מכישלון תשלום](../family-07-event-sequences/QUESTIONS.md#q10) | [בדיקה](../family-07-event-sequences/SOLUTIONS.md#q10) |
+| 6 | [הזמנה אחרונה שלא שולמה בהצלחה](../family-06-ranking/QUESTIONS.md#q24) | [בדיקה](../family-06-ranking/SOLUTIONS.md#q24) |
+| 7 | [התאוששות מיידית מכישלון תשלום](../family-08-event-sequences/QUESTIONS.md#q10) | [בדיקה](../family-08-event-sequences/SOLUTIONS.md#q10) |
 
 ## רמה ב — תלות בין חישובים
 
 | תחנה | שאלה | פתרון |
 |---|---|---|
-| 8 | [הוצאה שנתית וניסיונות תשלום כושלים](../family-01-aggregations/QUESTIONS.md#q37) | [בדיקה](../family-01-aggregations/SOLUTIONS.md#q37) |
-| 9 | [פעילות קונים והיקף מכירות לפי ערוץ](../family-01-aggregations/QUESTIONS.md#q46) | [בדיקה](../family-01-aggregations/SOLUTIONS.md#q46) |
+| 8 | [הוצאה שנתית וניסיונות תשלום כושלים](../family-01-aggregations/QUESTIONS.md#q44) | [בדיקה](../family-01-aggregations/SOLUTIONS.md#q44) |
+| 9 | [פעילות קונים והיקף מכירות לפי ערוץ](../family-01-aggregations/QUESTIONS.md#q45) | [בדיקה](../family-01-aggregations/SOLUTIONS.md#q45) |
 | 10 | [קונים מעל ממוצע הערוץ](../family-02-reference-metrics/QUESTIONS.md#q26) | [בדיקה](../family-02-reference-metrics/SOLUTIONS.md#q26) |
-| 11 | [קונים מקטגוריות שונות](../family-04-ratios/QUESTIONS.md#q22) | [בדיקה](../family-04-ratios/SOLUTIONS.md#q22) |
-| 12 | [ערוצים לפי הצלחה בקופה](../family-05-ranking/QUESTIONS.md#q16) | [בדיקה](../family-05-ranking/SOLUTIONS.md#q16) |
+| 11 | [קונים מקטגוריות שונות](../family-05-ratios/QUESTIONS.md#q22) | [בדיקה](../family-05-ratios/SOLUTIONS.md#q22) |
+| 12 | [ערוצים לפי הצלחה בקופה](../family-06-ranking/QUESTIONS.md#q16) | [בדיקה](../family-06-ranking/SOLUTIONS.md#q16) |
 | 13 | [שיא אישי חדש](../family-02-reference-metrics/QUESTIONS.md#q13) | [בדיקה](../family-02-reference-metrics/SOLUTIONS.md#q13) |
-| 14 | [המרה בכל ערוץ וחודש](../family-06-population/QUESTIONS.md#q9) | [בדיקה](../family-06-population/SOLUTIONS.md#q9) |
-| 15 | [סיכום תקופות קנייה](../family-07-event-sequences/QUESTIONS.md#q9) | [בדיקה](../family-07-event-sequences/SOLUTIONS.md#q9) |
+| 14 | [המרה בכל ערוץ וחודש](../family-07-population/QUESTIONS.md#q9) | [בדיקה](../family-07-population/SOLUTIONS.md#q9) |
+| 15 | [סיכום תקופות קנייה](../family-08-event-sequences/QUESTIONS.md#q9) | [בדיקה](../family-08-event-sequences/SOLUTIONS.md#q9) |
 | 16 | [מעגל הלקוחות](QUESTIONS.md#n1) | [בדיקה](SOLUTIONS.md#n1) |
 | 17 | [אחריות לנכסים](QUESTIONS.md#n2) | [בדיקה](SOLUTIONS.md#n2) |
 
@@ -37,9 +37,9 @@
 
 | תחנה | שאלה | פתרון |
 |---|---|---|
-| 18 | [קניות ותקלות בחודש](../family-06-population/QUESTIONS.md#q10) | [בדיקה](../family-06-population/SOLUTIONS.md#q10) |
-| 19 | [ערוצים מובילים בממוצע נע](../family-08-time-series/QUESTIONS.md#q9) | [בדיקה](../family-08-time-series/SOLUTIONS.md#q9) |
-| 20 | [ערוצים עם הגידול הגדול ביותר בהכנסה לביקור](../family-08-time-series/QUESTIONS.md#q10) | [בדיקה](../family-08-time-series/SOLUTIONS.md#q10) |
+| 18 | [קניות ותקלות בחודש](../family-07-population/QUESTIONS.md#q10) | [בדיקה](../family-07-population/SOLUTIONS.md#q10) |
+| 19 | [ערוצים מובילים בממוצע נע](../family-09-time-series/QUESTIONS.md#q9) | [בדיקה](../family-09-time-series/SOLUTIONS.md#q9) |
+| 20 | [ערוצים עם הגידול הגדול ביותר בהכנסה לביקור](../family-09-time-series/QUESTIONS.md#q10) | [בדיקה](../family-09-time-series/SOLUTIONS.md#q10) |
 | 21 | [חלון הראווה](QUESTIONS.md#n3) | [בדיקה](SOLUTIONS.md#n3) |
 | 22 | [חשיפות בקמפיין](QUESTIONS.md#n4) | [בדיקה](SOLUTIONS.md#n4) |
 | 23 | [לקוחות והכנסה בתחילת תקופה](QUESTIONS.md#n5) | [בדיקה](SOLUTIONS.md#n5) |

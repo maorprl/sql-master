@@ -1,0 +1,427 @@
+# משפחה 4 — חישוב מדדים תוך שמירה על הרשומות | פתרונות לעיון
+
+[מסלול הלימוד](../LEARNING-PATH.md) · [סכמה וכללים](../SCHEMA.md) · [מפת מעבר](../MIGRATION.md)
+
+11 שאלות. סדר הלימוד נקבע במסלול. כל הזמנים לפי UTC. אין צורך במיון אלא אם צוין אחרת.
+
+הניחו שכל מזהה לקוח בהזמנות שייך ללקוח רשום ושכל מוצר שנמכר קיים בקטלוג. מכנה אפס מחזיר NULL.
+
+אגרגציה כללית מחזירה שורה אחת. קיבוץ מחזיר שורה לקבוצה. חלון שומר על כל שורת קלט ומצמיד לה ערך לפני סינון התוצאה. ב־4.6 וב־4.7 הקלט לחלון כבר מסוכם למוצר.
+
+<a id="sections"></a>
+
+## תוכן עניינים
+
+- [4.1 — הצמדת מדדים לרשומות וסינון לפיהם](#section-4-1) · 1, 2, 3, 4, 5, 6
+- [4.2 — השוואה למספר מדדים וחישוב תרומה לשלם](#section-4-2) · 7, 8, 9, 10, 11
+
+<a id="section-4-1"></a>
+
+## תת־פרק 4.1 — הצמדת מדדים לרשומות וסינון לפיהם
+
+[לתוכן העניינים](#sections) · [4.1](#q1) · [4.2](#q2) · [4.3](#q3) · [4.4](#q4) · [4.5](#q5) · [4.6](#q6)
+
+להתחיל בממוצע כללי, לעבור לממוצע אישי, לסנן אחרי החישוב ולבסוף לחשב על תוצר של אגרגציה.
+
+<a id="q1"></a>
+
+**ליבה**
+
+### שאלה 4.1 — שווי הזמנה לצד הממוצע
+
+הצג לכל הזמנת 2025 את המזהה, הסכום וממוצע ההזמנות השנתי באותה שורה.
+
+**מה מייצגת שורה בכל שלב** · הזמנה → הזמנה
+
+חלון ריק כולל את כל השורות אחרי סינון השנה.
+
+```sql
+SELECT
+  order_id,
+  amount,
+  AVG(amount) OVER () AS year_avg
+FROM `interview_shop_clean.orders`
+WHERE
+  order_date >= DATE '2025-01-01'
+  AND order_date < DATE '2026-01-01';
+```
+
+**בדיקה ודגש** · לעומת שאלה 2.2 אין צורך לחבר טבלת סיכום. מספר ההזמנות נשמר.
+
+<a id="q2"></a>
+
+**ליבה**
+
+### שאלה 4.2 — פרופיל הזמנה אישי
+
+לכל הזמנת 2025 של לקוח מזוהה הצג מזהה הזמנה, לקוח, סכום, ממוצע אישי ומספר הזמנות אישי באותה שנה.
+
+**מה מייצגת שורה בכל שלב** · הזמנה → הזמנה
+
+מחלקים את השורות ללקוחות בלי לצמצם לשורה לכל לקוח.
+
+```sql
+SELECT
+  order_id,
+  customer_id,
+  amount,
+  AVG(amount) OVER (PARTITION BY customer_id) AS personal_avg,
+  COUNT(*) OVER (PARTITION BY customer_id) AS n
+FROM `interview_shop_clean.orders`
+WHERE
+  order_date >= DATE '2025-01-01'
+  AND order_date < DATE '2026-01-01'
+  AND customer_id IS NOT NULL;
+```
+
+**בדיקה ודגש** · ללא סינון, כל המזהים החסרים היו חולקים חלון אחד.
+
+<a id="q3"></a>
+
+**ליבה**
+
+### שאלה 4.3 — חריגות אישיות לבדיקה
+
+הצג הזמנות 2025 של לקוחות מזוהים שמעל הממוצע האישי השנתי. החזר מזהה הזמנה, לקוח וסכום.
+
+**מה מייצגת שורה בכל שלב** · הזמנה → הזמנה מסוננת
+
+חוזרים במכוון לשאלה 2.9. QUALIFY מסנן אחרי חישוב החלון.
+
+```sql
+SELECT
+  order_id,
+  customer_id,
+  amount
+FROM `interview_shop_clean.orders`
+WHERE
+  order_date >= DATE '2025-01-01'
+  AND order_date < DATE '2026-01-01'
+  AND customer_id IS NOT NULL
+QUALIFY
+  amount > AVG(amount) OVER (PARTITION BY customer_id);
+```
+
+**בדיקה ודגש** · שתי הדרכים משוות לאותה שנה ומחריגות מזהה לקוח חסר.
+
+**דרך נוספת**
+
+בטבלה הנגזרת יש שורה לכל לקוח. אפשר להשוות את מזהי ההזמנות לאלה שנמצאו בשאלה 2.9.
+
+```sql
+SELECT
+  a.order_id,
+  a.customer_id,
+  a.amount
+FROM `interview_shop_clean.orders` AS a
+JOIN (
+  SELECT
+    customer_id,
+    AVG(amount) AS ref
+  FROM `interview_shop_clean.orders`
+  WHERE
+    order_date >= DATE '2025-01-01'
+    AND order_date < DATE '2026-01-01'
+  GROUP BY
+    customer_id
+) AS z
+  USING (customer_id)
+WHERE
+  order_date >= DATE '2025-01-01'
+  AND order_date < DATE '2026-01-01'
+  AND amount > ref;
+```
+
+<a id="q4"></a>
+
+**ליבה**
+
+### שאלה 4.4 — הזמנות חריגות בדצמבר
+
+הצג מזהי הזמנות דצמבר 2025 מעל ממוצע הלקוח לכל 2025. כלול רק לקוחות מזוהים.
+
+**מה מייצגת שורה בכל שלב** · שנה מלאה → דצמבר
+
+מחשבים בחלון על השנה המלאה ומצמצמים לחודש בשלב הבא.
+
+```sql
+WITH tagged AS (
+  SELECT
+    order_id,
+    order_date,
+    amount,
+    AVG(amount) OVER (PARTITION BY customer_id) AS ref
+  FROM `interview_shop_clean.orders`
+  WHERE
+    order_date >= DATE '2025-01-01'
+    AND order_date < DATE '2026-01-01'
+    AND customer_id IS NOT NULL
+)
+SELECT
+  order_id
+FROM tagged
+WHERE
+  order_date >= DATE '2025-12-01' AND amount > ref;
+```
+
+**בדיקה ודגש** · סינון מוקדם לדצמבר ישנה גם את הממוצע.
+
+<a id="q5"></a>
+
+**ליבה**
+
+### שאלה 4.5 — גודל סל חריג
+
+הצג מזהה וכמות להזמנות 2025 שמספר היחידות בהן מעל הממוצע להזמנה באותה שנה. הזמנה בלי פריטים נחשבת לאפס.
+
+**מה מייצגת שורה בכל שלב** · פריט → הזמנה → ממוצע
+
+משמרים את כל ההזמנות לפני הממוצע.
+
+```sql
+WITH baskets AS (
+  SELECT
+    order_id,
+    COALESCE(SUM(quantity), 0) AS units
+  FROM `interview_shop_clean.orders`
+  LEFT JOIN `interview_shop_clean.order_items`
+    USING (order_id)
+  WHERE
+    order_date >= DATE '2025-01-01'
+    AND order_date < DATE '2026-01-01'
+  GROUP BY
+    order_id
+)
+SELECT
+  *
+FROM baskets
+QUALIFY
+  units > AVG(units) OVER ();
+```
+
+**בדיקה ודגש** · בדקו שסל ריק מקטין את הממוצע.
+
+<a id="q6"></a>
+
+**ליבה**
+
+### שאלה 4.6 — מכירות מוצרים מעל המקובל
+
+הצג קטגוריה, מזהה והכנסה לפני הנחות למוצרים שמכרו ב־2025 מעל ממוצע ההכנסות למוצר שנמכר בקטגוריה שלהם.
+
+**מה מייצגת שורה בכל שלב** · שורת פריט → מוצר → מוצר מסונן
+
+החלון פועל על שורה לכל מוצר.
+
+```sql
+WITH totals AS (
+  SELECT
+    product_id,
+    category,
+    SUM(quantity * unit_price) AS sales
+  FROM `interview_shop_clean.order_items`
+  JOIN `interview_shop_clean.products`
+    USING (product_id)
+  JOIN `interview_shop_clean.orders`
+    USING (order_id)
+  WHERE
+    order_date >= DATE '2025-01-01'
+    AND order_date < DATE '2026-01-01'
+  GROUP BY
+    product_id,
+    category
+)
+SELECT
+  category,
+  product_id,
+  sales
+FROM totals
+QUALIFY
+  sales > AVG(sales) OVER (PARTITION BY category);
+```
+
+**בדיקה ודגש** · מוצרים ללא מכירות אינם חלק מהממוצע.
+
+
+<a id="section-4-2"></a>
+
+## תת־פרק 4.2 — השוואה למספר מדדים וחישוב תרומה לשלם
+
+[לתוכן העניינים](#sections) · [4.7](#q7) · [4.8](#q8) · [4.9](#q9) · [4.10](#q10) · [4.11](#q11)
+
+לחשב תרומה לשלם, להשוות לשני מדדים ולבודד את תרומת הרשומה הנוכחית.
+
+<a id="q7"></a>
+
+**ליבה**
+
+### שאלה 4.7 — תרומת מוצר לקטגוריה
+
+לכל מוצר שנמכר ב־2025 הצג מזהה, קטגוריה, הכנסה לפני הנחות ואחוז מהכנסות הקטגוריה.
+
+**מה מייצגת שורה בכל שלב** · מוצר → סך קטגוריה לצד מוצר
+
+שומרים את המוצר בשורה ומצמידים את מכנה הקטגוריה.
+
+```sql
+WITH totals AS (
+  SELECT
+    product_id,
+    category,
+    SUM(quantity * unit_price) AS sales
+  FROM `interview_shop_clean.order_items`
+  JOIN `interview_shop_clean.products`
+    USING (product_id)
+  JOIN `interview_shop_clean.orders`
+    USING (order_id)
+  WHERE
+    order_date >= DATE '2025-01-01'
+    AND order_date < DATE '2026-01-01'
+  GROUP BY
+    product_id,
+    category
+)
+SELECT
+  product_id,
+  category,
+  sales,
+  100 * SAFE_DIVIDE(sales, SUM(sales) OVER (PARTITION BY category)) AS pct
+FROM totals;
+```
+
+**בדיקה ודגש** · בקטגוריה עם הכנסות חיוביות האחוזים מסתכמים ל־100.
+
+<a id="q8"></a>
+
+**ליבה**
+
+### שאלה 4.8 — חריגה מהלקוח ומהערוץ
+
+הצג מזהי הזמנות ב־2025 מעל ממוצע ההזמנות האישי וגם מעל ממוצע ההזמנות בערוץ הגיוס, באותה שנה.
+
+**מה מייצגת שורה בכל שלב** · הזמנה → שני ממוצעי הזמנות
+
+כל הזמנה מקבלת משקל שווה גם בממוצע הערוץ.
+
+```sql
+SELECT
+  order_id
+FROM `interview_shop_clean.orders`
+JOIN `interview_shop_clean.customers`
+  USING (customer_id)
+WHERE
+  order_date >= DATE '2025-01-01'
+  AND order_date < DATE '2026-01-01'
+QUALIFY
+  amount > AVG(amount) OVER (PARTITION BY customer_id)
+  AND amount > AVG(amount) OVER (PARTITION BY channel);
+```
+
+**בדיקה ודגש** · בשאלה 4.9 כל לקוח מקבל משקל שווה. כאן לקוח פעיל משפיע יותר.
+
+<a id="q9"></a>
+
+**ליבה**
+
+### שאלה 4.9 — מעל שני ממוצעי הוצאה
+
+אילו קונים ב־2025 הוציאו מעל ממוצע הקונים בערוץ שלהם וגם מעל ממוצע כלל הקונים? הצג מזהה, ערוץ וסכום.
+
+**מה מייצגת שורה בכל שלב** · קונה → שני ספי ייחוס
+
+שני החלונות משתמשים באותה טבלת קונים ובחלוקות שונות.
+
+```sql
+WITH buyers AS (
+  SELECT
+    customer_id,
+    channel,
+    SUM(amount) AS spend
+  FROM `interview_shop_clean.orders`
+  JOIN `interview_shop_clean.customers`
+    USING (customer_id)
+  WHERE
+    order_date >= DATE '2025-01-01'
+    AND order_date < DATE '2026-01-01'
+  GROUP BY
+    customer_id,
+    channel
+)
+SELECT
+  customer_id,
+  channel,
+  spend
+FROM buyers
+QUALIFY
+  spend > AVG(spend) OVER () AND spend > AVG(spend) OVER (PARTITION BY channel);
+```
+
+**בדיקה ודגש** · חשבו את שני הספים לפני הסרת קונים.
+
+<a id="q10"></a>
+
+**שילוב**
+
+### שאלה 4.10 — הזמנות בולטות בשני קני מידה
+
+הצג מזהי הזמנות של לקוחות מזוהים ב־2025 שמעל הממוצע האישי של 2025 וגם מעל ממוצע כלל ההזמנות ב־2024.
+
+**מה מייצגת שורה בכל שלב** · הזמנה → בדיקת שני ספים
+
+שומרים את התנאי ההיסטורי לאחר חישוב הממוצע האישי.
+
+```sql
+SELECT
+  order_id
+FROM `interview_shop_clean.orders`
+WHERE
+  order_date >= DATE '2025-01-01'
+  AND order_date < DATE '2026-01-01'
+  AND customer_id IS NOT NULL
+QUALIFY
+  amount > AVG(amount) OVER (PARTITION BY customer_id)
+  AND amount > (
+    SELECT
+      AVG(amount)
+    FROM `interview_shop_clean.orders`
+    WHERE
+      order_date >= DATE '2024-01-01'
+      AND order_date < DATE '2025-01-01'
+  );
+```
+
+**בדיקה ודגש** · העברת הסף ההיסטורי ל־WHERE הייתה מצמצמת את הקבוצה בחלון.
+
+<a id="q11"></a>
+
+**ליבה**
+
+### שאלה 4.11 — הזמנה כפולה מהרגיל
+
+אילו הזמנות ב־2025 של לקוחות מזוהים הגיעו לפחות לפי שניים מממוצע יתר הזמנות הלקוח באותה שנה? דרושה עוד הזמנה. הצג מזהה הזמנה.
+
+**מה מייצגת שורה בכל שלב** · הזמנה → יתר הזמנות הלקוח
+
+מפחיתים את ערך השורה מהסכום ואחד מהספירה.
+
+```sql
+WITH stats AS (
+  SELECT
+    order_id,
+    amount,
+    SUM(amount) OVER (PARTITION BY customer_id) AS total,
+    COUNT(*) OVER (PARTITION BY customer_id) AS n
+  FROM `interview_shop_clean.orders`
+  WHERE
+    order_date >= DATE '2025-01-01'
+    AND order_date < DATE '2026-01-01'
+    AND customer_id IS NOT NULL
+)
+SELECT
+  order_id
+FROM stats
+WHERE
+  n > 1 AND amount >= 2 * SAFE_DIVIDE(total - amount, n - 1);
+```
+
+**בדיקה ודגש** · מוציאים רק את ההזמנה הנוכחית גם אם יש עוד הזמנה בסכום זהה.
