@@ -66,16 +66,16 @@
 | 52 | [4.1](family-04-window-metrics/QUESTIONS.md#q1) | שווי הזמנה לצד הממוצע | [4.1](family-04-window-metrics/QUESTIONS.md#section-4-1) | ליבה | [4.1](family-04-window-metrics/SOLUTIONS.md#q1) |
 | 53 | [4.2](family-04-window-metrics/QUESTIONS.md#q2) | שווי הזמנה לצד הממוצע האישי | [4.1](family-04-window-metrics/QUESTIONS.md#section-4-1) | ליבה | [4.2](family-04-window-metrics/SOLUTIONS.md#q2) |
 | 54 | [4.4](family-04-window-metrics/QUESTIONS.md#q4) | הזמנות גבוהות של הלקוח | [4.1](family-04-window-metrics/QUESTIONS.md#section-4-1) | ליבה | [4.4](family-04-window-metrics/SOLUTIONS.md#q4) |
-| 55 | [4.14](family-04-window-metrics/QUESTIONS.md#q14) | ממוצע הזמנה בערוץ הגיוס | [4.1](family-04-window-metrics/QUESTIONS.md#section-4-1) | ליבה | [4.14](family-04-window-metrics/SOLUTIONS.md#q14) |
-| 56 | [4.5](family-04-window-metrics/QUESTIONS.md#q5) | חריגות אישיות לבדיקה | [4.2](family-04-window-metrics/QUESTIONS.md#section-4-2) | ליבה | [4.5](family-04-window-metrics/SOLUTIONS.md#q5) |
-| 57 | [4.6](family-04-window-metrics/QUESTIONS.md#q6) | הזמנות חריגות בדצמבר | [4.2](family-04-window-metrics/QUESTIONS.md#section-4-2) | ליבה | [4.6](family-04-window-metrics/SOLUTIONS.md#q6) |
-| 58 | [4.10](family-04-window-metrics/QUESTIONS.md#q10) | חריגה מהלקוח ומהערוץ | [4.2](family-04-window-metrics/QUESTIONS.md#section-4-2) | ליבה | [4.10](family-04-window-metrics/SOLUTIONS.md#q10) |
-| 59 | [4.7](family-04-window-metrics/QUESTIONS.md#q7) | גודל סל חריג | [4.3](family-04-window-metrics/QUESTIONS.md#section-4-3) | ליבה | [4.7](family-04-window-metrics/SOLUTIONS.md#q7) |
-| 60 | [4.8](family-04-window-metrics/QUESTIONS.md#q8) | מכירות מוצרים מעל המקובל | [4.3](family-04-window-metrics/QUESTIONS.md#section-4-3) | ליבה | [4.8](family-04-window-metrics/SOLUTIONS.md#q8) |
-| 61 | [4.15](family-04-window-metrics/QUESTIONS.md#q15) | הוצאה בקרב קונים פעילים | [4.3](family-04-window-metrics/QUESTIONS.md#section-4-3) | ליבה | [4.15](family-04-window-metrics/SOLUTIONS.md#q15) |
-| 62 | [4.11](family-04-window-metrics/QUESTIONS.md#q11) | מעל שני ממוצעי הוצאה | [4.3](family-04-window-metrics/QUESTIONS.md#section-4-3) | ליבה | [4.11](family-04-window-metrics/SOLUTIONS.md#q11) |
-| 63 | [4.12](family-04-window-metrics/QUESTIONS.md#q12) | הזמנות בולטות בשני קני מידה | [4.4](family-04-window-metrics/QUESTIONS.md#section-4-4) | שילוב | [4.12](family-04-window-metrics/SOLUTIONS.md#q12) |
-| 64 | [4.13](family-04-window-metrics/QUESTIONS.md#q13) | הזמנה כפולה מהרגיל | [4.4](family-04-window-metrics/QUESTIONS.md#section-4-4) | ליבה | [4.13](family-04-window-metrics/SOLUTIONS.md#q13) |
+| 55 | [4.5](family-04-window-metrics/QUESTIONS.md#q5) | ממוצע הזמנה בערוץ הגיוס | [4.1](family-04-window-metrics/QUESTIONS.md#section-4-1) | ליבה | [4.5](family-04-window-metrics/SOLUTIONS.md#q5) |
+| 56 | [4.6](family-04-window-metrics/QUESTIONS.md#q6) | הוצאה בקרב קונים פעילים | [4.1](family-04-window-metrics/QUESTIONS.md#section-4-1) | ליבה | [4.6](family-04-window-metrics/SOLUTIONS.md#q6) |
+| 57 | [4.7](family-04-window-metrics/QUESTIONS.md#q7) | חריגות אישיות לבדיקה | [4.2](family-04-window-metrics/QUESTIONS.md#section-4-2) | ליבה | [4.7](family-04-window-metrics/SOLUTIONS.md#q7) |
+| 58 | [4.8](family-04-window-metrics/QUESTIONS.md#q8) | הזמנות חריגות בדצמבר | [4.2](family-04-window-metrics/QUESTIONS.md#section-4-2) | ליבה | [4.8](family-04-window-metrics/SOLUTIONS.md#q8) |
+| 59 | [4.9](family-04-window-metrics/QUESTIONS.md#q9) | חריגה מהלקוח ומהערוץ | [4.2](family-04-window-metrics/QUESTIONS.md#section-4-2) | ליבה | [4.9](family-04-window-metrics/SOLUTIONS.md#q9) |
+| 60 | [4.10](family-04-window-metrics/QUESTIONS.md#q10) | גודל סל חריג | [4.2](family-04-window-metrics/QUESTIONS.md#section-4-2) | ליבה | [4.10](family-04-window-metrics/SOLUTIONS.md#q10) |
+| 61 | [4.11](family-04-window-metrics/QUESTIONS.md#q11) | מכירות מוצרים מעל המקובל | [4.2](family-04-window-metrics/QUESTIONS.md#section-4-2) | ליבה | [4.11](family-04-window-metrics/SOLUTIONS.md#q11) |
+| 62 | [4.12](family-04-window-metrics/QUESTIONS.md#q12) | מעל שני ממוצעי הוצאה | [4.2](family-04-window-metrics/QUESTIONS.md#section-4-2) | ליבה | [4.12](family-04-window-metrics/SOLUTIONS.md#q12) |
+| 63 | [4.13](family-04-window-metrics/QUESTIONS.md#q13) | הזמנות בולטות בשני קני מידה | [4.2](family-04-window-metrics/QUESTIONS.md#section-4-2) | שילוב | [4.13](family-04-window-metrics/SOLUTIONS.md#q13) |
+| 64 | [4.14](family-04-window-metrics/QUESTIONS.md#q14) | הזמנה כפולה מהרגיל | [4.2](family-04-window-metrics/QUESTIONS.md#section-4-2) | ליבה | [4.14](family-04-window-metrics/SOLUTIONS.md#q14) |
 | 65 | [3.1](family-03-existence/QUESTIONS.md#q1) | לקוחות שקנו השנה | [3.1](family-03-existence/QUESTIONS.md#section-3-1) | ליבה | [3.1](family-03-existence/SOLUTIONS.md#q1) |
 | 66 | [3.2](family-03-existence/QUESTIONS.md#q2) | לקוחות ללא הזמנות | [3.1](family-03-existence/QUESTIONS.md#section-3-1) | ליבה | [3.2](family-03-existence/SOLUTIONS.md#q2) |
 | 67 | [3.5](family-03-existence/QUESTIONS.md#q5) | קונים של הזמנות קטנות בלבד | [3.2](family-03-existence/QUESTIONS.md#section-3-2) | ליבה | [3.5](family-03-existence/SOLUTIONS.md#q5) |
@@ -153,7 +153,7 @@
 
 [2.22](family-02-reference-metrics/QUESTIONS.md#q22) · [2.23](family-02-reference-metrics/QUESTIONS.md#q23) · [2.7](family-02-reference-metrics/QUESTIONS.md#q7)
 
-**חישוב מדדים תוך שמירה על הרשומות**
+**הצמדה והשוואה למדדים באמצעות חלון**
 
 [4.3](family-04-window-metrics/QUESTIONS.md#q3) · אחרי 4.2 · [פתרון](family-04-window-metrics/SOLUTIONS.md#q3)
 
@@ -183,4 +183,4 @@
 
 ## תרגול שילוב מעורב
 
-[שלב 2](stage-2/README.md) · [1.20](family-01-aggregations/QUESTIONS.md#q20) · [5.13](family-05-ratios/QUESTIONS.md#q13) · [3.21](family-03-existence/QUESTIONS.md#q21) · [4.12](family-04-window-metrics/QUESTIONS.md#q12) · [3.19](family-03-existence/QUESTIONS.md#q19) · [6.24](family-06-ranking/QUESTIONS.md#q24) · [8.10](family-08-event-sequences/QUESTIONS.md#q10) · [1.44](family-01-aggregations/QUESTIONS.md#q44) · [1.45](family-01-aggregations/QUESTIONS.md#q45) · [2.26](family-02-reference-metrics/QUESTIONS.md#q26) · [5.22](family-05-ratios/QUESTIONS.md#q22) · [6.16](family-06-ranking/QUESTIONS.md#q16) · [2.13](family-02-reference-metrics/QUESTIONS.md#q13) · [7.9](family-07-population/QUESTIONS.md#q9) · [8.9](family-08-event-sequences/QUESTIONS.md#q9) · [7.10](family-07-population/QUESTIONS.md#q10) · [9.9](family-09-time-series/QUESTIONS.md#q9) · [9.10](family-09-time-series/QUESTIONS.md#q10)
+[שלב 2](stage-2/README.md) · [1.20](family-01-aggregations/QUESTIONS.md#q20) · [5.13](family-05-ratios/QUESTIONS.md#q13) · [3.21](family-03-existence/QUESTIONS.md#q21) · [4.13](family-04-window-metrics/QUESTIONS.md#q13) · [3.19](family-03-existence/QUESTIONS.md#q19) · [6.24](family-06-ranking/QUESTIONS.md#q24) · [8.10](family-08-event-sequences/QUESTIONS.md#q10) · [1.44](family-01-aggregations/QUESTIONS.md#q44) · [1.45](family-01-aggregations/QUESTIONS.md#q45) · [2.26](family-02-reference-metrics/QUESTIONS.md#q26) · [5.22](family-05-ratios/QUESTIONS.md#q22) · [6.16](family-06-ranking/QUESTIONS.md#q16) · [2.13](family-02-reference-metrics/QUESTIONS.md#q13) · [7.9](family-07-population/QUESTIONS.md#q9) · [8.9](family-08-event-sequences/QUESTIONS.md#q9) · [7.10](family-07-population/QUESTIONS.md#q10) · [9.9](family-09-time-series/QUESTIONS.md#q9) · [9.10](family-09-time-series/QUESTIONS.md#q10)

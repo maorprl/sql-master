@@ -15,7 +15,7 @@
 | 1 · אגרגציות | [47 שאלות](family-01-aggregations/QUESTIONS.md) | [47 ראשיים ו־20 מימושים נוספים](family-01-aggregations/SOLUTIONS.md) | [ביקורת](family-01-aggregations/PEDAGOGICAL-REVIEW.md) |
 | 2 · השוואה והצמדה של מדדים מחושבים | [18 שאלות](family-02-reference-metrics/QUESTIONS.md) | [18 ראשיים ו־9 מימושים נוספים](family-02-reference-metrics/SOLUTIONS.md) | [ביקורת](family-02-reference-metrics/PEDAGOGICAL-REVIEW.md) |
 | 3 · קיום והיעדר פעילות | [21 שאלות](family-03-existence/QUESTIONS.md) | [21 ראשיים ו־9 מימושים נוספים](family-03-existence/SOLUTIONS.md) | [ביקורת](family-03-existence/PEDAGOGICAL-REVIEW.md) |
-| 4 · חישוב מדדים תוך שמירה על הרשומות | [14 שאלות](family-04-window-metrics/QUESTIONS.md) | [14 ראשיים ו־2 מימושים נוספים](family-04-window-metrics/SOLUTIONS.md) | [ביקורת](family-04-window-metrics/PEDAGOGICAL-REVIEW.md) |
+| 4 · הצמדה והשוואה למדדים באמצעות חלון | [14 שאלות](family-04-window-metrics/QUESTIONS.md) | [14 ראשיים ו־2 מימושים נוספים](family-04-window-metrics/SOLUTIONS.md) | [ביקורת](family-04-window-metrics/PEDAGOGICAL-REVIEW.md) |
 | 5 · שיעורים ויחסים | [23 שאלות](family-05-ratios/QUESTIONS.md) | [23 ראשיים ו־4 מימושים נוספים](family-05-ratios/SOLUTIONS.md) | [ביקורת](family-05-ratios/PEDAGOGICAL-REVIEW.md) |
 | 6 · דירוג ובחירת רשומות | [26 שאלות](family-06-ranking/QUESTIONS.md) | [26 ראשיים ו־6 מימושים נוספים](family-06-ranking/SOLUTIONS.md) | [ביקורת](family-06-ranking/PEDAGOGICAL-REVIEW.md) |
 | 7 · השלמת אוכלוסייה | [10 שאלות](family-07-population/QUESTIONS.md) | [10 ראשיים ו־2 מימושים נוספים](family-07-population/SOLUTIONS.md) | [ביקורת](family-07-population/PEDAGOGICAL-REVIEW.md) |
@@ -59,12 +59,10 @@
 - **3.6** · [פעולות בין אוכלוסיות](family-03-existence/SOLUTIONS.md#section-3-6) · [שאלות 15, 16, 17](family-03-existence/QUESTIONS.md#section-3-6)
 - **3.7** · [תרגול עצמאי משולב](family-03-existence/SOLUTIONS.md#section-3-7) · [שאלות 18, 19, 20, 21](family-03-existence/QUESTIONS.md#section-3-7)
 
-### משפחה 4 — חישוב מדדים תוך שמירה על הרשומות
+### משפחה 4 — הצמדה והשוואה למדדים באמצעות חלון
 
-- **4.1** · [הצמדת מדדים לרשומות](family-04-window-metrics/SOLUTIONS.md#section-4-1) · [שאלות 1, 2, 3, 4, 14](family-04-window-metrics/QUESTIONS.md#section-4-1)
-- **4.2** · [סינון לפי מדדי חלון](family-04-window-metrics/SOLUTIONS.md#section-4-2) · [שאלות 5, 6, 10](family-04-window-metrics/QUESTIONS.md#section-4-2)
-- **4.3** · [חלון לאחר אגרגציה מקדימה](family-04-window-metrics/SOLUTIONS.md#section-4-3) · [שאלות 7, 8, 15, 11](family-04-window-metrics/QUESTIONS.md#section-4-3)
-- **4.4** · [חישובים מתקדמים](family-04-window-metrics/SOLUTIONS.md#section-4-4) · [שאלות 12, 13](family-04-window-metrics/QUESTIONS.md#section-4-4)
+- **4.1** · [הצמדת מדדים לרשומות](family-04-window-metrics/SOLUTIONS.md#section-4-1) · [שאלות 1–6](family-04-window-metrics/QUESTIONS.md#section-4-1)
+- **4.2** · [סינון רשומות לפי מדדים מחושבים](family-04-window-metrics/SOLUTIONS.md#section-4-2) · [שאלות 7–14](family-04-window-metrics/QUESTIONS.md#section-4-2)
 
 ### משפחה 5 — שיעורים ויחסים
 
