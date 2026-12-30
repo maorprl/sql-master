@@ -212,3 +212,114 @@ ORDER BY candidate_id;
 **דיוק במימוש:** בניסיון המתוקן הוצג גם COUNT(*) AS skills ונכתב HAVING COUNT(*) >= 3. הלוגיקה נכונה בהיעדר כפילויות, אך אין צורך להציג את המדד, ועדיף לבטא את התנאי באמצעות = 3.
 
 **הלקח:** כשמזהים תנאי, לבדוק לא רק מהם הערכים הנדרשים, אלא גם האם ניתן לבדוק את העמידה בו ברמת שורה בודדת. לא כל חישוב נדרש מופיע במפורש בשאלה; לעיתים יש להסיק אותו מתוך התנאי העסקי ורמת הפירוט של נתוני המקור.
+
+---
+
+## בדיקת אי־קיום של רשומות תואמות
+
+**עקרון הזיהוי:** כאשר התנאי העסקי הוא היעדר מוחלט של רשומות תואמות, ניתן לבדוק אי־קיום במקום לחשב מדד ולבדוק אם הוא אפס.
+
+**שאלת הזיהוי:** האם נדרש לחשב כמה רשומות קיימות, או שמספיק לבדוק שלא קיימת אפילו רשומה תואמת אחת?
+
+### דוגמה מתוך DataLemur — Facebook Pages With No Likes
+
+הניסוח כפי שסופק בתרגול:
+
+> Assume you're given two tables containing data about Facebook Pages and their respective likes (as in "Like a Facebook Page").
+>
+> Write a query to return the IDs of the Facebook pages that have zero likes. The output should be sorted in ascending order based on the page IDs.
+
+### ניתוח הרמזים, החישובים והתנאים
+
+| הרמז | משמעות |
+|---|---|
+| two tables | אוכלוסיית העמודים וטבלת הלייקים |
+| IDs of the Facebook pages | תוצאה ברמת עמוד, מזהה בלבד |
+| zero likes | אין רשומה תואמת בטבלת הלייקים |
+| sorted in ascending order | ORDER BY page_id ASC |
+
+אין צורך בספירה או באגרגציה. התנאי הוא אי־קיום התאמה בין הטבלאות לפי page_id. יש לשמור את אוכלוסיית העמודים גם כאשר אין להם לייקים.
+
+### תבנית הפתרון
+
+```sql
+SELECT a.entity_id
+FROM entities a
+LEFT JOIN related_records b
+    ON a.entity_id = b.entity_id
+WHERE b.entity_id IS NULL;
+```
+
+### פתרון השאלה
+
+```sql
+SELECT p.page_id
+FROM pages p
+LEFT JOIN page_likes pl
+    ON p.page_id = pl.page_id
+WHERE pl.page_id IS NULL
+ORDER BY p.page_id ASC;
+```
+
+### חלופות מימוש
+
+**NOT EXISTS — בדיקה ישירה של אי־קיום:**
+
+```sql
+SELECT p.page_id
+FROM pages p
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM page_likes pl
+    WHERE pl.page_id = p.page_id
+)
+ORDER BY p.page_id;
+```
+
+**NOT IN — אי־השתייכות לקבוצת מזהים:**
+
+```sql
+SELECT page_id
+FROM pages
+WHERE page_id NOT IN (
+    SELECT page_id
+    FROM page_likes
+    WHERE page_id IS NOT NULL
+)
+ORDER BY page_id;
+```
+
+סינון NULL בשאילתת המשנה מונע את בעיית הלוגיקה התלת־ערכית של NOT IN. החלופה מניחה שמזהי העמודים בטבלת pages אינם NULL.
+
+**EXCEPT DISTINCT — הפרש קבוצות (תחביר BigQuery):**
+
+```sql
+SELECT page_id FROM pages
+EXCEPT DISTINCT
+SELECT page_id FROM page_likes
+ORDER BY page_id;
+```
+
+ב-PostgreSQL ניתן לכתוב EXCEPT בלבד. הפרש הקבוצות מסיר כפילויות; שקילות מלאה בין החלופות מניחה שמזהי העמודים בטבלת pages ייחודיים ואינם NULL.
+
+### כלל אצבע — בחירת עמודה לבדיקת NULL ב-Anti Join
+
+בחיבור שוויון רגיל, עדיף לבדוק IS NULL על עמודת החיבור מהטבלה הימנית, ולא על עמודה אחרת שעשויה להיות NULL גם ברשומה קיימת.
+
+| p.page_id | pl.page_id | pl.liked_date |
+|---|---|---|
+| 101 | 101 | 2022-05-01 |
+| 102 | 102 | NULL |
+| 103 | NULL | NULL |
+
+בדיקת liked_date IS NULL תחזיר גם את 102 וגם את 103. בדיקת pl.page_id IS NULL תחזיר רק את 103. אם מובטח ש-liked_date אינו NULL ברשומות המקור, שתי הבדיקות תקינות. זו דוגמה להמחשה ולא נתוני השאלה המקוריים.
+
+### קשיים וטעויות בזיהוי הדפוס
+
+**החשיבה הראשונית:** זיהיתי באופן עצמאי את דפוס ה-LEFT JOIN עם IS NULL. לאחר מכן העליתי בעצמי גם את חלופת NOT EXISTS.
+
+**זיהוי הדפוס:** נכון. לא נדרש סיוע בבחירת הדפוס הראשוני.
+
+**דיוק במימוש:** בניסיון הראשון נכתב SELECT * ונבדק liked_date IS NULL. לאחר משוב הוחזר רק p.page_id ונבדקה עמודת החיבור הימנית. דרישת המיון נשמטה גם בניסיון המתוקן. בדיקת התאריך אינה בהכרח שגויה אם הוא מובטח כלא ריק; בדיקת עמודת החיבור בטוחה יותר.
+
+**הלקח:** להבחין בין אפס רשומות לבין מדד מחושב שערכו אפס. לאחר בחירת הדפוס, לבדוק את עמודות הפלט, תנאי ההתאמה ודרישות המיון.
