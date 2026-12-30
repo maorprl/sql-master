@@ -151,3 +151,24 @@ ORDER BY metric DESC
 LIMIT 2;
 ```
 מתאים ל-BigQuery ול-PostgreSQL. LIMIT בוחר לכל היותר N שורות מכלל התוצאה. לדירוג בתוך קבוצות או הכללת תיקו לפי דירוג נדרש פתרון אחר; לא תורגל כאן. קישור ישיר לתרגיל 7 טרם אומת.
+
+## CTE
+
+### זיהוי כפילויות לפי שילוב עמודות וספירת ישויות
+
+תרגיל 8 — Duplicate Job Listings | [ניתוח](SQL-PATTERNS.md#אגרגציה-על-אגרגציה--זיהוי-כפילויות-וספירת-ישויות-16)
+
+```sql
+WITH duplicate_groups AS (
+    SELECT entity_id
+    FROM source_table
+    GROUP BY entity_id, attribute_1, attribute_2
+    HAVING COUNT(*) >= 2
+)
+SELECT COUNT(DISTINCT entity_id)
+FROM duplicate_groups;
+```
+
+מתאים ל-BigQuery ול-PostgreSQL. אפשר להחליף את ה-CTE בתת-שאילתה ב-FROM. השלב הראשון מזהה שילובים כפולים; השני סופר ישויות ייחודיות. אין לספור DISTINCT entity_id בתוך קבוצה שכבר מקובצת לפי entity_id לצורך הספירה הסופית.
+
+לפני כתיבת CTE: להגדיר את רמת הפירוט של כל שלב, את החישוב שלו ואת העמודות שהשלב הבא צריך. תרגיל נוסף: [Histogram of Tweets](https://datalemur.com/questions/sql-histogram-tweets) — שאלה 1, אגרגציה על אגרגציה עם קיבוץ נוסף. קישור ישיר לתרגיל 8 טרם אומת.
