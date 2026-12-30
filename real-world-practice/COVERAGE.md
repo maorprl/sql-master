@@ -6,9 +6,9 @@
 | מזהה | תת-נושא | מצב | ראיות מהיומן | מה טרם נבדק / פער |
 |---|---|---|---|---|
 | 1.1 | [אגרגציות בסיסיות](../family-01-aggregations/SOLUTIONS.md#section-1-1) | לא נבדק | — | טרם מופה |
-| 1.2 | [אגרגציות מקובצות](../family-01-aggregations/SOLUTIONS.md#section-1-2) | לא נבדק | — | טרם מופה |
-| 1.3 | [סינון רשומות וקבוצות](../family-01-aggregations/SOLUTIONS.md#section-1-3) | לא נבדק | — | טרם מופה |
-| 1.4 | [אגרגציות מותנות](../family-01-aggregations/SOLUTIONS.md#section-1-4) | לא נבדק | — | טרם מופה |
+| 1.2 | [אגרגציות מקובצות](../family-01-aggregations/SOLUTIONS.md#section-1-2) | נפתר עצמאית | RW-006, RW-007 | קיבוץ וספירה בלבד; יתר האגרגציות בכיסוי חלקי |
+| 1.3 | [סינון רשומות וקבוצות](../family-01-aggregations/SOLUTIONS.md#section-1-3) | תורגל בסיוע | RW-002, RW-004, RW-006 | סינון קבוצות עצמאי ב-RW-006; זיהוי תנאי משתמע דורש חיזוק |
+| 1.4 | [אגרגציות מותנות](../family-01-aggregations/SOLUTIONS.md#section-1-4) | דורש חיזוק | RW-005 | ספירה מותנית בלבד |
 | 1.5 | [אגרגציות וחיבור טבלאות](../family-01-aggregations/SOLUTIONS.md#section-1-5) | לא נבדק | — | טרם מופה |
 | 1.6 | [אגרגציה על אגרגציה עם תוצאה כללית](../family-01-aggregations/SOLUTIONS.md#section-1-6) | לא נבדק | — | טרם מופה |
 | 1.7 | [אגרגציה על אגרגציה עם קיבוץ נוסף](../family-01-aggregations/SOLUTIONS.md#section-1-7) | תורגל בסיוע | RW-001 | נדרשת בדיקה עצמאית; כיסוי חלקי |
@@ -22,10 +22,10 @@
 | 2.5 | [השוואה למדד קבוצתי](../family-02-reference-metrics/SOLUTIONS.md#section-2-5) | לא נבדק | — | טרם מופה |
 | 2.6 | [השוואה התלויה ברשומה הנוכחית](../family-02-reference-metrics/SOLUTIONS.md#section-2-6) | לא נבדק | — | טרם מופה |
 | 2.7 | [תרגול עצמאי משולב](../family-02-reference-metrics/SOLUTIONS.md#section-2-7) | לא נבדק | — | טרם מופה |
-| 3.1 | [קיום והיעדר פעילות בסיסיים](../family-03-existence/SOLUTIONS.md#section-3-1) | לא נבדק | — | טרם מופה |
+| 3.1 | [קיום והיעדר פעילות בסיסיים](../family-03-existence/SOLUTIONS.md#section-3-1) | תורגל בסיוע | RW-003 | זיהוי עצמאי; תיקוני יישום |
 | 3.2 | [קיום והיעדר פעילות העומדת בתנאי](../family-03-existence/SOLUTIONS.md#section-3-2) | לא נבדק | — | טרם מופה |
 | 3.3 | [מפתחות חסרים וקשרים עקיפים](../family-03-existence/SOLUTIONS.md#section-3-3) | לא נבדק | — | טרם מופה |
-| 3.4 | [שילוב מספר דרישות קיום](../family-03-existence/SOLUTIONS.md#section-3-4) | לא נבדק | — | טרם מופה |
+| 3.4 | [שילוב מספר דרישות קיום](../family-03-existence/SOLUTIONS.md#section-3-4) | תורגל בסיוע | RW-002 | כל הכישורים באמצעות ספירה |
 | 3.5 | [קיום והיעדר לפי תנאי מצטבר](../family-03-existence/SOLUTIONS.md#section-3-5) | לא נבדק | — | טרם מופה |
 | 3.6 | [פעולות בין אוכלוסיות](../family-03-existence/SOLUTIONS.md#section-3-6) | לא נבדק | — | טרם מופה |
 | 3.7 | [תרגול עצמאי משולב](../family-03-existence/SOLUTIONS.md#section-3-7) | לא נבדק | — | טרם מופה |
@@ -38,7 +38,7 @@
 | 5.5 | [יחסים בין מקורות ורמות פירוט](../family-05-ratios/SOLUTIONS.md#section-5-5) | לא נבדק | — | טרם מופה |
 | 5.6 | [יחס כולל, ממוצע יחסים וממוצע משוקלל](../family-05-ratios/SOLUTIONS.md#section-5-6) | לא נבדק | — | טרם מופה |
 | 5.7 | [תרגול עצמאי משולב](../family-05-ratios/SOLUTIONS.md#section-5-7) | לא נבדק | — | טרם מופה |
-| 6.1 | [בחירת רשומות מכלל האוכלוסייה](../family-06-ranking/SOLUTIONS.md#section-6-1) | לא נבדק | — | טרם מופה |
+| 6.1 | [בחירת רשומות מכלל האוכלוסייה](../family-06-ranking/SOLUTIONS.md#section-6-1) | נפתר עצמאית | RW-007 | Top N כללי בלבד; תאריכים בסיוע |
 | 6.2 | [דירוג וטיפול בשוויון](../family-06-ranking/SOLUTIONS.md#section-6-2) | לא נבדק | — | טרם מופה |
 | 6.3 | [דירוג ובחירה בתוך קבוצה](../family-06-ranking/SOLUTIONS.md#section-6-3) | לא נבדק | — | טרם מופה |
 | 6.4 | [בחירת רשומות לפי מיקום וסדר הסינון](../family-06-ranking/SOLUTIONS.md#section-6-4) | לא נבדק | — | טרם מופה |
@@ -67,14 +67,14 @@
 |---|---|---|---|---|
 | X1 | CTE וחישובים תלויים | תורגל בסיוע | RW-001 | נדרשת בדיקה עצמאית; כיסוי חלקי |
 | X2 | תת-שאילתות scalar / IN / EXISTS ומתואמות | לא נבדק | — | — |
-| X3 | JOIN, קרדינליות ו-Fan-out | לא נבדק | — | — |
-| X4 | NULL, כפילויות ומפתחות | לא נבדק | — | — |
+| X3 | JOIN, קרדינליות ו-Fan-out | תורגל בסיוע | RW-003 | LEFT anti join בלבד; Fan-out לא נבדק |
+| X4 | NULL, כפילויות ומפתחות | תורגל בסיוע | RW-003, RW-004 | IS NULL ומפתח חיבור |
 | X5 | רמת פירוט והגדרת אוכלוסייה | תורגל בסיוע | RW-001 | נדרשת בדיקה עצמאית; כיסוי חלקי |
 | X6 | חלון OVER / PARTITION BY / ORDER BY / frame | לא נבדק | — | — |
-| X7 | סדר סינון WHERE / HAVING / QUALIFY ב-GoogleSQL | לא נבדק | — | — |
-| X8 | תאריכים וגבולות תקופה | לא נבדק | — | — |
+| X7 | סדר סינון WHERE / HAVING / QUALIFY ב-GoogleSQL | תורגל בסיוע | RW-002, RW-006 | WHERE/HAVING בלבד |
+| X8 | תאריכים וגבולות תקופה | דורש חיזוק | RW-001, RW-006, RW-007 | הפרש תאריכים וסינון חודש ושנה |
 | X9 | בדיקת תוצאה ומקרי קצה | לא נבדק | — | — |
-| X10 | הבדלי PostgreSQL ו-GoogleSQL | לא נבדק | — | — |
+| X10 | הבדלי PostgreSQL ו-GoogleSQL | תורגל בסיוע | RW-005, RW-006 | תחביר ספירה מותנית ותאריכים |
 
 ## ביקורות
 טרם בוצעה ביקורת ביצועים. בכל ביקורת מציינים נושאים ללא ראיות, כיסוי חלקי, פערים פעילים ותרגילי השלמה. בסיום עוברים גם על [שלב 2](../stage-2/README.md) ומוודאים שהשילובים וההשלמות נבדקו.
