@@ -127,3 +127,27 @@ PostgreSQL:
 CAST(MAX(event_time) AS DATE) - CAST(MIN(event_time) AS DATE)
 ```
 משלבים את שתי האגרגציות באותו ביטוי. כאשר נדרש מדד לכל ישות, משתמשים ב-GROUP BY entity_id. כאשר נדרשת שנה מסוימת, מסננים לפני האגרגציה.
+
+### סינון לפי חודש בשנה מסוימת
+
+תרגיל 7 — Power Users | [ניתוח](SQL-PATTERNS.md#בחירת-top-n-לפי-מדד-מחושב)
+
+בשתי הסביבות:
+```sql
+WHERE EXTRACT(YEAR FROM sent_date) = 2022
+  AND EXTRACT(MONTH FROM sent_date) = 8
+```
+סינון לפי MONTH בלבד כולל את אותו חודש בכל השנים.
+
+## Top N
+
+תרגיל 7 — Power Users | [ניתוח](SQL-PATTERNS.md#בחירת-top-n-לפי-מדד-מחושב)
+
+```sql
+SELECT entity_id, COUNT(*) AS metric
+FROM source_table
+GROUP BY entity_id
+ORDER BY metric DESC
+LIMIT 2;
+```
+מתאים ל-BigQuery ול-PostgreSQL. LIMIT בוחר לכל היותר N שורות מכלל התוצאה. לדירוג בתוך קבוצות או הכללת תיקו לפי דירוג נדרש פתרון אחר; לא תורגל כאן. קישור ישיר לתרגיל 7 טרם אומת.
