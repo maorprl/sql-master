@@ -528,3 +528,52 @@ HAVING COUNT(post_id) >= 2;
 **הלקח:** אפשר לבנות את שלד השאילתה לפני בחירת פונקציות התאריך. EXTRACT עובד ישירות על TIMESTAMP; ההמרה ל-DATE נדרשת כאן כדי לקבל הפרש ימים קלנדריים כמספר שלם.
 
 ראו [צ'יט שיט — תאריכים](SQL-CHEATSHEET.md#dates).
+
+---
+
+## בחירת Top N לפי מדד מחושב
+
+**עקרון הזיהוי:** כאשר נדרש מספר מוגדר של תוצאות מובילות מכלל האוכלוסייה, ניתן למיין לפי המדד ולהגביל את מספר השורות.
+
+**שאלת הזיהוי:** האם נדרשות N תוצאות מכלל האוכלוסייה, או דירוג בתוך קבוצות או טיפול בשוויון?
+
+### דוגמה מתוך DataLemur — Power Users (שאלה 7)
+
+> Write a query to identify the top 2 Power Users who sent the highest number of messages on Microsoft Teams in August 2022. Display the IDs of these 2 users along with the total number of messages they sent. Output the results in descending order based on the count of the messages.
+
+### ניתוח החישובים והתנאים
+
+- total number of messages: COUNT(message_id).
+- IDs of these 2 users: GROUP BY sender_id, רמת פירוט משתמש.
+- August 2022: סינון שורות לפי חודש ושנה לפני האגרגציה.
+- highest / descending / top 2: ORDER BY COUNT(message_id) DESC LIMIT 2.
+
+### תבנית
+
+```sql
+SELECT entity_id, COUNT(*) AS metric
+FROM source_table
+GROUP BY entity_id
+ORDER BY metric DESC
+LIMIT 2;
+```
+
+### פתרון השאלה
+
+```sql
+SELECT sender_id, COUNT(message_id) AS message_count
+FROM messages
+WHERE EXTRACT(YEAR FROM sent_date) = 2022
+  AND EXTRACT(MONTH FROM sent_date) = 8
+GROUP BY sender_id
+ORDER BY message_count DESC
+LIMIT 2;
+```
+
+### קשיים וטעויות בזיהוי הדפוס
+
+זוהה עצמאית שאין צורך ב-RANK. הקיבוץ, הספירה, המיון וה-LIMIT נכתבו נכון בניסיון הראשון. סינון התקופה נשמט, לאחר משוב נוסף סונן החודש בלבד, ולבסוף נוספה השנה בעזרת דוגמת תחביר. הפתרון נבדק לוגית בלבד. כינוי המדד נוסף בתיעוד.
+
+**הלקח:** LIMIT מספיק לבחירת N שורות בכלל האוכלוסייה. אם נדרש טיפול בתיקו לפי דירוג, או Top N בכל קבוצה, יש לשקול פונקציית חלון. אם נדרש סדר חד-משמעי בתיקו, יש להוסיף שובר שוויון לפי הדרישה.
+
+ראו [Top N](SQL-CHEATSHEET.md#top-n) ו-[תאריכים](SQL-CHEATSHEET.md#dates).
