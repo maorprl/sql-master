@@ -6,7 +6,7 @@
 
 [מתודולוגיית פתרון](SQL-PROBLEM-SOLVING.md) · [מפת מעבר מהמספור הקודם](MIGRATION.md)
 
-177 שאלות בתשע משפחות. במסלול 126 שאלות ייחודיות (108 ליבה ו־18 שילוב) ועוד שלושה מימושים חוזרים. 51 שאלות חיזוק לבחירה. [שלב 2](stage-2/README.md) מוסיף שבע שאלות חדשות, ובסך הכול 133 שאלות ייחודיות במסלול המורחב ו־184 במאגר כולו.
+179 שאלות בתשע משפחות. במסלול 127 שאלות ייחודיות (109 ליבה ו־18 שילוב) ועוד שלושה מימושים חוזרים. 52 שאלות חיזוק לבחירה. [שלב 2](stage-2/README.md) מוסיף שבע שאלות חדשות, ובסך הכול 134 שאלות ייחודיות במסלול המורחב ו־186 במאגר כולו.
 
 ## משפחות
 
@@ -15,8 +15,8 @@
 | 1 · אגרגציות | [47 שאלות](family-01-aggregations/QUESTIONS.md) | [47 ראשיים ו־20 מימושים נוספים](family-01-aggregations/SOLUTIONS.md) | [ביקורת](family-01-aggregations/PEDAGOGICAL-REVIEW.md) |
 | 2 · השוואה והצמדה של מדדים מחושבים | [18 שאלות](family-02-reference-metrics/QUESTIONS.md) | [18 ראשיים ו־9 מימושים נוספים](family-02-reference-metrics/SOLUTIONS.md) | [ביקורת](family-02-reference-metrics/PEDAGOGICAL-REVIEW.md) |
 | 3 · קיום והיעדר פעילות | [21 שאלות](family-03-existence/QUESTIONS.md) | [21 ראשיים ו־9 מימושים נוספים](family-03-existence/SOLUTIONS.md) | [ביקורת](family-03-existence/PEDAGOGICAL-REVIEW.md) |
-| 4 · חישוב מדדים תוך שמירה על הרשומות | [13 שאלות](family-04-window-metrics/QUESTIONS.md) | [13 ראשיים ומימוש נוסף אחד](family-04-window-metrics/SOLUTIONS.md) | [ביקורת](family-04-window-metrics/PEDAGOGICAL-REVIEW.md) |
-| 5 · שיעורים ויחסים | [22 שאלות](family-05-ratios/QUESTIONS.md) | [22 ראשיים ו־4 מימושים נוספים](family-05-ratios/SOLUTIONS.md) | [ביקורת](family-05-ratios/PEDAGOGICAL-REVIEW.md) |
+| 4 · חישוב מדדים תוך שמירה על הרשומות | [14 שאלות](family-04-window-metrics/QUESTIONS.md) | [14 ראשיים ו־2 מימושים נוספים](family-04-window-metrics/SOLUTIONS.md) | [ביקורת](family-04-window-metrics/PEDAGOGICAL-REVIEW.md) |
+| 5 · שיעורים ויחסים | [23 שאלות](family-05-ratios/QUESTIONS.md) | [23 ראשיים ו־4 מימושים נוספים](family-05-ratios/SOLUTIONS.md) | [ביקורת](family-05-ratios/PEDAGOGICAL-REVIEW.md) |
 | 6 · דירוג ובחירת רשומות | [26 שאלות](family-06-ranking/QUESTIONS.md) | [26 ראשיים ו־6 מימושים נוספים](family-06-ranking/SOLUTIONS.md) | [ביקורת](family-06-ranking/PEDAGOGICAL-REVIEW.md) |
 | 7 · השלמת אוכלוסייה | [10 שאלות](family-07-population/QUESTIONS.md) | [10 ראשיים ו־2 מימושים נוספים](family-07-population/SOLUTIONS.md) | [ביקורת](family-07-population/PEDAGOGICAL-REVIEW.md) |
 | 8 · רצף אירועים | [10 שאלות](family-08-event-sequences/QUESTIONS.md) | [10 ראשיים ו־2 מימושים נוספים](family-08-event-sequences/SOLUTIONS.md) | [ביקורת](family-08-event-sequences/PEDAGOGICAL-REVIEW.md) |
@@ -61,8 +61,10 @@
 
 ### משפחה 4 — חישוב מדדים תוך שמירה על הרשומות
 
-- **4.1** · [הצמדת מדדים לרשומות וסינון לפיהם](family-04-window-metrics/SOLUTIONS.md#section-4-1) · [שאלות 1, 2, 3, 4, 5, 6, 7, 8](family-04-window-metrics/QUESTIONS.md#section-4-1)
-- **4.2** · [השוואה למספר מדדים וחישוב תרומה לשלם](family-04-window-metrics/SOLUTIONS.md#section-4-2) · [שאלות 9, 10, 11, 12, 13](family-04-window-metrics/QUESTIONS.md#section-4-2)
+- **4.1** · [הצמדת מדדים לרשומות](family-04-window-metrics/SOLUTIONS.md#section-4-1) · [שאלות 1, 2, 3, 4, 14](family-04-window-metrics/QUESTIONS.md#section-4-1)
+- **4.2** · [סינון לפי מדדי חלון](family-04-window-metrics/SOLUTIONS.md#section-4-2) · [שאלות 5, 6, 10](family-04-window-metrics/QUESTIONS.md#section-4-2)
+- **4.3** · [חלון לאחר אגרגציה מקדימה](family-04-window-metrics/SOLUTIONS.md#section-4-3) · [שאלות 7, 8, 15, 11](family-04-window-metrics/QUESTIONS.md#section-4-3)
+- **4.4** · [חישובים מתקדמים](family-04-window-metrics/SOLUTIONS.md#section-4-4) · [שאלות 12, 13](family-04-window-metrics/QUESTIONS.md#section-4-4)
 
 ### משפחה 5 — שיעורים ויחסים
 
@@ -72,7 +74,7 @@
 - **5.4** · [שימור אוכלוסיית המכנה](family-05-ratios/SOLUTIONS.md#section-5-4) · [שאלות 6, 7, 8, 16, 17](family-05-ratios/QUESTIONS.md#section-5-4)
 - **5.5** · [יחסים בין מקורות ורמות פירוט](family-05-ratios/SOLUTIONS.md#section-5-5) · [שאלות 9, 10](family-05-ratios/QUESTIONS.md#section-5-5)
 - **5.6** · [יחס כולל, ממוצע יחסים וממוצע משוקלל](family-05-ratios/SOLUTIONS.md#section-5-6) · [שאלות 11, 12](family-05-ratios/QUESTIONS.md#section-5-6)
-- **5.7** · [תרגול עצמאי משולב](family-05-ratios/SOLUTIONS.md#section-5-7) · [שאלות 18, 19, 20, 22](family-05-ratios/QUESTIONS.md#section-5-7)
+- **5.7** · [תרגול עצמאי משולב](family-05-ratios/SOLUTIONS.md#section-5-7) · [שאלות 18, 19, 20, 22, 23](family-05-ratios/QUESTIONS.md#section-5-7)
 
 ### משפחה 6 — דירוג ובחירת רשומות
 

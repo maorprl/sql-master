@@ -2,7 +2,7 @@
 
 [מסלול הלימוד](LEARNING-PATH.md) · [מפת מעבר](MIGRATION.md) · [שיטת הביקורת](PEDAGOGICAL-REVIEW-METHODOLOGY.md)
 
-177 שאלות בתשע משפחות. במסלול 126 שאלות ייחודיות (108 ליבה ו־18 שילוב) ועוד שלושה מימושים חוזרים. 51 שאלות חיזוק לבחירה. [שלב 2](stage-2/README.md) מוסיף שבע שאלות חדשות, ובסך הכול 133 שאלות ייחודיות במסלול המורחב ו־184 במאגר כולו.
+179 שאלות בתשע משפחות. במסלול 127 שאלות ייחודיות (109 ליבה ו־18 שילוב) ועוד שלושה מימושים חוזרים. 52 שאלות חיזוק לבחירה. [שלב 2](stage-2/README.md) מוסיף שבע שאלות חדשות, ובסך הכול 134 שאלות ייחודיות במסלול המורחב ו־186 במאגר כולו.
 
 | נקודת מעבר | מה לבדוק לפני שממשיכים |
 |---|---|
@@ -32,13 +32,13 @@
 | 1 · אגרגציות | 31 | 3 | 13 | 47 |
 | 2 · השוואה והצמדה של מדדים מחושבים | 13 | 2 | 3 | 18 |
 | 3 · קיום והיעדר פעילות | 11 | 2 | 8 | 21 |
-| 4 · חישוב מדדים תוך שמירה על הרשומות | 12 | 1 | 0 | 13 |
-| 5 · שיעורים ויחסים | 11 | 2 | 9 | 22 |
+| 4 · חישוב מדדים תוך שמירה על הרשומות | 12 | 1 | 1 | 14 |
+| 5 · שיעורים ויחסים | 12 | 2 | 9 | 23 |
 | 6 · דירוג ובחירת רשומות | 12 | 2 | 12 | 26 |
 | 7 · השלמת אוכלוסייה | 6 | 2 | 2 | 10 |
 | 8 · רצף אירועים | 6 | 2 | 2 | 10 |
 | 9 · סדרות זמן | 6 | 2 | 2 | 10 |
-| **סך הכול** | **108** | **18** | **51** | **177** |
+| **סך הכול** | **109** | **18** | **52** | **179** |
 
 ## חפיפות שמצדיקות השוואה
 
@@ -81,14 +81,14 @@
 
 | כלי | שאלה ראשונה במסלול עם התג | במסלול | בחיזוק |
 |---|---|---:|---:|
-| `AVG` | [1.2](family-01-aggregations/SOLUTIONS.md#q2) | 33 | 5 |
+| `AVG` | [1.2](family-01-aggregations/SOLUTIONS.md#q2) | 34 | 6 |
 | `CASE / IF` | [1.14](family-01-aggregations/SOLUTIONS.md#q14) | 15 | 3 |
 | `CEIL` | — | 0 | 1 |
 | `COALESCE` | [1.40](family-01-aggregations/SOLUTIONS.md#q40) | 18 | 5 |
-| `COUNT` | [1.1](family-01-aggregations/SOLUTIONS.md#q1) | 47 | 22 |
-| `COUNTIF` | [1.13](family-01-aggregations/SOLUTIONS.md#q13) | 17 | 12 |
+| `COUNT` | [1.1](family-01-aggregations/SOLUTIONS.md#q1) | 47 | 23 |
+| `COUNTIF` | [1.13](family-01-aggregations/SOLUTIONS.md#q13) | 18 | 12 |
 | `CROSS JOIN` | [2.1](family-02-reference-metrics/SOLUTIONS.md#q1) | 9 | 2 |
-| `CTE` | [1.28](family-01-aggregations/SOLUTIONS.md#q28) | 71 | 21 |
+| `CTE` | [1.28](family-01-aggregations/SOLUTIONS.md#q28) | 73 | 21 |
 | `CUME_DIST` | [6.19](family-06-ranking/SOLUTIONS.md#q19) | 1 | 0 |
 | `DATE_DIFF` | [8.2](family-08-event-sequences/SOLUTIONS.md#q2) | 4 | 0 |
 | `DATE_TRUNC` | [1.6](family-01-aggregations/SOLUTIONS.md#q6) | 15 | 4 |
@@ -100,12 +100,12 @@
 | `FIRST_VALUE` | [8.5](family-08-event-sequences/SOLUTIONS.md#q5) | 1 | 0 |
 | `FROM (…)` | [1.28](family-01-aggregations/SOLUTIONS.md#q28) | 11 | 2 |
 | `GENERATE_DATE_ARRAY` | [7.5](family-07-population/SOLUTIONS.md#q5) | 11 | 2 |
-| `GROUP BY` | [1.5](family-01-aggregations/SOLUTIONS.md#q5) | 76 | 28 |
-| `HAVING` | [1.10](family-01-aggregations/SOLUTIONS.md#q10) | 12 | 7 |
+| `GROUP BY` | [1.5](family-01-aggregations/SOLUTIONS.md#q5) | 77 | 28 |
+| `HAVING` | [1.10](family-01-aggregations/SOLUTIONS.md#q10) | 13 | 7 |
 | `IN (…)` | [3.6](family-03-existence/SOLUTIONS.md#q6) | 2 | 0 |
 | `INTERSECT` | [3.9](family-03-existence/SOLUTIONS.md#q9) | 1 | 0 |
 | `IS NOT DISTINCT FROM` | [2.11](family-02-reference-metrics/SOLUTIONS.md#q11) | 9 | 0 |
-| `JOIN` | [1.21](family-01-aggregations/SOLUTIONS.md#q21) | 59 | 21 |
+| `JOIN` | [1.21](family-01-aggregations/SOLUTIONS.md#q21) | 60 | 21 |
 | `LAG` | [8.1](family-08-event-sequences/SOLUTIONS.md#q1) | 8 | 3 |
 | `LAST_VALUE` | [8.5](family-08-event-sequences/SOLUTIONS.md#q5) | 1 | 0 |
 | `LEAD` | [8.2](family-08-event-sequences/SOLUTIONS.md#q2) | 2 | 0 |
@@ -115,9 +115,9 @@
 | `NOT EXISTS` | [3.2](family-03-existence/SOLUTIONS.md#q2) | 6 | 6 |
 | `NOT IN` | [3.6](family-03-existence/SOLUTIONS.md#q6) | 1 | 0 |
 | `NTILE` | [6.17](family-06-ranking/SOLUTIONS.md#q17) | 1 | 1 |
-| `NULL` | [1.16](family-01-aggregations/SOLUTIONS.md#q16) | 31 | 3 |
-| `OVER` | [4.1](family-04-window-metrics/SOLUTIONS.md#q1) | 43 | 15 |
-| `PARTITION BY` | [4.2](family-04-window-metrics/SOLUTIONS.md#q2) | 30 | 8 |
+| `NULL` | [1.16](family-01-aggregations/SOLUTIONS.md#q16) | 31 | 4 |
+| `OVER` | [4.1](family-04-window-metrics/SOLUTIONS.md#q1) | 44 | 16 |
+| `PARTITION BY` | [4.2](family-04-window-metrics/SOLUTIONS.md#q2) | 32 | 9 |
 | `PERCENTILE_CONT` | — | 0 | 1 |
 | `PERCENTILE_DISC` | — | 0 | 1 |
 | `PERCENT_RANK` | [6.18](family-06-ranking/SOLUTIONS.md#q18) | 1 | 0 |
@@ -126,10 +126,10 @@
 | `RANK` | [6.7](family-06-ranking/SOLUTIONS.md#q7) | 4 | 2 |
 | `ROWS` | [2.13](family-02-reference-metrics/SOLUTIONS.md#q13) | 8 | 0 |
 | `ROW_NUMBER` | [6.6](family-06-ranking/SOLUTIONS.md#q6) | 6 | 7 |
-| `SAFE_DIVIDE` | [4.9](family-04-window-metrics/SOLUTIONS.md#q9) | 18 | 13 |
+| `SAFE_DIVIDE` | [4.13](family-04-window-metrics/SOLUTIONS.md#q13) | 18 | 13 |
 | `SELECT (…)` | [2.29](family-02-reference-metrics/SOLUTIONS.md#q29) | 3 | 0 |
 | `STRUCT` | — | 0 | 1 |
-| `SUM` | [1.2](family-01-aggregations/SOLUTIONS.md#q2) | 50 | 21 |
+| `SUM` | [1.2](family-01-aggregations/SOLUTIONS.md#q2) | 51 | 21 |
 | `UNION` | [3.15](family-03-existence/SOLUTIONS.md#q15) | 1 | 0 |
 | `UNION ALL` | [1.33](family-01-aggregations/SOLUTIONS.md#q33) | 1 | 0 |
 | `UNIX_DATE` | [9.6](family-09-time-series/SOLUTIONS.md#q6) | 1 | 0 |
@@ -249,16 +249,17 @@
 | [4.1](family-04-window-metrics/QUESTIONS.md#q1) · שווי הזמנה לצד הממוצע | ממוצע כללי בלי לכווץ שורות | [2.1](family-02-reference-metrics/QUESTIONS.md#q1) | `AVG`, `OVER` |
 | [4.2](family-04-window-metrics/QUESTIONS.md#q2) · שווי הזמנה לצד הממוצע האישי | כל הזמנה נשארת בשורה משלה. הממוצע מחושב בנפרד לכל לקוח. | [4.1](family-04-window-metrics/QUESTIONS.md#q1) | `AVG`, `NULL`, `OVER`, `PARTITION BY` |
 | [4.3](family-04-window-metrics/QUESTIONS.md#q3) · פרופיל הזמנה אישי | שמירת כל הזמנה והצמדת מדדי הלקוח | [4.1](family-04-window-metrics/QUESTIONS.md#q1) | `COUNT`, `AVG`, `NULL`, `OVER`, `PARTITION BY` |
-| [4.4](family-04-window-metrics/QUESTIONS.md#q4) · הזמנות גבוהות של הלקוח | הסף קובע אילו הזמנות מוסיפות 1 לספירה. סינון לפי הסכום היה מסיר הזמנות שצריכות להופיע בפלט. | [4.3](family-04-window-metrics/QUESTIONS.md#q3) | `SUM`, `CASE / IF`, `NULL`, `OVER`, `PARTITION BY` |
-| [4.5](family-04-window-metrics/QUESTIONS.md#q5) · חריגות אישיות לבדיקה | אותה דרישה כמו 2.9. הפעם סינון אחרי חלון והשוואת השיטות | [2.9](family-02-reference-metrics/QUESTIONS.md#q9) · [4.3](family-04-window-metrics/QUESTIONS.md#q3) | `AVG`, `NULL`, `OVER`, `PARTITION BY`, `QUALIFY`, `GROUP BY`, `JOIN` |
+| [4.4](family-04-window-metrics/QUESTIONS.md#q4) · הזמנות גבוהות של הלקוח | הסף קובע אילו הזמנות מוסיפות 1 לספירה. סינון לפי הסכום היה מסיר הזמנות שצריכות להופיע בפלט. | [4.2](family-04-window-metrics/QUESTIONS.md#q2) | `COUNTIF`, `SUM`, `CASE / IF`, `NULL`, `OVER`, `PARTITION BY` |
+| [4.14](family-04-window-metrics/QUESTIONS.md#q14) · ממוצע הזמנה בערוץ הגיוס | שמירת משקל שווה לכל הזמנה בערוץ | [4.2](family-04-window-metrics/QUESTIONS.md#q2) · [1.21](family-01-aggregations/QUESTIONS.md#q21) | `AVG`, `JOIN`, `OVER`, `PARTITION BY` |
+| [4.5](family-04-window-metrics/QUESTIONS.md#q5) · חריגות אישיות לבדיקה | אותה דרישה כמו 2.9. הפעם סינון אחרי חלון והשוואת השיטות | [2.9](family-02-reference-metrics/QUESTIONS.md#q9) · [4.2](family-04-window-metrics/QUESTIONS.md#q2) | `CTE`, `AVG`, `NULL`, `OVER`, `PARTITION BY`, `QUALIFY`, `GROUP BY`, `JOIN` |
 | [4.6](family-04-window-metrics/QUESTIONS.md#q6) · הזמנות חריגות בדצמבר | שמירת השנה שלמה בחלון לפני סינון דצמבר | [2.4](family-02-reference-metrics/QUESTIONS.md#q4) · [4.5](family-04-window-metrics/QUESTIONS.md#q5) | `AVG`, `NULL`, `CTE`, `OVER`, `PARTITION BY` |
+| [4.10](family-04-window-metrics/QUESTIONS.md#q10) · חריגה מהלקוח ומהערוץ | שני ספי הזמנות. בניגוד ל־4.11 המשקל הוא להזמנה | [4.5](family-04-window-metrics/QUESTIONS.md#q5) · [4.14](family-04-window-metrics/QUESTIONS.md#q14) | `AVG`, `JOIN`, `OVER`, `PARTITION BY`, `QUALIFY` |
 | [4.7](family-04-window-metrics/QUESTIONS.md#q7) · גודל סל חריג | הוספת אפסים לסלים ריקים לפני הממוצע | [1.24](family-01-aggregations/QUESTIONS.md#q24) · [4.1](family-04-window-metrics/QUESTIONS.md#q1) | `SUM`, `AVG`, `GROUP BY`, `COALESCE`, `JOIN`, `LEFT JOIN`, `CTE`, `OVER`, `QUALIFY` |
 | [4.8](family-04-window-metrics/QUESTIONS.md#q8) · מכירות מוצרים מעל המקובל | חלון מעל שורות שכבר סוכמו למוצר | [4.5](family-04-window-metrics/QUESTIONS.md#q5) · [4.7](family-04-window-metrics/QUESTIONS.md#q7) | `SUM`, `AVG`, `GROUP BY`, `JOIN`, `CTE`, `OVER`, `PARTITION BY`, `QUALIFY` |
-| [4.9](family-04-window-metrics/QUESTIONS.md#q9) · תרומת מוצר לקטגוריה | הצמדת מכנה קבוצתי למוצר שחושב קודם | [4.8](family-04-window-metrics/QUESTIONS.md#q8) | `SUM`, `GROUP BY`, `SAFE_DIVIDE`, `JOIN`, `CTE`, `OVER`, `PARTITION BY` |
-| [4.10](family-04-window-metrics/QUESTIONS.md#q10) · חריגה מהלקוח ומהערוץ | שני ספי הזמנות. בניגוד ל־4.11 המשקל הוא להזמנה | [4.5](family-04-window-metrics/QUESTIONS.md#q5) | `AVG`, `JOIN`, `OVER`, `PARTITION BY`, `QUALIFY` |
+| [4.15](family-04-window-metrics/QUESTIONS.md#q15) · הוצאה בקרב קונים פעילים | בוחרים קונים פעילים לפני הממוצע | [4.7](family-04-window-metrics/QUESTIONS.md#q7) · [2.8](family-02-reference-metrics/QUESTIONS.md#q8) | `COUNT`, `SUM`, `AVG`, `GROUP BY`, `HAVING`, `NULL`, `CTE`, `OVER` |
 | [4.11](family-04-window-metrics/QUESTIONS.md#q11) · מעל שני ממוצעי הוצאה | שני חלונות על אותה טבלת קונים | [4.10](family-04-window-metrics/QUESTIONS.md#q10) · [4.8](family-04-window-metrics/QUESTIONS.md#q8) | `SUM`, `AVG`, `GROUP BY`, `JOIN`, `CTE`, `OVER`, `PARTITION BY`, `QUALIFY` |
 | [4.12](family-04-window-metrics/QUESTIONS.md#q12) · הזמנות בולטות בשני קני מידה | השוואה לשני ספים בלי שהסף הראשון ישנה את השני | [2.4](family-02-reference-metrics/QUESTIONS.md#q4) · [4.5](family-04-window-metrics/QUESTIONS.md#q5) · [4.6](family-04-window-metrics/QUESTIONS.md#q6) | `AVG`, `NULL`, `WHERE / HAVING (…)`, `OVER`, `PARTITION BY`, `QUALIFY` |
-| [4.13](family-04-window-metrics/QUESTIONS.md#q13) · הזמנה כפולה מהרגיל | החרגת ערך אחד מהסכום ומהמכנה כולל מקרה יחיד | [2.29](family-02-reference-metrics/QUESTIONS.md#q29) · [4.3](family-04-window-metrics/QUESTIONS.md#q3) | `COUNT`, `SUM`, `NULL`, `SAFE_DIVIDE`, `CTE`, `OVER`, `PARTITION BY` |
+| [4.13](family-04-window-metrics/QUESTIONS.md#q13) · הזמנה כפולה מהרגיל | החרגת ערך אחד מהסכום ומהמכנה כולל מקרה יחיד | [2.29](family-02-reference-metrics/QUESTIONS.md#q29) · [4.2](family-04-window-metrics/QUESTIONS.md#q2) | `COUNT`, `SUM`, `NULL`, `SAFE_DIVIDE`, `CTE`, `OVER`, `PARTITION BY` |
 
 ### 5 · שיעורים ויחסים
 
@@ -286,6 +287,7 @@
 | [5.19](family-05-ratios/QUESTIONS.md#q19) · רכישות נוספות לאחר שנת הבסיס | זכאות מחושבת בשתי השנים | [5.5](family-05-ratios/QUESTIONS.md#q5) · [3.9](family-03-existence/QUESTIONS.md#q9) | `COUNT`, `GROUP BY`, `COUNTIF`, `SAFE_DIVIDE`, `CTE` |
 | [5.20](family-05-ratios/QUESTIONS.md#q20) · שינוי בהכנסה השנתית | הגדרת שנת בסיס לשינוי יחסי. הכנסה חסרה מול מכנה אפס | [5.2](family-05-ratios/QUESTIONS.md#q2) · [1.13](family-01-aggregations/QUESTIONS.md#q13) | `SUM`, `GROUP BY`, `CASE / IF`, `SAFE_DIVIDE`, `JOIN`, `CTE` |
 | [5.22](family-05-ratios/QUESTIONS.md#q22) · קונים מקטגוריות שונות | קטגוריות ייחודיות לקונה תוך שמירת קונים ללא פריטים | [5.3](family-05-ratios/QUESTIONS.md#q3) · [5.5](family-05-ratios/QUESTIONS.md#q5) · [5.6](family-05-ratios/QUESTIONS.md#q6) | `COUNT`, `DISTINCT`, `GROUP BY`, `COUNTIF`, `SAFE_DIVIDE`, `JOIN`, `LEFT JOIN`, `CTE` |
+| [5.23](family-05-ratios/QUESTIONS.md#q23) · תרומת מוצר לקטגוריה | הצמדת מכנה קבוצתי למוצר שחושב קודם | [4.8](family-04-window-metrics/QUESTIONS.md#q8) | `SUM`, `GROUP BY`, `SAFE_DIVIDE`, `JOIN`, `CTE`, `OVER`, `PARTITION BY` |
 
 ### 6 · דירוג ובחירת רשומות
 
@@ -293,10 +295,10 @@
 |---|---|---|---|
 | [6.1](family-06-ranking/QUESTIONS.md#q1) · עשר ההזמנות הגדולות | מיון וחיתוך למכסה עם שובר שוויון | [1.1](family-01-aggregations/QUESTIONS.md#q1) | `LIMIT` |
 | [6.2](family-06-ranking/QUESTIONS.md#q2) · כל הזמנות השיא | החזרת כל השיאים באמצעות מקסימום. לחזור מול 6.1 | [2.1](family-02-reference-metrics/QUESTIONS.md#q1) | `MAX/MIN`, `WHERE / HAVING (…)`, `OVER`, `QUALIFY`, `RANK` |
-| [6.3](family-06-ranking/QUESTIONS.md#q3) · מספר סידורי להזמנות | מספור כללי. פעולת המספור נדרשת גם ב־6.6 | [4.3](family-04-window-metrics/QUESTIONS.md#q3) | `OVER`, `ROW_NUMBER` |
-| [6.4](family-06-ranking/QUESTIONS.md#q4) · מיקום בתחרות | מקומות עם דילוגים. נלמד בתוך קבוצה ב־6.7 | [4.3](family-04-window-metrics/QUESTIONS.md#q3) | `OVER`, `RANK` |
-| [6.5](family-06-ranking/QUESTIONS.md#q5) · מדרגות שווי | מקומות רציפים. נלמד בתוך קבוצה ב־6.8 | [4.3](family-04-window-metrics/QUESTIONS.md#q3) | `OVER`, `DENSE_RANK` |
-| [6.6](family-06-ranking/QUESTIONS.md#q6) · שלוש הזמנות לכל לקוח | מכסת שורות לכל קבוצה ושובר שוויון | [6.1](family-06-ranking/QUESTIONS.md#q1) · [4.3](family-04-window-metrics/QUESTIONS.md#q3) | `OVER`, `PARTITION BY`, `QUALIFY`, `ROW_NUMBER`, `CTE` |
+| [6.3](family-06-ranking/QUESTIONS.md#q3) · מספר סידורי להזמנות | מספור כללי. פעולת המספור נדרשת גם ב־6.6 | [4.2](family-04-window-metrics/QUESTIONS.md#q2) | `OVER`, `ROW_NUMBER` |
+| [6.4](family-06-ranking/QUESTIONS.md#q4) · מיקום בתחרות | מקומות עם דילוגים. נלמד בתוך קבוצה ב־6.7 | [4.2](family-04-window-metrics/QUESTIONS.md#q2) | `OVER`, `RANK` |
+| [6.5](family-06-ranking/QUESTIONS.md#q5) · מדרגות שווי | מקומות רציפים. נלמד בתוך קבוצה ב־6.8 | [4.2](family-04-window-metrics/QUESTIONS.md#q2) | `OVER`, `DENSE_RANK` |
+| [6.6](family-06-ranking/QUESTIONS.md#q6) · שלוש הזמנות לכל לקוח | מכסת שורות לכל קבוצה ושובר שוויון | [6.1](family-06-ranking/QUESTIONS.md#q1) · [4.2](family-04-window-metrics/QUESTIONS.md#q2) | `OVER`, `PARTITION BY`, `QUALIFY`, `ROW_NUMBER`, `CTE` |
 | [6.7](family-06-ranking/QUESTIONS.md#q7) · שלוש הראשונות וכל השוות | שמירת כל השווים לשורת הגבול בלי להוסיף מדרגה | [6.6](family-06-ranking/QUESTIONS.md#q6) | `OVER`, `PARTITION BY`, `QUALIFY`, `RANK` |
 | [6.8](family-06-ranking/QUESTIONS.md#q8) · שלוש מדרגות ההוצאה הגבוהות | בחירת מספר ערכים שונים כולל כל השווים | [6.7](family-06-ranking/QUESTIONS.md#q7) | `OVER`, `PARTITION BY`, `QUALIFY`, `DENSE_RANK` |
 | [6.9](family-06-ranking/QUESTIONS.md#q9) · ההזמנה האחרונה בשנה | בחירת רשומה אחרונה בסדר כרונולוגי מלא | [6.6](family-06-ranking/QUESTIONS.md#q6) | `OVER`, `PARTITION BY`, `QUALIFY`, `ROW_NUMBER` |

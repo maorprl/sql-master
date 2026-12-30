@@ -13,7 +13,9 @@
 | 2.18 | [4.6](family-04-window-metrics/QUESTIONS.md#q6) | הזמנות חריגות בדצמבר | [פתרון](family-04-window-metrics/SOLUTIONS.md#q6) |
 | 2.19 | [4.11](family-04-window-metrics/QUESTIONS.md#q11) | מעל שני ממוצעי הוצאה | [פתרון](family-04-window-metrics/SOLUTIONS.md#q11) |
 | 2.20 | [4.12](family-04-window-metrics/QUESTIONS.md#q12) | הזמנות בולטות בשני קני מידה | [פתרון](family-04-window-metrics/SOLUTIONS.md#q12) |
-| 2.21 | [4.9](family-04-window-metrics/QUESTIONS.md#q9) | תרומת מוצר לקטגוריה | [פתרון](family-04-window-metrics/SOLUTIONS.md#q9) |
+| 2.21 (בהמשך 4.9) | [5.23](family-05-ratios/QUESTIONS.md#q23) | תרומת מוצר לקטגוריה | [5.23](family-05-ratios/SOLUTIONS.md#q23) |
+| חדשה | [4.14](family-04-window-metrics/QUESTIONS.md#q14) | ממוצע הזמנה בערוץ הגיוס | [4.14](family-04-window-metrics/SOLUTIONS.md#q14) |
+| חדשה | [4.15](family-04-window-metrics/QUESTIONS.md#q15) | הוצאה בקרב קונים פעילים | [4.15](family-04-window-metrics/SOLUTIONS.md#q15) |
 | 2.25 | [4.7](family-04-window-metrics/QUESTIONS.md#q7) | גודל סל חריג | [פתרון](family-04-window-metrics/SOLUTIONS.md#q7) |
 | 2.27 | [4.10](family-04-window-metrics/QUESTIONS.md#q10) | חריגה מהלקוח ומהערוץ | [פתרון](family-04-window-metrics/SOLUTIONS.md#q10) |
 | 2.28 | [4.13](family-04-window-metrics/QUESTIONS.md#q13) | הזמנה כפולה מהרגיל | [פתרון](family-04-window-metrics/SOLUTIONS.md#q13) |
