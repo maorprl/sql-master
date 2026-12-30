@@ -13,7 +13,7 @@
 | 1 | [קונים עם הזמנות גדולות](../family-01-aggregations/QUESTIONS.md#q20) | [בדיקה](../family-01-aggregations/SOLUTIONS.md#q20) |
 | 2 | [המרות לפי ערוץ](../family-05-ratios/QUESTIONS.md#q13) | [בדיקה](../family-05-ratios/SOLUTIONS.md#q13) |
 | 3 | [תשלום שהצליח וגם נכשל](../family-03-existence/QUESTIONS.md#q21) | [בדיקה](../family-03-existence/SOLUTIONS.md#q21) |
-| 4 | [הזמנות בולטות בשני קני מידה](../family-04-window-metrics/QUESTIONS.md#q13) | [בדיקה](../family-04-window-metrics/SOLUTIONS.md#q13) |
+| 4 | [סינון לפי ממוצע הקבוצה וממוצע כללי מתקופה אחרת](../family-04-window-metrics/QUESTIONS.md#q13) | [בדיקה](../family-04-window-metrics/SOLUTIONS.md#q13) |
 | 5 | [קנייה מכל הקטגוריות](../family-03-existence/QUESTIONS.md#q19) | [בדיקה](../family-03-existence/SOLUTIONS.md#q19) |
 | 6 | [הזמנה אחרונה שלא שולמה בהצלחה](../family-06-ranking/QUESTIONS.md#q24) | [בדיקה](../family-06-ranking/SOLUTIONS.md#q24) |
 | 7 | [התאוששות מיידית מכישלון תשלום](../family-08-event-sequences/QUESTIONS.md#q10) | [בדיקה](../family-08-event-sequences/SOLUTIONS.md#q10) |
