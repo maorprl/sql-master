@@ -467,3 +467,64 @@ FROM viewership;
 **כלל אצבע:** כאשר אותה עמודה נבדקת מול כמה ערכים אפשריים, עדיף IN על שרשרת OR מטעמי קריאות. יש לוודא את ערכי המקור מול הסכמה והדוגמה.
 
 **הלקח:** לזהות את רמת הפירוט ואת אוכלוסיית השורות של כל מדד לפני בחירת פונקציית האגרגציה. להבחין בין ספירת רשומות לסכימת ערכים ובין שם קטגוריה עסקית לערכי המקור.
+
+---
+
+## חישוב מדד באמצעות תוצאות אגרגציה — הפרש בין MIN ו-MAX
+
+**עקרון הזיהוי:** כאשר המדד המבוקש הוא הפרש בין שני ערכי קיצון באותה קבוצה, ניתן לחשב את שתי האגרגציות ולשלב אותן בביטוי אחד, ללא אגרגציה נוספת.
+
+**שאלת הזיהוי:** האם המדד המבוקש ניתן לחישוב באמצעות שילוב תוצאות אגרגציה באותה רמת פירוט?
+
+### דוגמה מתוך DataLemur — Days Between Posts (שאלה 6)
+
+> Given a table of Facebook posts, for each user who posted at least twice in 2021, write a query to find the number of days between each user’s first post of the year and last post of the year in the year 2021. Output the user and number of the days between each user's first and last post.
+
+### ניתוח הרמזים והחישובים
+
+| רמז | משמעות |
+|---|---|
+| for each user | רמת פירוט: משתמש |
+| first post / last post | MIN(post_date), MAX(post_date) |
+| number of days between | הפרש תאריכים |
+
+### ניתוח התנאים
+
+| תנאי | תפקיד | מימוש |
+|---|---|---|
+| in 2021 | סינון שורות | WHERE EXTRACT(YEAR FROM post_date) = 2021 |
+| posted at least twice | סינון קבוצות | HAVING COUNT(post_id) >= 2 |
+
+### תבנית הפתרון
+
+```sql
+SELECT entity_id,
+       DATE_DIFF(DATE(MAX(event_time)), DATE(MIN(event_time)), DAY) AS days_between
+FROM source_table
+GROUP BY entity_id;
+```
+
+התבנית היא ב-BigQuery עבור TIMESTAMP. ב-PostgreSQL משתמשים בחיסור ערכי DATE.
+
+### פתרון השאלה — PostgreSQL
+
+```sql
+SELECT user_id,
+       CAST(MAX(post_date) AS DATE) - CAST(MIN(post_date) AS DATE) AS days_between
+FROM posts
+WHERE EXTRACT(YEAR FROM post_date) = 2021
+GROUP BY user_id
+HAVING COUNT(post_id) >= 2;
+```
+
+### קשיים וטעויות בזיהוי הדפוס
+
+**החשיבה הראשונית:** בניתי תחילה שלד עם WHERE, GROUP BY ו-HAVING. השנה בניסיון הראשון הייתה 2022 במקום 2021 ותוקנה.
+
+**החישוב:** לאחר קבלת דף עזר שכלל MIN, MAX ופונקציות תאריך, שילבתי את ערכי הקיצון ב-DATE_DIFF. הלוגיקה נכונה, אך התחביר היה של BigQuery ולא PostgreSQL.
+
+**הקושי:** זכירת תרחישי תאריכים, שילוב הפונקציות והבדלים בין הסביבות. לאחר הסבר על CAST וחיסור תאריכים נכתב פתרון תקין; לא אומתה הרצה באתר.
+
+**הלקח:** אפשר לבנות את שלד השאילתה לפני בחירת פונקציות התאריך. EXTRACT עובד ישירות על TIMESTAMP; ההמרה ל-DATE נדרשת כאן כדי לקבל הפרש ימים קלנדריים כמספר שלם.
+
+ראו [צ'יט שיט — תאריכים](SQL-CHEATSHEET.md#dates).
