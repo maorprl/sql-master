@@ -139,6 +139,21 @@ WHERE EXTRACT(YEAR FROM sent_date) = 2022
 ```
 סינון לפי MONTH בלבד כולל את אותו חודש בכל השנים.
 
+### חילוץ חודש לצורך הצגה וקיבוץ לעומת סינון
+
+תרגיל 10 — Average Review Ratings | [ניתוח](SQL-PATTERNS.md#אגרגציות-מקובצות-לפי-שילוב-עמודות-12)
+
+```sql
+SELECT EXTRACT(MONTH FROM submit_date) AS mth,
+       product_id,
+       ROUND(AVG(stars), 2) AS avg_stars
+FROM reviews
+GROUP BY 1, 2
+ORDER BY 1, 2;
+```
+
+EXTRACT ללא השוואה מחזיר ערך; EXTRACT(...) = 8 מחזיר תנאי בוליאני. לקיבוץ לפי חודש מספרי משתמשים בערך עצמו. ROUND(expression, 2) מעגל לשתי ספרות; ב-PostgreSQL עבור double precision ייתכן צורך בהמרה ל-numeric. קיבוץ לפי חודש בלבד מאחד שנים.
+
 ## Top N
 
 תרגיל 7 — Power Users | [ניתוח](SQL-PATTERNS.md#בחירת-top-n-לפי-מדד-מחושב)
@@ -151,6 +166,21 @@ ORDER BY metric DESC
 LIMIT 2;
 ```
 מתאים ל-BigQuery ול-PostgreSQL. LIMIT בוחר לכל היותר N שורות מכלל התוצאה. לדירוג בתוך קבוצות או הכללת תיקו לפי דירוג נדרש פתרון אחר; לא תורגל כאן. קישור ישיר לתרגיל 7 טרם אומת.
+
+### Top N לאחר חיבור טבלאות
+
+תרגיל 9 — Cities With Completed Trades | [ניתוח](SQL-PATTERNS.md#דוגמה-נוספת--cities-with-completed-trades-שאלה-9)
+
+```sql
+SELECT u.city, COUNT(t.order_id) AS total_orders
+FROM users u
+JOIN trades t ON u.user_id = t.user_id
+WHERE t.status = 'Completed'
+GROUP BY u.city
+ORDER BY total_orders DESC
+LIMIT 3;
+```
+מניח מפתח משתמש ייחודי בטבלת users. חיבור טבלאות כשלעצמו אינו מחייב CTE. קישורים ישירים לתרגילים 9–10 טרם אומתו.
 
 ## CTE
 
