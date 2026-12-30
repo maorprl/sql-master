@@ -577,3 +577,71 @@ LIMIT 2;
 **הלקח:** LIMIT מספיק לבחירת N שורות בכלל האוכלוסייה. אם נדרש טיפול בתיקו לפי דירוג, או Top N בכל קבוצה, יש לשקול פונקציית חלון. אם נדרש סדר חד-משמעי בתיקו, יש להוסיף שובר שוויון לפי הדרישה.
 
 ראו [Top N](SQL-CHEATSHEET.md#top-n) ו-[תאריכים](SQL-CHEATSHEET.md#dates).
+
+---
+
+## אגרגציה על אגרגציה — זיהוי כפילויות וספירת ישויות (1.6)
+
+**עקרון הזיהוי:** הגדרת התנאי מחייבת חישוב ברמת פירוט אחת, ואילו התוצאה המבוקשת מחייבת אגרגציה נוספת ברמת פירוט אחרת.
+
+**שאלת הזיהוי:** האם רמת הפירוט של החישוב שבניתי זהה לרמת הפירוט של התוצאה המבוקשת?
+
+### דוגמה מתוך DataLemur — Duplicate Job Listings (שאלה 8)
+
+> Assume you're given a table containing job postings from various companies on the LinkedIn platform. Write a query to retrieve the count of companies that have posted duplicate job listings.
+>
+> Definition:
+> - Duplicate job listings are defined as two job listings within the same company that share identical titles and descriptions.
+
+לפי נוסח השאלה, זו גם שאלה 8 בפרק SQL בספר Ace the Data Science Interview; לא אומת מול הספר.
+
+### ניתוח החישובים והתנאים
+
+| רכיב בנוסח | משמעות |
+|---|---|
+| within the same company | company_id הוא חלק ממפתח הקיבוץ |
+| identical titles and descriptions | title ו-description משלימים את מפתח הקיבוץ |
+| duplicate job listings | COUNT(*) >= 2 לכל שילוב |
+| count of companies | ספירת חברות ייחודיות לאחר זיהוי הכפילויות |
+
+אין תנאי סינון שורות מפורש. HAVING מסנן קבוצות של מודעות לפי מספר הרשומות. חברה יכולה להופיע בכמה קבוצות כפולות ולכן נדרש DISTINCT בספירה הסופית.
+
+### תבנית
+
+```sql
+WITH duplicate_groups AS (
+    SELECT entity_id
+    FROM source_table
+    GROUP BY entity_id, attribute_1, attribute_2
+    HAVING COUNT(*) >= 2
+)
+SELECT COUNT(DISTINCT entity_id)
+FROM duplicate_groups;
+```
+
+### פתרון השאלה
+
+```sql
+WITH duplicate_groups AS (
+    SELECT company_id
+    FROM job_listings
+    GROUP BY company_id, title, description
+    HAVING COUNT(*) >= 2
+)
+SELECT COUNT(DISTINCT company_id) AS duplicate_companies
+FROM duplicate_groups;
+```
+
+אפשר גם להשתמש בתת-שאילתה ב-FROM במקום CTE. הפתרון מניח שכל רשומה מייצגת מודעה; COUNT(DISTINCT company_id) אינו סופר NULL.
+
+### קשיים וטעויות בזיהוי הדפוס
+
+1. **זיהוי החישוב המקדים:** לא עלה מיד כיוון לפתרון. לאחר רמז על קיבוץ לפי שלוש עמודות זוהתה הספירה. הקושי היה גם בהבנת השילוב כמפתח קיבוץ. התנאי הראשוני COUNT < 2 נבע לפי הסבר המשתמש מהבנה שהכוונה לסנן החוצה כפילויות.
+2. **זיהוי הצורך בשלב נוסף:** לאחר בניית קבוצות הכפילויות, המשתמש ניסה לשנות את COUNT(job_id), COUNT(DISTINCT job_id) ו-COUNT(DISTINCT company_id) בתוך אותו קיבוץ במקום לשנות את רמת הפירוט.
+3. **חלוקת החישובים בין השלבים:** בניסיון CTE הראשון הספירה הייחודית של חברות בוצעה בפנים והשאילתה החיצונית רק הציגה אותה. לאחר משוב הועברה הספירה לשאילתה החיצונית והתקבל פתרון נכון לוגית. תחביר WITH עצמו נכתב נכון.
+
+**הלקח:** להגדיר תחילה מה כל שלב מחזיר, באיזו רמת פירוט, ואילו עמודות השלב הבא צריך לקבל. כאן השלב הראשון מחזיר חברות מתוך קבוצות כפולות, והשלב השני סופר חברות ייחודיות. אין צורך להחזיר את COUNT הפנימי או את עמודות הקיבוץ האחרות אם אינן נדרשות בהמשך.
+
+זהו קושי חוזר לאחר RW-001, ולכן G-001 בעדיפות גבוהה. אין אישור להרצה באתר.
+
+ראו [צ'יט שיט — חישובים בשלבים](SQL-CHEATSHEET.md#cte).
