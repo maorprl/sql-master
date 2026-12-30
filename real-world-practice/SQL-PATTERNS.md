@@ -15,106 +15,120 @@
 
 זו תובנה ראשונית משני תרגילים, לא כלל המחייב להתחיל תמיד בסינון. יש לבדוק אם היא חוזרת בתרגילים נוספים, במיוחד כאשר אוכלוסיית החישוב שונה מאוכלוסיית התוצאה. בשלב זה אין שינוי בסדר המתודולוגיה.
 
-## אגרגציה על אגרגציה עם קיבוץ נוסף (1.7)
 
-**עקרון הזיהוי:** תלות בין חישובים — החישוב השני מתבצע על תוצאות החישוב הראשון.
+## מפתח לפי משפחות המאגר
 
-**שאלת הזיהוי:** האם אני יכול לבצע את החישוב הסופי ישירות על נתוני המקור, או שאני חייב לחשב קודם מדד ברמת פירוט אחרת?
+| משפחה | תת-נושא | תרגילים |
+|---|---|---|
+| 1 — אגרגציות | 1.2 אגרגציות מקובצות | 6, 10 |
+| 1 — אגרגציות | 1.3 סינון רשומות וקבוצות | 2, 4 |
+| 1 — אגרגציות | 1.4 אגרגציות מותנות | 5 |
+| 1 — אגרגציות | 1.5 אגרגציות וחיבור טבלאות | 9 (גם 6.1) |
+| 1 — אגרגציות | 1.6 אגרגציה על אגרגציה עם תוצאה כללית | 8 |
+| 1 — אגרגציות | 1.7 אגרגציה על אגרגציה עם קיבוץ נוסף | 1 |
+| 3 — קיום | 3.1 קיום והיעדר פעילות | 3 |
+| 3 — קיום | 3.4 שילוב מספר דרישות קיום | 2 (גם 1.3) |
+| 6 — דירוג ובחירה | 6.1 בחירה מכלל האוכלוסייה | 7, 9 |
 
-### דוגמה מתוך DataLemur
+הפרקים מסודרים לפי תת-הנושא הראשי; תרגיל משולב מופיע פעם אחת וממופה גם לנושאים נוספים. מזהי השאלות נשארים כרונולוגיים. משפחות 2, 4, 5, 7, 8, 9 טרם נבדקו בתרגול החיצוני הזה.
 
-[Histogram of Tweets](https://datalemur.com/questions/sql-histogram-tweets) — RW-001.
 
-ניסוח באנגלית כפי שנדון בתרגול (לא אומת מחדש מול האתר):
+## אגרגציות מקובצות לפי שילוב עמודות (1.2)
 
-Given a table of tweets, write a query to obtain a histogram of tweets posted per user in 2022.
+### דוגמה מתוך DataLemur — Average Review Ratings (שאלה 10)
 
-Output the tweet count per user as the bucket and the number of users who fall into that bucket.
+> Given the reviews table, write a query to retrieve the average star rating for each product, grouped by month. The output should display the month as a numerical value, product ID, and average star rating rounded to two decimal places. Sort the output first by month and then by product ID.
 
-### ניתוח החישובים
+**עקרון הזיהוי:** המדד מחושב לכל שילוב של ערכי הממדים המבוקשים; רמת הפירוט של הקיבוץ היא רמת התוצאה הסופית.
 
-| חלק מהשאלה | משמעות |
+**שאלת הזיהוי:** האם הקיבוץ מחזיר את התוצאה הסופית או תוצאת ביניים לחישוב נוסף?
+
+| רכיב | משמעות |
 |---|---|
-| the tweet count per user | חישוב ראשון: מספר הציוצים לכל משתמש |
-| as the bucket | תוצאת החישוב הראשון משמשת לקיבוץ |
-| the number of users | חישוב שני: ספירת משתמשים |
-| who fall into that bucket | החישוב השני תלוי בתוצאת החישוב הראשון |
+| for each product, grouped by month | קיבוץ לפי מוצר ומספר חודש |
+| average star rating | AVG(stars) |
+| rounded to two decimal places | ROUND(AVG(stars), 2) |
+| sort first by month and then by product ID | ORDER BY month, product_id |
 
-**הרמז המכריע:** that bucket — הפניה לתוצאת החישוב הקודם.
+אין תנאי סינון מפורש. מספר חודש בלבד מאחד חודשים מקבילים משנים שונות, בהתאם לפלט המבוקש; אם נדרש חודש קלנדרי נפרד לכל שנה, יש לכלול שנה.
 
-רמת הפירוט בחישוב הראשון: משתמש. רמת הפירוט הסופית: מספר ציוצים. אין צורך בחיבור טבלאות.
-
-### ניתוח התנאי
-
-| מרכיב | תשובה |
-|---|---|
-| הרמז | tweets posted in 2022 |
-| התנאי | שנת הציוץ היא 2022 |
-| תפקיד התנאי | סינון שורות |
-| סוג הנתון | TIMESTAMP |
-| מועד הסינון | לפני האגרגציה הראשונה |
-| מימוש | WHERE + EXTRACT |
+### פתרון
 
 ```sql
-WHERE EXTRACT(YEAR FROM tweet_date) = 2022
-```
-
-אין צורך בהמרת סוג הנתון. ב-BigQuery חילוץ שנה מ-TIMESTAMP משתמש כברירת מחדל ב-UTC.
-
-### הבחנה בין דפוסים
-
-- מדדים בלתי תלויים המחושבים מנתוני המקור: אגרגציות רגילות.
-- חישוב נוסף על תוצאת אגרגציה: אגרגציה על אגרגציה.
-- קיבוץ לפי תוצאת האגרגציה וביצוע חישוב נוסף: אגרגציה על אגרגציה עם קיבוץ נוסף.
-
-### תבנית הפתרון
-
-```sql
-WITH first_aggregation AS (
-    SELECT
-        entity_id,
-        COUNT(*) AS metric
-    FROM source_table
-    WHERE condition
-    GROUP BY entity_id
-)
-SELECT
-    metric,
-    COUNT(*) AS entity_count
-FROM first_aggregation
-GROUP BY metric;
-```
-
-- CTE: חישוב המדד לכל ישות לאחר סינון השורות.
-- שאילתה חיצונית: קיבוץ לפי המדד המחושב וספירת הישויות בכל קבוצה.
-
-### פתרון השאלה
-
-```sql
-WITH table1 AS (
-    SELECT
-        user_id,
-        COUNT(tweet_id) AS users_num
-    FROM tweets
-    WHERE EXTRACT(YEAR FROM tweet_date) = 2022
-    GROUP BY user_id
-)
-SELECT
-    users_num AS tweet_bucket,
-    COUNT(*) AS users_num
-FROM table1
-GROUP BY 1;
+SELECT EXTRACT(MONTH FROM submit_date) AS mth,
+       product_id,
+       ROUND(AVG(stars), 2) AS avg_stars
+FROM reviews
+GROUP BY 1, 2
+ORDER BY 1, 2;
 ```
 
 ### קשיים וטעויות בזיהוי הדפוס
 
-**החשיבה הראשונית:** התלבטתי בין סיווג מותנה לבין אגרגציה על אגרגציה. זיהיתי את הדפוס בעיקר משום שהשאלה הזכירה לי תרגיל קודם.
+המשתמש קיבל תחביר EXTRACT ו-ROUND, שאל אם EXTRACT מופיע ב-SELECT ודיווח על תוצאה בוליאנית; הוסבר ההבדל בין חילוץ ערך לבין השוואה. לאחר מכן כתב את האגרגציה והקיבוץ נכון, והשלים מיון לאחר משוב. הפתרון נבדק לוגית בלבד.
 
-**מה היה חסר:** זיהוי שיטתי של התלות בין החישובים. הבחירה בדפוס הייתה נכונה, אך התבססה על מוכרות.
+**הלקח:** קיבוץ נובע מרמת הפירוט העסקית ולא רק מדרישת התחביר. EXTRACT הוא ביטוי מחושב שאינו אגרגציה. בניגוד לשאלה 8, הקיבוץ כאן הוא התוצאה הסופית ולכן אין צורך בשלב נוסף.
 
-**מה היה צריך לזהות:** tweet count per user הוא החישוב הראשון; as the bucket הופך את תוצאתו לשדה קיבוץ; number of users who fall into that bucket הוא החישוב השני התלוי בראשון.
+ראו [תאריכים](SQL-CHEATSHEET.md#dates).
 
-**הלקח:** כאשר יש מספר חישובים, לבדוק האם הם בלתי תלויים או שאחד מתבצע על תוצאות האחר.
+## חישוב מדד באמצעות תוצאות אגרגציה — הפרש בין MIN ו-MAX
+
+**עקרון הזיהוי:** כאשר המדד המבוקש הוא הפרש בין שני ערכי קיצון באותה קבוצה, ניתן לחשב את שתי האגרגציות ולשלב אותן בביטוי אחד, ללא אגרגציה נוספת.
+
+**שאלת הזיהוי:** האם המדד המבוקש ניתן לחישוב באמצעות שילוב תוצאות אגרגציה באותה רמת פירוט?
+
+### דוגמה מתוך DataLemur — Days Between Posts (שאלה 6)
+
+> Given a table of Facebook posts, for each user who posted at least twice in 2021, write a query to find the number of days between each user’s first post of the year and last post of the year in the year 2021. Output the user and number of the days between each user's first and last post.
+
+### ניתוח הרמזים והחישובים
+
+| רמז | משמעות |
+|---|---|
+| for each user | רמת פירוט: משתמש |
+| first post / last post | MIN(post_date), MAX(post_date) |
+| number of days between | הפרש תאריכים |
+
+### ניתוח התנאים
+
+| תנאי | תפקיד | מימוש |
+|---|---|---|
+| in 2021 | סינון שורות | WHERE EXTRACT(YEAR FROM post_date) = 2021 |
+| posted at least twice | סינון קבוצות | HAVING COUNT(post_id) >= 2 |
+
+### תבנית הפתרון
+
+```sql
+SELECT entity_id,
+       DATE_DIFF(DATE(MAX(event_time)), DATE(MIN(event_time)), DAY) AS days_between
+FROM source_table
+GROUP BY entity_id;
+```
+
+התבנית היא ב-BigQuery עבור TIMESTAMP. ב-PostgreSQL משתמשים בחיסור ערכי DATE.
+
+### פתרון השאלה — PostgreSQL
+
+```sql
+SELECT user_id,
+       CAST(MAX(post_date) AS DATE) - CAST(MIN(post_date) AS DATE) AS days_between
+FROM posts
+WHERE EXTRACT(YEAR FROM post_date) = 2021
+GROUP BY user_id
+HAVING COUNT(post_id) >= 2;
+```
+
+### קשיים וטעויות בזיהוי הדפוס
+
+**החשיבה הראשונית:** בניתי תחילה שלד עם WHERE, GROUP BY ו-HAVING. השנה בניסיון הראשון הייתה 2022 במקום 2021 ותוקנה.
+
+**החישוב:** לאחר קבלת דף עזר שכלל MIN, MAX ופונקציות תאריך, שילבתי את ערכי הקיצון ב-DATE_DIFF. הלוגיקה נכונה, אך התחביר היה של BigQuery ולא PostgreSQL.
+
+**הקושי:** זכירת תרחישי תאריכים, שילוב הפונקציות והבדלים בין הסביבות. לאחר הסבר על CAST וחיסור תאריכים נכתב פתרון תקין; לא אומתה הרצה באתר.
+
+**הלקח:** אפשר לבנות את שלד השאילתה לפני בחירת פונקציות התאריך. EXTRACT עובד ישירות על TIMESTAMP; ההמרה ל-DATE נדרשת כאן כדי לקבל הפרש ימים קלנדריים כמספר שלם.
+
+ראו [צ'יט שיט — תאריכים](SQL-CHEATSHEET.md#dates).
 
 ---
 
@@ -212,117 +226,6 @@ ORDER BY candidate_id;
 **דיוק במימוש:** בניסיון המתוקן הוצג גם COUNT(*) AS skills ונכתב HAVING COUNT(*) >= 3. הלוגיקה נכונה בהיעדר כפילויות, אך אין צורך להציג את המדד, ועדיף לבטא את התנאי באמצעות = 3.
 
 **הלקח:** כשמזהים תנאי, לבדוק לא רק מהם הערכים הנדרשים, אלא גם האם ניתן לבדוק את העמידה בו ברמת שורה בודדת. לא כל חישוב נדרש מופיע במפורש בשאלה; לעיתים יש להסיק אותו מתוך התנאי העסקי ורמת הפירוט של נתוני המקור.
-
----
-
-## בדיקת אי־קיום של רשומות תואמות
-
-**עקרון הזיהוי:** כאשר התנאי העסקי הוא היעדר מוחלט של רשומות תואמות, ניתן לבדוק אי־קיום במקום לחשב מדד ולבדוק אם הוא אפס.
-
-**שאלת הזיהוי:** האם נדרש לחשב כמה רשומות קיימות, או שמספיק לבדוק שלא קיימת אפילו רשומה תואמת אחת?
-
-### דוגמה מתוך DataLemur — Facebook Pages With No Likes
-
-הניסוח כפי שסופק בתרגול:
-
-> Assume you're given two tables containing data about Facebook Pages and their respective likes (as in "Like a Facebook Page").
->
-> Write a query to return the IDs of the Facebook pages that have zero likes. The output should be sorted in ascending order based on the page IDs.
-
-### ניתוח הרמזים, החישובים והתנאים
-
-| הרמז | משמעות |
-|---|---|
-| two tables | אוכלוסיית העמודים וטבלת הלייקים |
-| IDs of the Facebook pages | תוצאה ברמת עמוד, מזהה בלבד |
-| zero likes | אין רשומה תואמת בטבלת הלייקים |
-| sorted in ascending order | ORDER BY page_id ASC |
-
-אין צורך בספירה או באגרגציה. התנאי הוא אי־קיום התאמה בין הטבלאות לפי page_id. יש לשמור את אוכלוסיית העמודים גם כאשר אין להם לייקים.
-
-### תבנית הפתרון
-
-```sql
-SELECT a.entity_id
-FROM entities a
-LEFT JOIN related_records b
-    ON a.entity_id = b.entity_id
-WHERE b.entity_id IS NULL;
-```
-
-### פתרון השאלה
-
-```sql
-SELECT p.page_id
-FROM pages p
-LEFT JOIN page_likes pl
-    ON p.page_id = pl.page_id
-WHERE pl.page_id IS NULL
-ORDER BY p.page_id ASC;
-```
-
-### חלופות מימוש
-
-**NOT EXISTS — בדיקה ישירה של אי־קיום:**
-
-```sql
-SELECT p.page_id
-FROM pages p
-WHERE NOT EXISTS (
-    SELECT 1
-    FROM page_likes pl
-    WHERE pl.page_id = p.page_id
-)
-ORDER BY p.page_id;
-```
-
-**NOT IN — אי־השתייכות לקבוצת מזהים:**
-
-```sql
-SELECT page_id
-FROM pages
-WHERE page_id NOT IN (
-    SELECT page_id
-    FROM page_likes
-    WHERE page_id IS NOT NULL
-)
-ORDER BY page_id;
-```
-
-סינון NULL בשאילתת המשנה מונע את בעיית הלוגיקה התלת־ערכית של NOT IN. החלופה מניחה שמזהי העמודים בטבלת pages אינם NULL.
-
-**EXCEPT DISTINCT — הפרש קבוצות (תחביר BigQuery):**
-
-```sql
-SELECT page_id FROM pages
-EXCEPT DISTINCT
-SELECT page_id FROM page_likes
-ORDER BY page_id;
-```
-
-ב-PostgreSQL ניתן לכתוב EXCEPT בלבד. הפרש הקבוצות מסיר כפילויות; שקילות מלאה בין החלופות מניחה שמזהי העמודים בטבלת pages ייחודיים ואינם NULL.
-
-### כלל אצבע — בחירת עמודה לבדיקת NULL ב-Anti Join
-
-בחיבור שוויון רגיל, עדיף לבדוק IS NULL על עמודת החיבור מהטבלה הימנית, ולא על עמודה אחרת שעשויה להיות NULL גם ברשומה קיימת.
-
-| p.page_id | pl.page_id | pl.liked_date |
-|---|---|---|
-| 101 | 101 | 2022-05-01 |
-| 102 | 102 | NULL |
-| 103 | NULL | NULL |
-
-בדיקת liked_date IS NULL תחזיר גם את 102 וגם את 103. בדיקת pl.page_id IS NULL תחזיר רק את 103. אם מובטח ש-liked_date אינו NULL ברשומות המקור, שתי הבדיקות תקינות. זו דוגמה להמחשה ולא נתוני השאלה המקוריים.
-
-### קשיים וטעויות בזיהוי הדפוס
-
-**החשיבה הראשונית:** זיהיתי באופן עצמאי את דפוס ה-LEFT JOIN עם IS NULL. לאחר מכן העליתי בעצמי גם את חלופת NOT EXISTS.
-
-**זיהוי הדפוס:** נכון. לא נדרש סיוע בבחירת הדפוס הראשוני.
-
-**דיוק במימוש:** בניסיון הראשון נכתב SELECT * ונבדק liked_date IS NULL. לאחר משוב הוחזר רק p.page_id ונבדקה עמודת החיבור הימנית. דרישת המיון נשמטה גם בניסיון המתוקן. בדיקת התאריך אינה בהכרח שגויה אם הוא מובטח כלא ריק; בדיקת עמודת החיבור בטוחה יותר.
-
-**הלקח:** להבחין בין אפס רשומות לבין מדד מחושב שערכו אפס. לאחר בחירת הדפוס, לבדוק את עמודות הפלט, תנאי ההתאמה ודרישות המיון.
 
 ---
 
@@ -470,116 +373,6 @@ FROM viewership;
 
 ---
 
-## חישוב מדד באמצעות תוצאות אגרגציה — הפרש בין MIN ו-MAX
-
-**עקרון הזיהוי:** כאשר המדד המבוקש הוא הפרש בין שני ערכי קיצון באותה קבוצה, ניתן לחשב את שתי האגרגציות ולשלב אותן בביטוי אחד, ללא אגרגציה נוספת.
-
-**שאלת הזיהוי:** האם המדד המבוקש ניתן לחישוב באמצעות שילוב תוצאות אגרגציה באותה רמת פירוט?
-
-### דוגמה מתוך DataLemur — Days Between Posts (שאלה 6)
-
-> Given a table of Facebook posts, for each user who posted at least twice in 2021, write a query to find the number of days between each user’s first post of the year and last post of the year in the year 2021. Output the user and number of the days between each user's first and last post.
-
-### ניתוח הרמזים והחישובים
-
-| רמז | משמעות |
-|---|---|
-| for each user | רמת פירוט: משתמש |
-| first post / last post | MIN(post_date), MAX(post_date) |
-| number of days between | הפרש תאריכים |
-
-### ניתוח התנאים
-
-| תנאי | תפקיד | מימוש |
-|---|---|---|
-| in 2021 | סינון שורות | WHERE EXTRACT(YEAR FROM post_date) = 2021 |
-| posted at least twice | סינון קבוצות | HAVING COUNT(post_id) >= 2 |
-
-### תבנית הפתרון
-
-```sql
-SELECT entity_id,
-       DATE_DIFF(DATE(MAX(event_time)), DATE(MIN(event_time)), DAY) AS days_between
-FROM source_table
-GROUP BY entity_id;
-```
-
-התבנית היא ב-BigQuery עבור TIMESTAMP. ב-PostgreSQL משתמשים בחיסור ערכי DATE.
-
-### פתרון השאלה — PostgreSQL
-
-```sql
-SELECT user_id,
-       CAST(MAX(post_date) AS DATE) - CAST(MIN(post_date) AS DATE) AS days_between
-FROM posts
-WHERE EXTRACT(YEAR FROM post_date) = 2021
-GROUP BY user_id
-HAVING COUNT(post_id) >= 2;
-```
-
-### קשיים וטעויות בזיהוי הדפוס
-
-**החשיבה הראשונית:** בניתי תחילה שלד עם WHERE, GROUP BY ו-HAVING. השנה בניסיון הראשון הייתה 2022 במקום 2021 ותוקנה.
-
-**החישוב:** לאחר קבלת דף עזר שכלל MIN, MAX ופונקציות תאריך, שילבתי את ערכי הקיצון ב-DATE_DIFF. הלוגיקה נכונה, אך התחביר היה של BigQuery ולא PostgreSQL.
-
-**הקושי:** זכירת תרחישי תאריכים, שילוב הפונקציות והבדלים בין הסביבות. לאחר הסבר על CAST וחיסור תאריכים נכתב פתרון תקין; לא אומתה הרצה באתר.
-
-**הלקח:** אפשר לבנות את שלד השאילתה לפני בחירת פונקציות התאריך. EXTRACT עובד ישירות על TIMESTAMP; ההמרה ל-DATE נדרשת כאן כדי לקבל הפרש ימים קלנדריים כמספר שלם.
-
-ראו [צ'יט שיט — תאריכים](SQL-CHEATSHEET.md#dates).
-
----
-
-## בחירת Top N לפי מדד מחושב
-
-**עקרון הזיהוי:** כאשר נדרש מספר מוגדר של תוצאות מובילות מכלל האוכלוסייה, ניתן למיין לפי המדד ולהגביל את מספר השורות.
-
-**שאלת הזיהוי:** האם נדרשות N תוצאות מכלל האוכלוסייה, או דירוג בתוך קבוצות או טיפול בשוויון?
-
-### דוגמה מתוך DataLemur — Power Users (שאלה 7)
-
-> Write a query to identify the top 2 Power Users who sent the highest number of messages on Microsoft Teams in August 2022. Display the IDs of these 2 users along with the total number of messages they sent. Output the results in descending order based on the count of the messages.
-
-### ניתוח החישובים והתנאים
-
-- total number of messages: COUNT(message_id).
-- IDs of these 2 users: GROUP BY sender_id, רמת פירוט משתמש.
-- August 2022: סינון שורות לפי חודש ושנה לפני האגרגציה.
-- highest / descending / top 2: ORDER BY COUNT(message_id) DESC LIMIT 2.
-
-### תבנית
-
-```sql
-SELECT entity_id, COUNT(*) AS metric
-FROM source_table
-GROUP BY entity_id
-ORDER BY metric DESC
-LIMIT 2;
-```
-
-### פתרון השאלה
-
-```sql
-SELECT sender_id, COUNT(message_id) AS message_count
-FROM messages
-WHERE EXTRACT(YEAR FROM sent_date) = 2022
-  AND EXTRACT(MONTH FROM sent_date) = 8
-GROUP BY sender_id
-ORDER BY message_count DESC
-LIMIT 2;
-```
-
-### קשיים וטעויות בזיהוי הדפוס
-
-זוהה עצמאית שאין צורך ב-RANK. הקיבוץ, הספירה, המיון וה-LIMIT נכתבו נכון בניסיון הראשון. סינון התקופה נשמט, לאחר משוב נוסף סונן החודש בלבד, ולבסוף נוספה השנה בעזרת דוגמת תחביר. הפתרון נבדק לוגית בלבד. כינוי המדד נוסף בתיעוד.
-
-**הלקח:** LIMIT מספיק לבחירת N שורות בכלל האוכלוסייה. אם נדרש טיפול בתיקו לפי דירוג, או Top N בכל קבוצה, יש לשקול פונקציית חלון. אם נדרש סדר חד-משמעי בתיקו, יש להוסיף שובר שוויון לפי הדרישה.
-
-ראו [Top N](SQL-CHEATSHEET.md#top-n) ו-[תאריכים](SQL-CHEATSHEET.md#dates).
-
----
-
 ## אגרגציה על אגרגציה — זיהוי כפילויות וספירת ישויות (1.6)
 
 **עקרון הזיהוי:** הגדרת התנאי מחייבת חישוב ברמת פירוט אחת, ואילו התוצאה המבוקשת מחייבת אגרגציה נוספת ברמת פירוט אחרת.
@@ -645,3 +438,287 @@ FROM duplicate_groups;
 זהו קושי חוזר לאחר RW-001, ולכן G-001 בעדיפות גבוהה. אין אישור להרצה באתר.
 
 ראו [צ'יט שיט — חישובים בשלבים](SQL-CHEATSHEET.md#cte).
+## אגרגציה על אגרגציה עם קיבוץ נוסף (1.7)
+
+**עקרון הזיהוי:** תלות בין חישובים — החישוב השני מתבצע על תוצאות החישוב הראשון.
+
+**שאלת הזיהוי:** האם אני יכול לבצע את החישוב הסופי ישירות על נתוני המקור, או שאני חייב לחשב קודם מדד ברמת פירוט אחרת?
+
+### דוגמה מתוך DataLemur
+
+[Histogram of Tweets](https://datalemur.com/questions/sql-histogram-tweets) — RW-001.
+
+ניסוח באנגלית כפי שנדון בתרגול (לא אומת מחדש מול האתר):
+
+Given a table of tweets, write a query to obtain a histogram of tweets posted per user in 2022.
+
+Output the tweet count per user as the bucket and the number of users who fall into that bucket.
+
+### ניתוח החישובים
+
+| חלק מהשאלה | משמעות |
+|---|---|
+| the tweet count per user | חישוב ראשון: מספר הציוצים לכל משתמש |
+| as the bucket | תוצאת החישוב הראשון משמשת לקיבוץ |
+| the number of users | חישוב שני: ספירת משתמשים |
+| who fall into that bucket | החישוב השני תלוי בתוצאת החישוב הראשון |
+
+**הרמז המכריע:** that bucket — הפניה לתוצאת החישוב הקודם.
+
+רמת הפירוט בחישוב הראשון: משתמש. רמת הפירוט הסופית: מספר ציוצים. אין צורך בחיבור טבלאות.
+
+### ניתוח התנאי
+
+| מרכיב | תשובה |
+|---|---|
+| הרמז | tweets posted in 2022 |
+| התנאי | שנת הציוץ היא 2022 |
+| תפקיד התנאי | סינון שורות |
+| סוג הנתון | TIMESTAMP |
+| מועד הסינון | לפני האגרגציה הראשונה |
+| מימוש | WHERE + EXTRACT |
+
+```sql
+WHERE EXTRACT(YEAR FROM tweet_date) = 2022
+```
+
+אין צורך בהמרת סוג הנתון. ב-BigQuery חילוץ שנה מ-TIMESTAMP משתמש כברירת מחדל ב-UTC.
+
+### הבחנה בין דפוסים
+
+- מדדים בלתי תלויים המחושבים מנתוני המקור: אגרגציות רגילות.
+- חישוב נוסף על תוצאת אגרגציה: אגרגציה על אגרגציה.
+- קיבוץ לפי תוצאת האגרגציה וביצוע חישוב נוסף: אגרגציה על אגרגציה עם קיבוץ נוסף.
+
+### תבנית הפתרון
+
+```sql
+WITH first_aggregation AS (
+    SELECT
+        entity_id,
+        COUNT(*) AS metric
+    FROM source_table
+    WHERE condition
+    GROUP BY entity_id
+)
+SELECT
+    metric,
+    COUNT(*) AS entity_count
+FROM first_aggregation
+GROUP BY metric;
+```
+
+- CTE: חישוב המדד לכל ישות לאחר סינון השורות.
+- שאילתה חיצונית: קיבוץ לפי המדד המחושב וספירת הישויות בכל קבוצה.
+
+### פתרון השאלה
+
+```sql
+WITH table1 AS (
+    SELECT
+        user_id,
+        COUNT(tweet_id) AS users_num
+    FROM tweets
+    WHERE EXTRACT(YEAR FROM tweet_date) = 2022
+    GROUP BY user_id
+)
+SELECT
+    users_num AS tweet_bucket,
+    COUNT(*) AS users_num
+FROM table1
+GROUP BY 1;
+```
+
+### קשיים וטעויות בזיהוי הדפוס
+
+**החשיבה הראשונית:** התלבטתי בין סיווג מותנה לבין אגרגציה על אגרגציה. זיהיתי את הדפוס בעיקר משום שהשאלה הזכירה לי תרגיל קודם.
+
+**מה היה חסר:** זיהוי שיטתי של התלות בין החישובים. הבחירה בדפוס הייתה נכונה, אך התבססה על מוכרות.
+
+**מה היה צריך לזהות:** tweet count per user הוא החישוב הראשון; as the bucket הופך את תוצאתו לשדה קיבוץ; number of users who fall into that bucket הוא החישוב השני התלוי בראשון.
+
+**הלקח:** כאשר יש מספר חישובים, לבדוק האם הם בלתי תלויים או שאחד מתבצע על תוצאות האחר.
+
+---
+
+## בדיקת אי־קיום של רשומות תואמות
+
+**עקרון הזיהוי:** כאשר התנאי העסקי הוא היעדר מוחלט של רשומות תואמות, ניתן לבדוק אי־קיום במקום לחשב מדד ולבדוק אם הוא אפס.
+
+**שאלת הזיהוי:** האם נדרש לחשב כמה רשומות קיימות, או שמספיק לבדוק שלא קיימת אפילו רשומה תואמת אחת?
+
+### דוגמה מתוך DataLemur — Facebook Pages With No Likes
+
+הניסוח כפי שסופק בתרגול:
+
+> Assume you're given two tables containing data about Facebook Pages and their respective likes (as in "Like a Facebook Page").
+>
+> Write a query to return the IDs of the Facebook pages that have zero likes. The output should be sorted in ascending order based on the page IDs.
+
+### ניתוח הרמזים, החישובים והתנאים
+
+| הרמז | משמעות |
+|---|---|
+| two tables | אוכלוסיית העמודים וטבלת הלייקים |
+| IDs of the Facebook pages | תוצאה ברמת עמוד, מזהה בלבד |
+| zero likes | אין רשומה תואמת בטבלת הלייקים |
+| sorted in ascending order | ORDER BY page_id ASC |
+
+אין צורך בספירה או באגרגציה. התנאי הוא אי־קיום התאמה בין הטבלאות לפי page_id. יש לשמור את אוכלוסיית העמודים גם כאשר אין להם לייקים.
+
+### תבנית הפתרון
+
+```sql
+SELECT a.entity_id
+FROM entities a
+LEFT JOIN related_records b
+    ON a.entity_id = b.entity_id
+WHERE b.entity_id IS NULL;
+```
+
+### פתרון השאלה
+
+```sql
+SELECT p.page_id
+FROM pages p
+LEFT JOIN page_likes pl
+    ON p.page_id = pl.page_id
+WHERE pl.page_id IS NULL
+ORDER BY p.page_id ASC;
+```
+
+### חלופות מימוש
+
+**NOT EXISTS — בדיקה ישירה של אי־קיום:**
+
+```sql
+SELECT p.page_id
+FROM pages p
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM page_likes pl
+    WHERE pl.page_id = p.page_id
+)
+ORDER BY p.page_id;
+```
+
+**NOT IN — אי־השתייכות לקבוצת מזהים:**
+
+```sql
+SELECT page_id
+FROM pages
+WHERE page_id NOT IN (
+    SELECT page_id
+    FROM page_likes
+    WHERE page_id IS NOT NULL
+)
+ORDER BY page_id;
+```
+
+סינון NULL בשאילתת המשנה מונע את בעיית הלוגיקה התלת־ערכית של NOT IN. החלופה מניחה שמזהי העמודים בטבלת pages אינם NULL.
+
+**EXCEPT DISTINCT — הפרש קבוצות (תחביר BigQuery):**
+
+```sql
+SELECT page_id FROM pages
+EXCEPT DISTINCT
+SELECT page_id FROM page_likes
+ORDER BY page_id;
+```
+
+ב-PostgreSQL ניתן לכתוב EXCEPT בלבד. הפרש הקבוצות מסיר כפילויות; שקילות מלאה בין החלופות מניחה שמזהי העמודים בטבלת pages ייחודיים ואינם NULL.
+
+### כלל אצבע — בחירת עמודה לבדיקת NULL ב-Anti Join
+
+בחיבור שוויון רגיל, עדיף לבדוק IS NULL על עמודת החיבור מהטבלה הימנית, ולא על עמודה אחרת שעשויה להיות NULL גם ברשומה קיימת.
+
+| p.page_id | pl.page_id | pl.liked_date |
+|---|---|---|
+| 101 | 101 | 2022-05-01 |
+| 102 | 102 | NULL |
+| 103 | NULL | NULL |
+
+בדיקת liked_date IS NULL תחזיר גם את 102 וגם את 103. בדיקת pl.page_id IS NULL תחזיר רק את 103. אם מובטח ש-liked_date אינו NULL ברשומות המקור, שתי הבדיקות תקינות. זו דוגמה להמחשה ולא נתוני השאלה המקוריים.
+
+### קשיים וטעויות בזיהוי הדפוס
+
+**החשיבה הראשונית:** זיהיתי באופן עצמאי את דפוס ה-LEFT JOIN עם IS NULL. לאחר מכן העליתי בעצמי גם את חלופת NOT EXISTS.
+
+**זיהוי הדפוס:** נכון. לא נדרש סיוע בבחירת הדפוס הראשוני.
+
+**דיוק במימוש:** בניסיון הראשון נכתב SELECT * ונבדק liked_date IS NULL. לאחר משוב הוחזר רק p.page_id ונבדקה עמודת החיבור הימנית. דרישת המיון נשמטה גם בניסיון המתוקן. בדיקת התאריך אינה בהכרח שגויה אם הוא מובטח כלא ריק; בדיקת עמודת החיבור בטוחה יותר.
+
+**הלקח:** להבחין בין אפס רשומות לבין מדד מחושב שערכו אפס. לאחר בחירת הדפוס, לבדוק את עמודות הפלט, תנאי ההתאמה ודרישות המיון.
+
+---
+
+## בחירת Top N לפי מדד מחושב
+
+**עקרון הזיהוי:** כאשר נדרש מספר מוגדר של תוצאות מובילות מכלל האוכלוסייה, ניתן למיין לפי המדד ולהגביל את מספר השורות.
+
+**שאלת הזיהוי:** האם נדרשות N תוצאות מכלל האוכלוסייה, או דירוג בתוך קבוצות או טיפול בשוויון?
+
+### דוגמה מתוך DataLemur — Power Users (שאלה 7)
+
+> Write a query to identify the top 2 Power Users who sent the highest number of messages on Microsoft Teams in August 2022. Display the IDs of these 2 users along with the total number of messages they sent. Output the results in descending order based on the count of the messages.
+
+### ניתוח החישובים והתנאים
+
+- total number of messages: COUNT(message_id).
+- IDs of these 2 users: GROUP BY sender_id, רמת פירוט משתמש.
+- August 2022: סינון שורות לפי חודש ושנה לפני האגרגציה.
+- highest / descending / top 2: ORDER BY COUNT(message_id) DESC LIMIT 2.
+
+### תבנית
+
+```sql
+SELECT entity_id, COUNT(*) AS metric
+FROM source_table
+GROUP BY entity_id
+ORDER BY metric DESC
+LIMIT 2;
+```
+
+### פתרון השאלה
+
+```sql
+SELECT sender_id, COUNT(message_id) AS message_count
+FROM messages
+WHERE EXTRACT(YEAR FROM sent_date) = 2022
+  AND EXTRACT(MONTH FROM sent_date) = 8
+GROUP BY sender_id
+ORDER BY message_count DESC
+LIMIT 2;
+```
+
+### קשיים וטעויות בזיהוי הדפוס
+
+זוהה עצמאית שאין צורך ב-RANK. הקיבוץ, הספירה, המיון וה-LIMIT נכתבו נכון בניסיון הראשון. סינון התקופה נשמט, לאחר משוב נוסף סונן החודש בלבד, ולבסוף נוספה השנה בעזרת דוגמת תחביר. הפתרון נבדק לוגית בלבד. כינוי המדד נוסף בתיעוד.
+
+**הלקח:** LIMIT מספיק לבחירת N שורות בכלל האוכלוסייה. אם נדרש טיפול בתיקו לפי דירוג, או Top N בכל קבוצה, יש לשקול פונקציית חלון. אם נדרש סדר חד-משמעי בתיקו, יש להוסיף שובר שוויון לפי הדרישה.
+
+ראו [Top N](SQL-CHEATSHEET.md#top-n) ו-[תאריכים](SQL-CHEATSHEET.md#dates).
+
+---
+
+
+### דוגמה נוספת — Cities With Completed Trades (שאלה 9)
+
+> Assume you're given the tables containing completed trade orders and user details in a Robinhood trading system.
+>
+> Write a query to retrieve the top three cities that have the highest number of completed trade orders listed in descending order. Output the city name and the corresponding number of completed trade orders.
+
+**החידוש ביחס לשאלה 7:** עמודת הקיבוץ מגיעה מטבלת המשתמשים והמדד מטבלת העסקאות. אין תלות בין שני חישובים; JOIN אינו מחייב CTE.
+
+```sql
+SELECT u.city, COUNT(t.order_id) AS total_orders
+FROM users u
+JOIN trades t ON u.user_id = t.user_id
+WHERE t.status = 'Completed'
+GROUP BY u.city
+ORDER BY total_orders DESC
+LIMIT 3;
+```
+
+הפתרון נכתב עצמאית לאחר שאלת הבהרה כללית, ונבדק לוגית בהנחה ש-user_id ייחודי ב-users. המשתמש חשב תחילה שאולי נדרשים שני שלבים אך פתר ללא CTE. לפי נוסח המקור זו שאלה 2 בספר; לא אומת מול הספר.
+
