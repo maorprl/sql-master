@@ -381,3 +381,89 @@ WHERE finish_date IS NULL;
 ### הלקח
 
 כאשר הדרישה העסקית מתורגמת ישירות לתנאי על עמודה קיימת, אין צורך בחישוב מקדים. לבדיקת ערך חסר משתמשים ב-IS NULL ולא ב-= NULL.
+
+---
+
+## אגרגציות מותנות — ספירה מותנית של רשומות
+
+**עקרון הזיהוי:** חישוב מספר מדדים באותה רמת פירוט, כאשר לכל מדד תנאי שונה.
+
+**שאלת הזיהוי:** האם כל הרשומות משתתפות בכל אחד מהחישובים, או שלכל חישוב נדרשת אוכלוסיית רשומות אחרת?
+
+### דוגמה מתוך DataLemur — Laptop vs. Mobile Viewership (שאלה 5)
+
+לפי ההקדמה שסופקה באתר, זו גם שאלה 3 בפרק SQL בספר Ace the Data Science Interview (לא אומת מול הספר).
+
+> Assume you're given the table on user viewership categorised by device type where the three types are laptop, tablet, and phone.
+>
+> Write a query that calculates the total viewership for laptops and mobile devices where mobile is defined as the sum of tablet and phone viewership. Output the total viewership for laptops as laptop_reviews and the total viewership for mobile devices as mobile_views.
+
+הניסוח שסופק מכיל laptop_reviews, אך בדוגמת הפלט ובפתרון הרשמי מופיע laptop_views; נשתמש בשם האחרון.
+
+### ניתוח הרמזים והחישובים
+
+| הרמז | משמעות |
+|---|---|
+| total viewership | ספירת רשומות צפייה, לא ספירת משתמשים ייחודיים |
+| for laptops and mobile devices | שני מדדים נפרדים בשורת תוצאה אחת |
+| sum of tablet and phone viewership | ספירת צפיות בשני סוגי מכשירים יחד, לא סכימת עמודה מספרית |
+
+רמת הפירוט: שורה אחת לכל הטבלה, ללא GROUP BY.
+
+### ניתוח התנאים
+
+| מדד | תנאי | תפקיד |
+|---|---|---|
+| laptop_views | device_type = 'laptop' | חישוב מותנה |
+| mobile_views | device_type IN ('tablet', 'phone') | חישוב מותנה |
+
+mobile הוא שם הקטגוריה העסקית, לא ערך בעמודת המקור.
+
+### תבניות הפתרון
+
+```sql
+COUNT(CASE WHEN condition THEN 1 END)
+SUM(CASE WHEN condition THEN 1 ELSE 0 END)
+COUNTIF(condition) -- BigQuery
+COUNT(*) FILTER (WHERE condition) -- PostgreSQL
+```
+
+COUNT עם CASE סופר ערכים שאינם NULL. SUM עם CASE סוכם דגלים של 1 ו-0 (בטבלה ריקה SUM מחזיר NULL, בעוד COUNT מחזיר 0). FILTER אינו נתמך בתחביר BigQuery.
+
+תחבירי אגרגציה מותנית נוספים לעזר:
+
+```sql
+COUNT(DISTINCT CASE WHEN condition THEN entity_id END)
+SUM(CASE WHEN condition THEN amount ELSE 0 END)
+AVG(CASE WHEN condition THEN amount END)
+```
+
+### פתרון השאלה
+
+```sql
+SELECT
+    COUNT(CASE WHEN device_type = 'laptop' THEN 1 END) AS laptop_views,
+    COUNT(CASE WHEN device_type IN ('tablet', 'phone') THEN 1 END) AS mobile_views
+FROM viewership;
+```
+
+חלופה ב-BigQuery:
+
+```sql
+SELECT
+    COUNTIF(device_type = 'laptop') AS laptop_views,
+    COUNTIF(device_type IN ('tablet', 'phone')) AS mobile_views
+FROM viewership;
+```
+
+### קשיים וטעויות בזיהוי הדפוס
+
+**החשיבה הראשונית:** ניסיתי COUNT(device_type) עם GROUP BY user_id, ואז ללא GROUP BY. הראשונה החזירה ספירה לכל משתמש והשנייה ספירה כוללת ללא הפרדה. בעקבות הניסוי זיהיתי צורך באגרגציה מותנית, אך כיניתי אותה בתחילה סכימה מותנית.
+
+**מה היה צריך לזהות:** שני מדדי ספירה באותה רמת פירוט, עם תנאי נפרד לכל מדד. המילה sum בניסוח העסקי אינה מחייבת SUM על עמודה מספרית.
+
+**דיוק במימוש:** נדרש עזר תחבירי. בניסיון הראשון מיקמתי OR אחרי THEN ופתחתי CASE נוסף ללא צורך. OR כשלעצמו תקין אם הוא בתוך התנאי. לאחר המעבר ל-IN התחביר היה נכון, אך בחרתי תחילה laptop ואחר כך mobile במקום phone.
+
+**כלל אצבע:** כאשר אותה עמודה נבדקת מול כמה ערכים אפשריים, עדיף IN על שרשרת OR מטעמי קריאות. יש לוודא את ערכי המקור מול הסכמה והדוגמה.
+
+**הלקח:** לזהות את רמת הפירוט ואת אוכלוסיית השורות של כל מדד לפני בחירת פונקציית האגרגציה. להבחין בין ספירת רשומות לסכימת ערכים ובין שם קטגוריה עסקית לערכי המקור.
