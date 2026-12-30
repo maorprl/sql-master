@@ -5,16 +5,18 @@
 | מזהה קודם | מזהה חדש | שאלה | פתרון |
 |---|---|---|---|
 | 2.14 | [4.1](family-04-window-metrics/QUESTIONS.md#q1) | שווי הזמנה לצד הממוצע | [פתרון](family-04-window-metrics/SOLUTIONS.md#q1) |
-| 2.15 | [4.2](family-04-window-metrics/QUESTIONS.md#q2) | פרופיל הזמנה אישי | [פתרון](family-04-window-metrics/SOLUTIONS.md#q2) |
-| 2.16 | [4.3](family-04-window-metrics/QUESTIONS.md#q3) | חריגות אישיות לבדיקה | [פתרון](family-04-window-metrics/SOLUTIONS.md#q3) |
-| 2.17 | [4.6](family-04-window-metrics/QUESTIONS.md#q6) | מכירות מוצרים מעל המקובל | [פתרון](family-04-window-metrics/SOLUTIONS.md#q6) |
-| 2.18 | [4.4](family-04-window-metrics/QUESTIONS.md#q4) | הזמנות חריגות בדצמבר | [פתרון](family-04-window-metrics/SOLUTIONS.md#q4) |
-| 2.19 | [4.9](family-04-window-metrics/QUESTIONS.md#q9) | מעל שני ממוצעי הוצאה | [פתרון](family-04-window-metrics/SOLUTIONS.md#q9) |
-| 2.20 | [4.10](family-04-window-metrics/QUESTIONS.md#q10) | הזמנות בולטות בשני קני מידה | [פתרון](family-04-window-metrics/SOLUTIONS.md#q10) |
-| 2.21 | [4.7](family-04-window-metrics/QUESTIONS.md#q7) | תרומת מוצר לקטגוריה | [פתרון](family-04-window-metrics/SOLUTIONS.md#q7) |
-| 2.25 | [4.5](family-04-window-metrics/QUESTIONS.md#q5) | גודל סל חריג | [פתרון](family-04-window-metrics/SOLUTIONS.md#q5) |
-| 2.27 | [4.8](family-04-window-metrics/QUESTIONS.md#q8) | חריגה מהלקוח ומהערוץ | [פתרון](family-04-window-metrics/SOLUTIONS.md#q8) |
-| 2.28 | [4.11](family-04-window-metrics/QUESTIONS.md#q11) | הזמנה כפולה מהרגיל | [פתרון](family-04-window-metrics/SOLUTIONS.md#q11) |
+| חדשה | [4.2](family-04-window-metrics/QUESTIONS.md#q2) | שווי הזמנה לצד הממוצע האישי | [פתרון](family-04-window-metrics/SOLUTIONS.md#q2) |
+| 2.15 | [4.3](family-04-window-metrics/QUESTIONS.md#q3) | פרופיל הזמנה אישי | [פתרון](family-04-window-metrics/SOLUTIONS.md#q3) |
+| חדשה | [4.4](family-04-window-metrics/QUESTIONS.md#q4) | הזמנות גבוהות של הלקוח | [פתרון](family-04-window-metrics/SOLUTIONS.md#q4) |
+| 2.16 | [4.5](family-04-window-metrics/QUESTIONS.md#q5) | חריגות אישיות לבדיקה | [פתרון](family-04-window-metrics/SOLUTIONS.md#q5) |
+| 2.17 | [4.8](family-04-window-metrics/QUESTIONS.md#q8) | מכירות מוצרים מעל המקובל | [פתרון](family-04-window-metrics/SOLUTIONS.md#q8) |
+| 2.18 | [4.6](family-04-window-metrics/QUESTIONS.md#q6) | הזמנות חריגות בדצמבר | [פתרון](family-04-window-metrics/SOLUTIONS.md#q6) |
+| 2.19 | [4.11](family-04-window-metrics/QUESTIONS.md#q11) | מעל שני ממוצעי הוצאה | [פתרון](family-04-window-metrics/SOLUTIONS.md#q11) |
+| 2.20 | [4.12](family-04-window-metrics/QUESTIONS.md#q12) | הזמנות בולטות בשני קני מידה | [פתרון](family-04-window-metrics/SOLUTIONS.md#q12) |
+| 2.21 | [4.9](family-04-window-metrics/QUESTIONS.md#q9) | תרומת מוצר לקטגוריה | [פתרון](family-04-window-metrics/SOLUTIONS.md#q9) |
+| 2.25 | [4.7](family-04-window-metrics/QUESTIONS.md#q7) | גודל סל חריג | [פתרון](family-04-window-metrics/SOLUTIONS.md#q7) |
+| 2.27 | [4.10](family-04-window-metrics/QUESTIONS.md#q10) | חריגה מהלקוח ומהערוץ | [פתרון](family-04-window-metrics/SOLUTIONS.md#q10) |
+| 2.28 | [4.13](family-04-window-metrics/QUESTIONS.md#q13) | הזמנה כפולה מהרגיל | [פתרון](family-04-window-metrics/SOLUTIONS.md#q13) |
 | 4.1 | [5.1](family-05-ratios/QUESTIONS.md#q1) | ביקורים עם הוספה לסל | [פתרון](family-05-ratios/SOLUTIONS.md#q1) |
 | 4.2 | [5.2](family-05-ratios/QUESTIONS.md#q2) | מעבר מסל לקופה | [פתרון](family-05-ratios/SOLUTIONS.md#q2) |
 | 4.3 | [5.3](family-05-ratios/QUESTIONS.md#q3) | מבקרים שקנו | [פתרון](family-05-ratios/SOLUTIONS.md#q3) |

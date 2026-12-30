@@ -6,7 +6,7 @@
 
 [מתודולוגיית פתרון](SQL-PROBLEM-SOLVING.md) · [מפת מעבר מהמספור הקודם](MIGRATION.md)
 
-175 שאלות בתשע משפחות. במסלול 124 שאלות ייחודיות (106 ליבה ו־18 שילוב) ועוד שלושה מימושים חוזרים. 51 שאלות חיזוק לבחירה. [שלב 2](stage-2/README.md) מוסיף שבע שאלות חדשות, ובסך הכול 131 שאלות ייחודיות במסלול המורחב ו־182 במאגר כולו.
+177 שאלות בתשע משפחות. במסלול 126 שאלות ייחודיות (108 ליבה ו־18 שילוב) ועוד שלושה מימושים חוזרים. 51 שאלות חיזוק לבחירה. [שלב 2](stage-2/README.md) מוסיף שבע שאלות חדשות, ובסך הכול 133 שאלות ייחודיות במסלול המורחב ו־184 במאגר כולו.
 
 ## משפחות
 
@@ -15,7 +15,7 @@
 | 1 · אגרגציות | [47 שאלות](family-01-aggregations/QUESTIONS.md) | [47 ראשיים ו־20 מימושים נוספים](family-01-aggregations/SOLUTIONS.md) | [ביקורת](family-01-aggregations/PEDAGOGICAL-REVIEW.md) |
 | 2 · השוואה והצמדה של מדדים מחושבים | [18 שאלות](family-02-reference-metrics/QUESTIONS.md) | [18 ראשיים ו־9 מימושים נוספים](family-02-reference-metrics/SOLUTIONS.md) | [ביקורת](family-02-reference-metrics/PEDAGOGICAL-REVIEW.md) |
 | 3 · קיום והיעדר פעילות | [21 שאלות](family-03-existence/QUESTIONS.md) | [21 ראשיים ו־9 מימושים נוספים](family-03-existence/SOLUTIONS.md) | [ביקורת](family-03-existence/PEDAGOGICAL-REVIEW.md) |
-| 4 · חישוב מדדים תוך שמירה על הרשומות | [11 שאלות](family-04-window-metrics/QUESTIONS.md) | [11 ראשיים ו־1 מימושים נוספים](family-04-window-metrics/SOLUTIONS.md) | [ביקורת](family-04-window-metrics/PEDAGOGICAL-REVIEW.md) |
+| 4 · חישוב מדדים תוך שמירה על הרשומות | [13 שאלות](family-04-window-metrics/QUESTIONS.md) | [13 ראשיים ומימוש נוסף אחד](family-04-window-metrics/SOLUTIONS.md) | [ביקורת](family-04-window-metrics/PEDAGOGICAL-REVIEW.md) |
 | 5 · שיעורים ויחסים | [22 שאלות](family-05-ratios/QUESTIONS.md) | [22 ראשיים ו־4 מימושים נוספים](family-05-ratios/SOLUTIONS.md) | [ביקורת](family-05-ratios/PEDAGOGICAL-REVIEW.md) |
 | 6 · דירוג ובחירת רשומות | [26 שאלות](family-06-ranking/QUESTIONS.md) | [26 ראשיים ו־6 מימושים נוספים](family-06-ranking/SOLUTIONS.md) | [ביקורת](family-06-ranking/PEDAGOGICAL-REVIEW.md) |
 | 7 · השלמת אוכלוסייה | [10 שאלות](family-07-population/QUESTIONS.md) | [10 ראשיים ו־2 מימושים נוספים](family-07-population/SOLUTIONS.md) | [ביקורת](family-07-population/PEDAGOGICAL-REVIEW.md) |
@@ -61,8 +61,8 @@
 
 ### משפחה 4 — חישוב מדדים תוך שמירה על הרשומות
 
-- **4.1** · [הצמדת מדדים לרשומות וסינון לפיהם](family-04-window-metrics/SOLUTIONS.md#section-4-1) · [שאלות 1, 2, 3, 4, 5, 6](family-04-window-metrics/QUESTIONS.md#section-4-1)
-- **4.2** · [השוואה למספר מדדים וחישוב תרומה לשלם](family-04-window-metrics/SOLUTIONS.md#section-4-2) · [שאלות 7, 8, 9, 10, 11](family-04-window-metrics/QUESTIONS.md#section-4-2)
+- **4.1** · [הצמדת מדדים לרשומות וסינון לפיהם](family-04-window-metrics/SOLUTIONS.md#section-4-1) · [שאלות 1, 2, 3, 4, 5, 6, 7, 8](family-04-window-metrics/QUESTIONS.md#section-4-1)
+- **4.2** · [השוואה למספר מדדים וחישוב תרומה לשלם](family-04-window-metrics/SOLUTIONS.md#section-4-2) · [שאלות 9, 10, 11, 12, 13](family-04-window-metrics/QUESTIONS.md#section-4-2)
 
 ### משפחה 5 — שיעורים ויחסים
 
