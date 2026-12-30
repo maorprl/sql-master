@@ -323,3 +323,61 @@ ORDER BY page_id;
 **דיוק במימוש:** בניסיון הראשון נכתב SELECT * ונבדק liked_date IS NULL. לאחר משוב הוחזר רק p.page_id ונבדקה עמודת החיבור הימנית. דרישת המיון נשמטה גם בניסיון המתוקן. בדיקת התאריך אינה בהכרח שגויה אם הוא מובטח כלא ריק; בדיקת עמודת החיבור בטוחה יותר.
 
 **הלקח:** להבחין בין אפס רשומות לבין מדד מחושב שערכו אפס. לאחר בחירת הדפוס, לבדוק את עמודות הפלט, תנאי ההתאמה ודרישות המיון.
+
+---
+
+## סינון שורות לפי ערך חסר (IS NULL)
+
+**עקרון הזיהוי:** כאשר התנאי העסקי מוגדר באמצעות ערך חסר בעמודה קיימת וניתן לבדוק אותו ברמת שורה בודדת, מספיק סינון שורות.
+
+**שאלת הזיהוי:** האם ניתן לבדוק את התנאי ישירות בעמודה קיימת, ללא חישוב מקדים?
+
+### דוגמה מתוך DataLemur — Tesla, Unfinished Parts (שאלה 4)
+
+הניסוח כפי שסופק בתרגול:
+
+> Tesla is investigating production bottlenecks and they need your help to extract the relevant data. Write a query to determine which parts have begun the assembly process but are not yet finished.
+>
+> Assumptions:
+> - parts_assembly table contains all parts currently in production, each at varying stages of the assembly process.
+> - An unfinished part is one that lacks a finish_date.
+
+### ניתוח הרמזים
+
+| הרמז | משמעות |
+|---|---|
+| all parts currently in production | אוכלוסיית המקור כבר כוללת את החלקים שבייצור |
+| not yet finished | נדרש להחזיר רק חלקים שלא הושלמו |
+| lacks a finish_date | התנאי מוגדר במפורש כערך חסר בעמודה |
+
+### ניתוח החישוב
+
+אין צורך בחישוב, באגרגציה, בסיווג או בחיבור טבלאות. הפלט לפי הפתרון הרשמי שסופק כולל part ו-assembly_step, ברמת רשומת שלב הרכבה.
+
+### ניתוח התנאים
+
+| תנאי | תפקיד | מימוש |
+|---|---|---|
+| תאריך הסיום חסר | סינון שורות | WHERE finish_date IS NULL |
+
+אין צורך בסינון נוסף של חלקים שבייצור, בהתאם להנחת השאלה.
+
+### תבנית הפתרון
+
+```sql
+SELECT required_columns
+FROM source_table
+WHERE relevant_column IS NULL;
+```
+
+### פתרון השאלה
+
+```sql
+SELECT part, assembly_step
+FROM parts_assembly
+WHERE finish_date IS NULL;
+```
+
+### הלקח
+
+כאשר הדרישה העסקית מתורגמת ישירות לתנאי על עמודה קיימת, אין צורך בחישוב מקדים. לבדיקת ערך חסר משתמשים ב-IS NULL ולא ב-= NULL.
