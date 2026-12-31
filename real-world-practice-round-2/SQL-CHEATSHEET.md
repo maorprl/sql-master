@@ -7,6 +7,8 @@
 | תחום | פונקציה | תרגיל |
 |---|---|---|
 | פונקציות מתמטיות | [ערך מוחלט (ABS)](#abs) | [02](SQL-PATTERNS.md#ex-02) |
+| פונקציות מתמטיות | [עיגול (ROUND)](#round) | [03](SQL-PATTERNS.md#ex-03) |
+| פונקציות טקסט | [שרשור (CONCAT)](#concat) | [03](SQL-PATTERNS.md#ex-03) |
 
 <a id="abs"></a>
 
@@ -28,3 +30,38 @@ ABS(-150) -- 150
 
 [תרגיל 02](SQL-PATTERNS.md#ex-02).
 
+
+<a id="round"></a>
+
+## פונקציות מתמטיות — עיגול (ROUND)
+
+**תחביר משותף ל-PostgreSQL ול-BigQuery:**
+
+```sql
+ROUND(expression)
+ROUND(expression, decimal_places)
+```
+
+```sql
+ROUND(12.345, 2) -- 12.35
+ROUND(36400000.0 / 1000000) -- 36
+```
+
+לעיגול במיליונים בתצוגה מחלקים במיליון ומעגלים. ב-PostgreSQL יש להימנע מחלוקת שלמים כשנדרש שבר; אפשר להשתמש במחלק עשרוני. גרסת ROUND עם מספר ספרות ב-PostgreSQL דורשת numeric ולא double precision.
+
+[תרגיל 03](SQL-PATTERNS.md#ex-03).
+
+<a id="concat"></a>
+
+## פונקציות טקסט — שרשור (CONCAT)
+
+**תחביר משותף ל-PostgreSQL ול-BigQuery:**
+
+```sql
+CONCAT(value1, value2, ...)
+CONCAT('$', 36, ' million') -- $36 million
+```
+
+**מלכודת:** התוצאה היא טקסט. למיון מספרי יש להשתמש במדד המספרי המקורי ולא בטקסט המעוצב. טיפול ב-NULL שונה בין הניבים: PostgreSQL מתעלם מארגומנט NULL, ואילו BigQuery מחזיר NULL.
+
+[תרגיל 03](SQL-PATTERNS.md#ex-03).
