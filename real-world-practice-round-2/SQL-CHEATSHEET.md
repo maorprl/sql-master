@@ -9,6 +9,7 @@
 | פונקציות מתמטיות | [ערך מוחלט (ABS)](#abs) | [02](SQL-PATTERNS.md#ex-02) |
 | פונקציות מתמטיות | [עיגול (ROUND)](#round) | [03](SQL-PATTERNS.md#ex-03) |
 | פונקציות טקסט | [שרשור (CONCAT)](#concat) | [03](SQL-PATTERNS.md#ex-03) |
+| פונקציות חלון | [מספור שורות (ROW_NUMBER)](#row-number) | [05](SQL-PATTERNS.md#ex-05) |
 
 <a id="abs"></a>
 
@@ -80,3 +81,40 @@ CONCAT('$', 36, ' million') -- $36 million
 **מלכודת:** התוצאה היא טקסט. למיון מספרי יש להשתמש במדד המספרי המקורי ולא בטקסט המעוצב. טיפול ב-NULL שונה בין הניבים: PostgreSQL מתעלם מארגומנט NULL, ואילו BigQuery מחזיר NULL.
 
 [תרגיל 03](SQL-PATTERNS.md#ex-03).
+
+<a id="row-number"></a>
+
+## פונקציות חלון — מספור שורות (ROW_NUMBER)
+
+מעניקה מספר סידורי ייחודי לכל שורה בתוך החלון, החל מ-1, ללא צמצום מספר השורות.
+
+**תחביר ב-PostgreSQL וב-BigQuery:** ארבעת השילובים תקינים.
+
+```sql
+ROW_NUMBER() OVER ()
+ROW_NUMBER() OVER (ORDER BY column2)
+ROW_NUMBER() OVER (PARTITION BY column1)
+ROW_NUMBER() OVER (
+    PARTITION BY column1
+    ORDER BY column2 ASC
+)
+```
+
+| רכיב | תפקיד |
+|---|---|
+| PARTITION BY | קובע היכן המספור מתחיל מחדש; בהיעדרו כל הרשומות בחלון אחד |
+| ORDER BY | קובע את סדר המספור; בהיעדרו אין סדר מובטח |
+| ASC / DESC | כיוון המספור; ברירת המחדל ASC |
+
+דוגמה:
+
+```sql
+ROW_NUMBER() OVER (
+    PARTITION BY user_id
+    ORDER BY transaction_date
+) AS rn
+```
+
+סינון לפי rn ב-PostgreSQL נעשה בשאילתה חיצונית; ב-BigQuery ניתן להשתמש גם ב-QUALIFY. כאשר ערכי המיון זהים, יש להוסיף שובר שוויון אם נדרש סדר חד-משמעי.
+
+[תרגיל 05](SQL-PATTERNS.md#ex-05).
