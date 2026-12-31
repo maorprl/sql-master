@@ -2,7 +2,7 @@
 
 [פרוטוקול התיעוד](README.md) · [צ׳יט שיט](SQL-CHEATSHEET.md) · [מפתח המשפחות](../README.md)
 
-**נקודת המשך** · תרגיל 03, השאלה ה־21 ברצף הכולל. אין תרגיל פתוח.
+**נקודת המשך** · תרגיל 04, השאלה ה־22 ברצף הכולל. אין תרגיל פתוח.
 
 **בקרת תוכן** · הבדיקה הראשונה תתבצע לאחר תרגיל 05.
 
@@ -12,6 +12,7 @@
 |---|---|
 | חישובים אריתמטיים ברמת השורה | [01 — Pharmacy Analytics (Part 1)](#ex-01) |
 | אגרגציה על חישוב אריתמטי ברמת השורה | [02 — Pharmacy Analytics (Part 2)](#ex-02) |
+| עיגול ועיצוב מדד מספרי לתצוגה | [03 — Pharmacy Analytics (Part 3)](#ex-03) |
 
 <a id="ex-01"></a>
 
@@ -91,6 +92,8 @@ Schema (same table as exercise 01): pharmacy_sales (product_id integer, units_so
 
 `SUM(ABS(total_sales - cogs))` מחשב את ההפסד החיובי לכל תרופה וסוכם אותו. מאחר שכל ההפרשים שנותרו שליליים, גם `ABS(SUM(total_sales - cogs))` שקול כאן.
 
+**מלכודת:** הדרישה היא לסכום הפסדי התרופות המפסידות, לא להפסד נטו של היצרן. אין לקזז רווחי תרופות אחרות מההפסדים; גם יצרן רווחי עשוי להיכלל בתוצאה.
+
 [צ׳יט שיט — ערך מוחלט (ABS)](SQL-CHEATSHEET.md#abs)
 
 ### פתרון SQL
@@ -111,3 +114,44 @@ ORDER BY total_loss DESC;
 ### שיוך למאגר הקיים
 
 משפחה 1 — אגרגציות: 1.2 אגרגציות מקובצות, בשילוב 1.3 סינון רשומות וקבוצות. החישוב האריתמטי בתוך האגרגציה הוא הדגש המקצועי בתרגיל.
+
+<a id="ex-03"></a>
+
+## תרגיל 03 — עיגול ועיצוב מדד מספרי לתצוגה
+
+DataLemur · Pharmacy Analytics (Part 3)
+
+### השאלה המקורית
+
+CVS Health wants to gain a clearer understanding of its pharmacy sales and the performance of various products.
+
+Write a query to calculate the total drug sales for each manufacturer. Round the answer to the nearest million and report your results in descending order of total sales. In case of any duplicates, sort them alphabetically by the manufacturer name.
+
+Since this data will be displayed on a dashboard viewed by business stakeholders, please format your results as follows: "$36 million".
+
+Schema (same table as exercise 01): pharmacy_sales (product_id integer, units_sold integer, total_sales decimal, cogs decimal, manufacturer varchar, drug varchar).
+
+### ניתוח הפתרון
+
+- **חישוב:** שורה לכל יצרן; סוכמים את המכירות באמצעות `SUM(total_sales)`.
+- **תצוגה:** מחלקים את הסכום במיליון (1,000,000), מעגלים למספר השלם הקרוב באמצעות `ROUND`, ומשרשרים את סימן הדולר ואת הטקסט `' million'` באמצעות `CONCAT`.
+- **מיון ראשי ומשני:** ממיינים לפי סכום המכירות המקורי בסדר יורד (`DESC`), ובמקרה של שוויון בסכום המקורי לפי שם היצרן בסדר אלפביתי עולה (`ASC`). לכל קריטריון כיוון עצמאי; ברירת המחדל היא ASC. לפי הפתרון הרשמי שסופק, שוויון לאחר עיגול בלבד אינו מפעיל את המיון המשני.
+
+**מלכודת — מיון לפי ערך מעוצב:** CONCAT מחזיר טקסט, ולכן מיון לפי sales_mil אינו מיון מספרי. למשל, במיון טקסטואלי יורד "$9 million" עשוי להופיע לפני "$36 million". יש למיין לפי סכום המכירות המקורי ולא לפי הטקסט או הסכום המעוגל.
+
+[צ׳יט שיט — ROUND](SQL-CHEATSHEET.md#round) · [CONCAT](SQL-CHEATSHEET.md#concat)
+
+### פתרון SQL
+
+```sql
+SELECT
+    manufacturer,
+    CONCAT('$', ROUND(SUM(total_sales) / 1000000), ' million') AS sales_mil
+FROM pharmacy_sales
+GROUP BY manufacturer
+ORDER BY SUM(total_sales) DESC, manufacturer ASC;
+```
+
+### שיוך למאגר הקיים
+
+משפחה 1 — אגרגציות, 1.2 אגרגציות מקובצות. עיגול ועיצוב מדד לתצוגה הם מיומנויות רוחביות, ולא משפחה עצמאית במאגר.
