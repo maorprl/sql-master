@@ -2,7 +2,7 @@
 
 [פרוטוקול התיעוד](README.md) · [צ׳יט שיט](SQL-CHEATSHEET.md) · [מפתח המשפחות](../README.md)
 
-**נקודת המשך** · תרגיל 02, השאלה ה־20 ברצף הכולל. אין תרגיל פתוח.
+**נקודת המשך** · תרגיל 03, השאלה ה־21 ברצף הכולל. אין תרגיל פתוח.
 
 **בקרת תוכן** · הבדיקה הראשונה תתבצע לאחר תרגיל 05.
 
@@ -11,6 +11,7 @@
 | נושא מקצועי | תרגיל |
 |---|---|
 | חישובים אריתמטיים ברמת השורה | [01 — Pharmacy Analytics (Part 1)](#ex-01) |
+| אגרגציה על חישוב אריתמטי ברמת השורה | [02 — Pharmacy Analytics (Part 2)](#ex-02) |
 
 <a id="ex-01"></a>
 
@@ -63,3 +64,50 @@ LIMIT 3;
 ### שיוך למאגר הקיים
 
 הנושא המרכזי, חישובים אריתמטיים ברמת השורה, אינו משפחה קיימת במאגר. המיומנות המשנית, בחירת Top N, משויכת למשפחה 6 — דירוג ובחירת רשומות, תת־נושא 6.1 — בחירת רשומות מכלל האוכלוסייה.
+
+<a id="ex-02"></a>
+
+## תרגיל 02 — אגרגציה על חישוב אריתמטי ברמת השורה
+
+DataLemur · Pharmacy Analytics (Part 2)
+
+### השאלה המקורית
+
+CVS Health is analyzing its pharmacy sales data, and how well different products are selling in the market. Each drug is exclusively manufactured by a single manufacturer.
+
+Write a query to identify the manufacturers associated with the drugs that resulted in losses for CVS Health and calculate the total amount of losses incurred.
+
+Output the manufacturer's name, the number of drugs associated with losses, and the total losses in absolute value. Display the results sorted in descending order with the highest losses displayed at the top.
+
+Schema (same table as exercise 01): pharmacy_sales (product_id integer, units_sold integer, total_sales decimal, cogs decimal, manufacturer varchar, drug varchar).
+
+### ניתוח הפתרון
+
+- **חישוב ברמת התרופה:** ההפרש בין המכירות לעלות, `total_sales - cogs`.
+- **סינון:** רק תרופות שההפרש שלהן שלילי משתתפות בחישוב. לכן משתמשים ב-`WHERE` לפני הקיבוץ, ולא באגרגציה מותנית. יצרן רווחי בסך הכול עדיין יכול להיכלל.
+- **חישוב ברמת היצרן:** סופרים את התרופות המפסידות וסוכמים את הפסדיהן בערך מוחלט. ממיינים לפי סכום ההפסדים, לא לפי מספר התרופות.
+
+**איך מזהים את הדפוס?** הביטוי `total amount of losses` דורש שני חישובים ברמות פירוט שונות: תחילה מחשבים את ההפסד בכל שורה, ואז סוכמים את ההפסדים לכל יצרן. אפשר לבצע את החישוב האריתמטי ישירות בתוך `SUM`, ללא CTE. זו אינה אגרגציה על אגרגציה.
+
+`SUM(ABS(total_sales - cogs))` מחשב את ההפסד החיובי לכל תרופה וסוכם אותו. מאחר שכל ההפרשים שנותרו שליליים, גם `ABS(SUM(total_sales - cogs))` שקול כאן.
+
+[צ׳יט שיט — ערך מוחלט (ABS)](SQL-CHEATSHEET.md#abs)
+
+### פתרון SQL
+
+```sql
+SELECT
+    manufacturer,
+    COUNT(drug) AS drug_count,
+    SUM(ABS(total_sales - cogs)) AS total_loss
+FROM pharmacy_sales
+WHERE total_sales - cogs < 0
+GROUP BY manufacturer
+ORDER BY total_loss DESC;
+```
+
+הפתרון מניח שורה אחת לכל תרופה ושם תרופה שאינו NULL, בהתאם למבנה התרגיל הקודם.
+
+### שיוך למאגר הקיים
+
+משפחה 1 — אגרגציות: 1.2 אגרגציות מקובצות, בשילוב 1.3 סינון רשומות וקבוצות. החישוב האריתמטי בתוך האגרגציה הוא הדגש המקצועי בתרגיל.
