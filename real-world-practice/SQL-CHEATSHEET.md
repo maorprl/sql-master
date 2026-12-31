@@ -24,6 +24,13 @@ COUNT(*) FILTER (WHERE condition) -- PostgreSQL
 
 COUNT מתעלם מ-NULL; AVG עם ELSE 0 משנה את אוכלוסיית הממוצע. SUM בטבלה ריקה מחזיר NULL. FILTER אינו תחביר BigQuery.
 
+### סכימה עם שינוי סימן לפי סוג רשומה (RW-012)
+```sql
+SELECT account_id, SUM(CASE WHEN transaction_type = 'Deposit' THEN amount ELSE -amount END)
+FROM transactions GROUP BY account_id;
+```
+ELSE שלילי רק אם כל יתר הסוגים הם משיכות. בקבוצה: GROUP BY לפי הישות; בכלל האוכלוסייה: ללא GROUP BY. ספירה מותנית לפי מותג (RW-013): COUNT(CASE WHEN product LIKE '%TurboTax%' THEN 1 END).
+
 ## בדיקת קיום ואי־קיום
 
 תרגיל 3 — [Pages With No Likes](https://datalemur.com/questions/sql-page-with-no-likes) | [ניתוח](SQL-PATTERNS.md#בדיקת-איקיום-של-רשומות-תואמות)
@@ -74,6 +81,9 @@ column_name = 'a' OR column_name = 'b'
 WHERE finish_date IS NULL
 ```
 לא משתמשים ב-= NULL.
+
+### שוויון, רשימה ותבנית
+= לערך יחיד; IN לרשימת ערכים (תקין גם לערך יחיד, לפי העדפת המשתמש); LIKE לתבנית, למשל '%TurboTax%'. RW-013, RW-015.
 
 ## Dates
 
@@ -154,6 +164,21 @@ ORDER BY 1, 2;
 
 EXTRACT ללא השוואה מחזיר ערך; EXTRACT(...) = 8 מחזיר תנאי בוליאני. לקיבוץ לפי חודש מספרי משתמשים בערך עצמו. ROUND(expression, 2) מעגל לשתי ספרות; ב-PostgreSQL עבור double precision ייתכן צורך בהמרה ל-numeric. קיבוץ לפי חודש בלבד מאחד שנים.
 
+### סינון לפי מרחק ימים והוספת/הפחתת זמן (RW-015)
+```sql
+-- PostgreSQL: calendar days
+CAST(action_date AS DATE) - CAST(signup_date AS DATE) = 1
+-- PostgreSQL: timestamp comparison
+action_date = signup_date + INTERVAL '1 day'
+-- BigQuery: calendar days
+DATE_DIFF(DATE(action_date), DATE(signup_date), DAY) = 1
+DATE(action_date) = DATE_ADD(DATE(signup_date), INTERVAL 1 DAY)
+-- BigQuery: subtraction / datetime
+DATE_SUB(DATE(signup_date), INTERVAL 1 DAY)
+DATETIME_ADD(signup_date, INTERVAL 1 DAY)
+```
+DATE_DIFF/הפרש תאריכים יכולים להופיע ב-SELECT כמדד (RW-006) או ב-WHERE כתנאי (RW-015). הוספת יום תוך שמירת שעה אינה בהכרח זהה ליום קלנדרי הבא.
+
 ## Top N
 
 תרגיל 7 — Power Users | [ניתוח](SQL-PATTERNS.md#בחירת-top-n-לפי-מדד-מחושב)
@@ -202,3 +227,24 @@ FROM duplicate_groups;
 מתאים ל-BigQuery ול-PostgreSQL. אפשר להחליף את ה-CTE בתת-שאילתה ב-FROM. השלב הראשון מזהה שילובים כפולים; השני סופר ישויות ייחודיות. אין לספור DISTINCT entity_id בתוך קבוצה שכבר מקובצת לפי entity_id לצורך הספירה הסופית.
 
 לפני כתיבת CTE: להגדיר את רמת הפירוט של כל שלב, את החישוב שלו ואת העמודות שהשלב הבא צריך. תרגיל נוסף: [Histogram of Tweets](https://datalemur.com/questions/sql-histogram-tweets) — שאלה 1, אגרגציה על אגרגציה עם קיבוץ נוסף. קישור ישיר לתרגיל 8 טרם אומת.
+
+## SELF JOIN
+תרחיש RW-011: עובד ומנהל ישיר באותה טבלה. כינויים לפי תפקיד, לא a/b.
+```sql
+FROM employee AS worker
+JOIN employee AS manager ON worker.manager_id = manager.employee_id
+WHERE worker.salary > manager.salary
+```
+LEFT JOIN אם רוצים לשמר גם עובדים ללא מנהל. אין צורך ברקורסיה לקשר ישיר.
+
+## חישובים יחסיים (RW-014)
+מונה ומכנה באותה רמת פירוט: אין צורך ב-CTE. סינון תקופה לפני הקיבוץ; תנאי כל מדד בתוך האגרגציה; עיגול לאחר החלוקה.
+```sql
+-- PostgreSQL
+ROUND(100.0 * COUNT(CASE WHEN event_type = 'click' THEN 1 END)
+ / NULLIF(COUNT(CASE WHEN event_type = 'impression' THEN 1 END), 0), 2)
+-- BigQuery
+ROUND(100 * SAFE_DIVIDE(COUNTIF(event_type = 'click'),
+ COUNTIF(event_type = 'impression')), 2)
+```
+100.0 לפני החלוקה ב-PostgreSQL למניעת חלוקה שלמה; NULLIF/SAFE_DIVIDE להגנה ממכנה אפס. קישור לתרגילים: [ניתוח RW-011–015](SQL-PATTERNS.md).
