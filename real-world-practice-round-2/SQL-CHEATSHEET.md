@@ -66,14 +66,8 @@ CONCAT('$', 36, ' million') -- $36 million
 **חלופה — אופרטור שרשור:**
 
 ```sql
-' למיון מספרי יש להשתמש במדד המספרי המקורי ולא בטקסט המעוצב. טיפול ב-NULL שונה בין הניבים: PostgreSQL מתעלם מארגומנט NULL, ואילו BigQuery מחזיר NULL.
-
-[תרגיל 03](SQL-PATTERNS.md#ex-03).
- || CAST(36 AS STRING) || ' million' -- BigQuery
-' למיון מספרי יש להשתמש במדד המספרי המקורי ולא בטקסט המעוצב. טיפול ב-NULL שונה בין הניבים: PostgreSQL מתעלם מארגומנט NULL, ואילו BigQuery מחזיר NULL.
-
-[תרגיל 03](SQL-PATTERNS.md#ex-03).
- || CAST(36 AS TEXT) || ' million' -- PostgreSQL
+SELECT '$' || CAST(36 AS STRING) || ' million' -- BigQuery
+SELECT '$' || CAST(36 AS TEXT) || ' million' -- PostgreSQL
 ```
 
 ב-PostgreSQL אפשר גם לשרשר ישירות מספר לצד טקסט. ב-BigQuery יש להמיר את המספר לטקסט עבור האופרטור. בשני הניבים שרשור באמצעות || עם NULL מחזיר NULL.
