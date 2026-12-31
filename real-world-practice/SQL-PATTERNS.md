@@ -18,6 +18,8 @@
 
 ## מפתח לפי משפחות המאגר
 
+השלמות RW-011–015: 1.3 — RW-015; 1.4 — RW-012, RW-013, RW-014; השוואה לרשומה קשורה / X3 — RW-011; 5.1–5.2 — RW-014. RW-015 גם X8.
+
 | משפחה | תת-נושא | תרגילים |
 |---|---|---|
 | 1 — אגרגציות | 1.2 אגרגציות מקובצות | 6, 10 |
@@ -287,6 +289,20 @@ WHERE finish_date IS NULL;
 
 ---
 
+### RW-015 — סינון לפי הפרש תאריכים לאחר JOIN
+**עקרון הזיהוי:** תנאי על שתי עמודות תאריך משתי טבלאות; אין אגרגציה.
+**שאלת הזיהוי:** האם הפרש התאריכים הוא מדד להצגה או תנאי לסינון?
+**שאלת המקור:** Assume you're given tables with information about TikTok user sign-ups and confirmations through email and text. New users on TikTok sign up using their email addresses, and upon sign-up, each user receives a text message confirmation to activate their account. Write a query to display the user IDs of those who did not confirm their sign-up on the first day, but confirmed on the second day.
+**חישוב ותנאים:** חיבור email_id, הפרש יום קלנדרי אחד, signup_action Confirmed.
+```sql
+SELECT user_id FROM emails e
+JOIN texts t ON e.email_id = t.email_id
+WHERE CAST(action_date AS DATE) - CAST(signup_date AS DATE) = 1
+  AND signup_action IN ('Confirmed');
+```
+חלופה רשמית: action_date = signup_date + INTERVAL '1 day'. שקולה בדוגמה שבה השעות חצות, לא בהכרח בשעות שונות. אם אפשר לאשר מספר פעמים, נדרשת בדיקת אי-אישור ביום הראשון; הפתרון הרשמי אינו בודק זאת בנפרד. IN לערך יחיד תקין. המשתמש כתב JOIN ותנאים לאחר קבלת תחביר הפרש ימים; תחילה שאל גם על CASE. G-004.
+
+
 ## אגרגציות מותנות — ספירה מותנית של רשומות
 
 **עקרון הזיהוי:** חישוב מספר מדדים באותה רמת פירוט, כאשר לכל מדד תנאי שונה.
@@ -372,6 +388,31 @@ FROM viewership;
 **הלקח:** לזהות את רמת הפירוט ואת אוכלוסיית השורות של כל מדד לפני בחירת פונקציית האגרגציה. להבחין בין ספירת רשומות לסכימת ערכים ובין שם קטגוריה עסקית לערכי המקור.
 
 ---
+
+### RW-012 — יתרת חשבון (סכימה מותנית בקבוצה)
+**עקרון הזיהוי:** סוג הרשומה קובע את סימן הערך לפני הסכימה; לכל חשבון תוצאה אחת.
+**שאלת הזיהוי:** האם התנאי קובע אילו רשומות נספרות, או כיצד ערכן משתתף בחישוב?
+**שאלת המקור:** Given a table containing information about bank deposits and withdrawals made using Paypal, write a query to retrieve the final account balance for each account, taking into account all the transactions recorded in the table with the assumption that there are no missing transactions.
+**חישוב ותנאים:** Deposit חיובי, Withdrawal שלילי; GROUP BY account_id; אין סינון שורות.
+**תבנית:** SUM(CASE WHEN condition THEN amount ELSE -amount END).
+```sql
+SELECT account_id, SUM(CASE WHEN transaction_type = 'Deposit' THEN amount ELSE -amount END) AS final_balance
+FROM transactions
+GROUP BY account_id;
+```
+בהנחה שקיימים רק שני סוגי עסקאות. הקושי: זיהוי התנאי, שינוי סימן וקיבוץ; התבנית סופקה. G-003.
+
+### RW-013 — ספירה מותנית לפי תבנית טקסט
+**מקור:** DataLemur QuickBooks vs TurboTax, נוסח עברי שסופק על ידי המשתמש; המקור המלא לא אומת (שאלת פרימיום).
+**דרישה:** מספר הגשות מס לכל מותג, בשורה אחת. אין GROUP BY.
+**זיהוי:** אותו דפוס כמו RW-005, אך התנאי הוא LIKE ולא שוויון.
+```sql
+SELECT COUNT(CASE WHEN product LIKE '%TurboTax%' THEN 1 END) AS turbotax_total,
+       COUNT(CASE WHEN product LIKE '%QuickBooks%' THEN 1 END) AS quickbooks_total
+FROM filed_taxes;
+```
+המשתמש כתב את הביטוי הראשון והתחיל את השני לאחר קישור לדפוס הקודם; הפתרון המלא סופק. נתוני הדוגמה הורחבו באופן סינתטי ל-9 שורות; 7 ו-2 הן תוצאות צפויות בלבד, לא הרצה בפועל.
+
 
 ## אגרגציה על אגרגציה — זיהוי כפילויות וספירת ישויות (1.6)
 
@@ -541,6 +582,19 @@ GROUP BY 1;
 
 ---
 
+## השוואה לרשומה קשורה — SELF JOIN (RW-011)
+**עקרון הזיהוי:** שני ערכים להשוואה נמצאים ברשומות שונות של אותה טבלה, עם מפתח קשר.
+**שאלת הזיהוי:** האם עמודת הקשר מצביעה על רשומה אחרת באותה טבלה?
+**שאלת המקור:** Companies often perform salary analyses to ensure fair compensation practices. One useful analysis is to check if there are any employees earning more than their direct managers. As a HR Analyst, you're asked to identify all employees who earn more than their direct managers. The result should include the employee's ID and name.
+**חישוב ותנאים:** אין אגרגציה; השוואת שכר עובד למנהל הישיר. מפתח עובד manager_id מצביע ל-employee_id של מנהל.
+```sql
+SELECT worker.employee_id, worker.name
+FROM employee AS worker
+JOIN employee AS manager ON worker.manager_id = manager.employee_id
+WHERE manager.salary < worker.salary;
+```
+**קושי:** זיהוי SELF JOIN עצמאי; תחילה חיבור employee_id לעצמו ובלבול בתפקידי הכינויים. כינויים משמעותיים סייעו. G-005. אין צורך ב-CTE רקורסיבי למנהל ישיר.
+
 ## בדיקת אי־קיום של רשומות תואמות
 
 **עקרון הזיהוי:** כאשר התנאי העסקי הוא היעדר מוחלט של רשומות תואמות, ניתן לבדוק אי־קיום במקום לחשב מדד ולבדוק אם הוא אפס.
@@ -651,6 +705,24 @@ ORDER BY page_id;
 **הלקח:** להבחין בין אפס רשומות לבין מדד מחושב שערכו אפס. לאחר בחירת הדפוס, לבדוק את עמודות הפלט, תנאי ההתאמה ודרישות המיון.
 
 ---
+
+ 
+
+## חישובים יחסיים — CTR (RW-014; 5.1, 5.2)
+**עקרון הזיהוי:** מונה ומכנה הם שני מדדים מותנים באותה רמת פירוט.
+**שאלת הזיהוי:** האם שני המדדים ניתנים לחישוב באותו GROUP BY? אם כן, אין צורך בחישוב מקדים.
+**שאלת המקור:** Assume you have an events table on Facebook app analytics. Write a query to calculate the click-through rate (CTR) for the app in 2022 and round the results to 2 decimal places.
+**הגדרה:** 100.0 * Number of clicks / Number of impressions.
+**תנאים:** שנה 2022 ב-WHERE; click ו-impression בתוך COUNT; קיבוץ לפי app_id; עיגול היחס הסופי.
+```sql
+SELECT app_id,
+       ROUND(100.0 * COUNT(CASE WHEN event_type = 'click' THEN 1 END)
+       / NULLIF(COUNT(CASE WHEN event_type = 'impression' THEN 1 END), 0), 2) AS ctr
+FROM events
+WHERE EXTRACT(YEAR FROM timestamp) = 2022
+GROUP BY app_id;
+```
+שם עמודת התאריך הונח ולא אומת. NULLIF הוא שיפור הגנתי שלא נדרש במפורש. המשתמש זיהה וכתב מונה, מכנה וקיבוץ; החסיר שנה, ROUND ו-100.0. הפתרון המלא סופק. 
 
 ## בחירת Top N לפי מדד מחושב
 
