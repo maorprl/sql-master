@@ -2,9 +2,9 @@
 
 [פרוטוקול התיעוד](README.md) · [צ׳יט שיט](SQL-CHEATSHEET.md) · [מפתח המשפחות](../README.md)
 
-**נקודת המשך** · תרגיל 05, השאלה ה־23 ברצף הכולל. אין תרגיל פתוח.
+**נקודת המשך** · תרגיל 06, השאלה ה־24 ברצף הכולל. אין תרגיל פתוח.
 
-**בקרת תוכן** · הבדיקה הראשונה תתבצע לאחר תרגיל 05.
+**בקרת תוכן** · הבדיקה הראשונה נדרשת כעת, לאחר תרגיל 05.
 
 ## מפתח נושאי
 
@@ -14,6 +14,7 @@
 | אגרגציה על חישוב אריתמטי ברמת השורה | [02 — Pharmacy Analytics (Part 2)](#ex-02) |
 | עיגול ועיצוב מדד מספרי לתצוגה | [03 — Pharmacy Analytics (Part 3)](#ex-03) |
 | אגרגציה על אגרגציה בשילוב סינון קבוצות | [04 — Patient Support Analysis (Part 1)](#ex-04) |
+| בחירת רשומה לפי מיקום בתוך קבוצה | [05 — User's Third Transaction](#ex-05) |
 
 <a id="ex-01"></a>
 
@@ -211,3 +212,81 @@ FROM cte;
 ### שיוך למאגר הקיים
 
 משפחה 1 — אגרגציה על אגרגציה וסינון קבוצות.
+
+<a id="ex-05"></a>
+
+## תרגיל 05 — בחירת רשומה לפי מיקום בתוך קבוצה
+
+DataLemur · User's Third Transaction · Medium · תרגיל יסוד
+
+### השאלה המקורית
+
+This is the same question as problem #11 in the SQL Chapter of [Ace the Data Science Interview](https://amzn.to/3kF79Fx)!
+
+Assume you are given the table below on Uber transactions made by users. Write a query to obtain the third transaction of every user. Output the user id, spend and transaction date.
+
+Schema: transactions (user_id integer, spend decimal, transaction_date timestamp).
+
+| user_id | spend | transaction_date |
+|---|---:|---|
+| 111 | 100.50 | 01/08/2022 12:00:00 |
+| 111 | 55.00 | 01/10/2022 12:00:00 |
+| 121 | 36.00 | 01/18/2022 12:00:00 |
+| 145 | 24.99 | 01/26/2022 12:00:00 |
+| 111 | 89.60 | 02/05/2022 12:00:00 |
+
+Expected output:
+
+| user_id | spend | transaction_date |
+|---|---:|---|
+| 111 | 89.60 | 02/05/2022 12:00:00 |
+
+### ניתוח הפתרון
+
+**איך מזהים את הדפוס?** "third transaction" דורש בחירת רשומה לפי מיקומה בסדר כרונולוגי; "every user" דורש מספור נפרד לכל משתמש. נדרשת העסקה עצמה, לא מדד מסכם לכל משתמש.
+
+- PARTITION BY user_id מחלק את העסקאות לקבוצות לפי משתמש, בלי לאחד שורות כמו GROUP BY.
+- ORDER BY transaction_date ASC בתוך OVER קובע את סדר המספור מהישן לחדש. ASC הוא ברירת המחדל.
+- ROW_NUMBER מעניק מספר סידורי לכל עסקה ומתחיל מחדש בכל קבוצה. רמת הפירוט נשארת שורה לכל עסקה.
+- מסננים את המספור לאחר חישובו. ב-PostgreSQL משתמשים ב-CTE או בשאילתת משנה, משום ש-WHERE באותו שלב אינו יכול לסנן תוצאת פונקציית חלון. ב-BigQuery אפשר גם להשתמש ב-QUALIFY.
+
+טבלת הביניים בדוגמה (מסודרת לצורך המחשה):
+
+| user_id | spend | transaction_date | rn |
+|---|---:|---|---:|
+| 111 | 100.50 | 01/08/2022 | 1 |
+| 111 | 55.00 | 01/10/2022 | 2 |
+| 111 | 89.60 | 02/05/2022 | 3 |
+| 121 | 36.00 | 01/18/2022 | 1 |
+| 145 | 24.99 | 01/26/2022 | 1 |
+
+ORDER BY בתוך OVER קובע את המספור; ORDER BY בסוף SELECT קובע רק את סדר הצגת התוצאות ואינו נדרש כאן. עמודות הפלט צריכות להיות זמינות ב-CTE (במפורש או באמצעות SELECT *), אך פונקציית החלון עצמה אינה מחייבת להציג את עמודות החלוקה והמיון.
+
+**מלכודת:** אם שתי עסקאות של אותו משתמש חולקות תאריך ושעה זהים, ROW_NUMBER אינו מבטיח סדר קבוע ביניהן. במקרה כזה נדרש קריטריון מיון נוסף שמכריע את השוויון, אם קיים. בסכמה שסופקה אין מזהה עסקה ייחודי.
+
+בניגוד לתרגיל 04, ה-CTE אינו משמש לאגרגציה על אגרגציה אלא לסינון לפי תוצאת פונקציית חלון.
+
+[צ׳יט שיט — ROW_NUMBER](SQL-CHEATSHEET.md#row-number)
+
+### פתרון SQL
+
+```sql
+WITH cte AS (
+    SELECT
+        user_id,
+        spend,
+        transaction_date,
+        ROW_NUMBER() OVER (
+            PARTITION BY user_id
+            ORDER BY transaction_date ASC
+        ) AS rn
+    FROM transactions
+)
+SELECT user_id, spend, transaction_date
+FROM cte
+WHERE rn = 3;
+```
+
+### שיוך למאגר הקיים
+
+משפחה 6 — דירוג ובחירת רשומות בתוך קבוצות.
