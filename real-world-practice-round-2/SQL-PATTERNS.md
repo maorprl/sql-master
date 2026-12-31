@@ -2,7 +2,7 @@
 
 [פרוטוקול התיעוד](README.md) · [צ׳יט שיט](SQL-CHEATSHEET.md) · [מפתח המשפחות](../README.md)
 
-**נקודת המשך** · תרגיל 04, השאלה ה־22 ברצף הכולל. אין תרגיל פתוח.
+**נקודת המשך** · תרגיל 05, השאלה ה־23 ברצף הכולל. אין תרגיל פתוח.
 
 **בקרת תוכן** · הבדיקה הראשונה תתבצע לאחר תרגיל 05.
 
@@ -13,6 +13,7 @@
 | חישובים אריתמטיים ברמת השורה | [01 — Pharmacy Analytics (Part 1)](#ex-01) |
 | אגרגציה על חישוב אריתמטי ברמת השורה | [02 — Pharmacy Analytics (Part 2)](#ex-02) |
 | עיגול ועיצוב מדד מספרי לתצוגה | [03 — Pharmacy Analytics (Part 3)](#ex-03) |
+| אגרגציה על אגרגציה בשילוב סינון קבוצות | [04 — Patient Support Analysis (Part 1)](#ex-04) |
 
 <a id="ex-01"></a>
 
@@ -155,3 +156,58 @@ ORDER BY SUM(total_sales) DESC, manufacturer ASC;
 ### שיוך למאגר הקיים
 
 משפחה 1 — אגרגציות, 1.2 אגרגציות מקובצות. עיגול ועיצוב מדד לתצוגה הם מיומנויות רוחביות, ולא משפחה עצמאית במאגר.
+
+<a id="ex-04"></a>
+
+## תרגיל 04 — אגרגציה על אגרגציה בשילוב סינון קבוצות
+
+DataLemur · Patient Support Analysis (Part 1) · Easy · תרגיל יסוד
+
+### השאלה המקורית
+
+UnitedHealth Group (UHG) has a program called Advocate4Me, which allows policy holders (or, members) to call an advocate and receive support for their health care needs – whether that's claims and benefits support, drug coverage, pre- and post-authorisation, medical records, emergency assistance, or member portal services.
+
+Write a query to find how many UHG policy holders made three, or more calls, assuming each call is identified by the **case_id** column.
+
+Schema: callers (policy_holder_id integer, case_id varchar, call_category varchar, call_date timestamp, call_duration_secs integer).
+
+| policy_holder_id | case_id | call_category | call_date | call_duration_secs |
+|---|---|---|---|---:|
+| 1 | f1d012f9-9d02-4966-a968-bf6c5bc9a9fe | emergency assistance | 2023-04-13T19:16:53Z | 144 |
+| 1 | 41ce8fb6-1ddd-4f50-ac31-07bfcce6aaab | authorisation | 2023-05-25T09:09:30Z | 815 |
+| 2 | 9b1af84b-eedb-4c21-9730-6f099cc2cc5e | claims assistance | 2023-01-26T01:21:27Z | 992 |
+| 2 | 8471a3d4-6fc7-4583-a3638a9e | emergency assistance | 2023-03-09T10:58:54Z | 128 |
+| 2 | 38208fae-bad0-49bf-99aa-7842ba2e37bc | benefits | 2023-06-05T07:35:43Z | 6 |
+
+### ניתוח הפתרון
+
+**איך מזהים את הדפוס?** הביטוי "three, or more calls" מחייב ספירת שיחות לכל מבוטח; הביטוי "how many UHG policy holders" מחייב ספירה נוספת של המבוטחים שעומדים בתנאי. המדד הסופי מחייב חישוב מדד אחר ברמת פירוט שונה.
+
+| שלב | חישוב | רמת הפירוט |
+|---|---|---|
+| אגרגציה ראשונה | COUNT(case_id) | שורה לכל מבוטח |
+| סינון קבוצות | HAVING COUNT(case_id) >= 3 | שורה לכל מבוטח מתאים |
+| אגרגציה שנייה | COUNT(*) | שורה אחת |
+
+זהו תרגיל יסוד ל-CTE: טבלת הביניים מאפשרת לספור את תוצאות האגרגציה הראשונה. בניגוד לתרגיל 02, כאן שני החישובים הם אגרגציות. אין צורך במיון בטבלת הביניים. גם שאילתת משנה במקום CTE אפשרית.
+
+### פתרון SQL
+
+```sql
+WITH cte AS (
+    SELECT
+        policy_holder_id,
+        COUNT(case_id) AS call_count
+    FROM callers
+    GROUP BY policy_holder_id
+    HAVING COUNT(case_id) >= 3
+)
+SELECT COUNT(*) AS policy_holder_count
+FROM cte;
+```
+
+בדוגמה התוצאה היא 1. הפתרון מניח שכל שיחה מיוצגת פעם אחת; אם אותו case_id חוזר במספר שורות, יש לבחון COUNT(DISTINCT case_id).
+
+### שיוך למאגר הקיים
+
+משפחה 1 — אגרגציה על אגרגציה וסינון קבוצות.
