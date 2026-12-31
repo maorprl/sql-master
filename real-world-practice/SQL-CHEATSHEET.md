@@ -228,6 +228,32 @@ FROM duplicate_groups;
 
 לפני כתיבת CTE: להגדיר את רמת הפירוט של כל שלב, את החישוב שלו ואת העמודות שהשלב הבא צריך. תרגיל נוסף: [Histogram of Tweets](https://datalemur.com/questions/sql-histogram-tweets) — שאלה 1, אגרגציה על אגרגציה עם קיבוץ נוסף. קישור ישיר לתרגיל 8 טרם אומת.
 
+<a id="sql16"></a>
+
+## שימור ישויות ללא פעילות בתקופה
+
+[RW-016](SQL-PATTERNS.md#rw16) · PostgreSQL ו־GoogleSQL עבור עמודת TIMESTAMP וגבולות UTC.
+
+```sql
+WITH per_employee AS (
+  SELECT e.employee_id, COUNT(q.query_id) AS query_count
+  FROM employees AS e
+  LEFT JOIN queries AS q
+    ON q.employee_id = e.employee_id
+   AND q.query_starttime >= TIMESTAMP '2023-07-01 00:00:00+00'
+   AND q.query_starttime <  TIMESTAMP '2023-10-01 00:00:00+00'
+  GROUP BY e.employee_id
+)
+SELECT query_count AS unique_queries, COUNT(*) AS employee_count
+FROM per_employee
+GROUP BY query_count
+ORDER BY query_count;
+```
+
+- ON מגביל התאמות. WHERE על תאריך מימין מסיר גם עובדים ללא התאמה. אפשר גם לסנן את טבלת השאילתות לפני החיבור.
+- בפנים סופרים מפתח שאילתה שאינו חסר. בחוץ כל שורה מייצגת עובד ולכן סופרים שורות. COUNT מחזיר אפס גם בלי COALESCE.
+- חלופת זמן באותו אזור זמן — `EXTRACT(YEAR FROM q.query_starttime) = 2023 AND EXTRACT(QUARTER FROM q.query_starttime) = 3`.
+
 ## SELF JOIN
 תרחיש RW-011: עובד ומנהל ישיר באותה טבלה. כינויים לפי תפקיד, לא a/b.
 ```sql
@@ -248,3 +274,36 @@ ROUND(100 * SAFE_DIVIDE(COUNTIF(event_type = 'click'),
  COUNTIF(event_type = 'impression')), 2)
 ```
 100.0 לפני החלוקה ב-PostgreSQL למניעת חלוקה שלמה; NULLIF/SAFE_DIVIDE להגנה ממכנה אפס. קישור לתרגילים: [ניתוח RW-011–015](SQL-PATTERNS.md).
+
+<a id="sql17"></a>
+
+## הפרש בין קצוות בקבוצה
+
+[RW-017](SQL-PATTERNS.md#rw17) · PostgreSQL ו־GoogleSQL. הקלט כבר חודשי לכל כרטיס.
+
+```sql
+SELECT card_name, MAX(issued_amount) - MIN(issued_amount) AS difference
+FROM monthly_cards_issued
+GROUP BY card_name
+ORDER BY difference DESC;
+```
+
+<a id="sql18"></a>
+
+## ממוצע משוקלל והמרה לעשרוני
+
+[RW-018](SQL-PATTERNS.md#rw18) · לכל ערך מכפילים את הערך במספר התצפיות שהוא מייצג. מחלקים את סכום המכפלות בסך התצפיות.
+
+```sql
+-- PostgreSQL
+SELECT ROUND(SUM(CAST(item_count AS DECIMAL) * order_occurrences)
+             / NULLIF(SUM(order_occurrences), 0), 1) AS mean
+FROM items_per_order;
+
+-- GoogleSQL
+SELECT ROUND(SAFE_DIVIDE(SUM(item_count * order_occurrences),
+                         SUM(order_occurrences)), 1) AS mean
+FROM items_per_order;
+```
+
+ב־PostgreSQL הביטוי `item_count::DECIMAL` שקול ל־`CAST(item_count AS DECIMAL)`. המרה לפני החלוקה שומרת על השבר. המרה אחרי חלוקה שלמה לא תשחזר אותו. בשתי התבניות מכנה אפס מחזיר NULL. בדוגמה מהתרגיל 8,900 פריטים חלקי 3,300 הזמנות נותנים 2.7 אחרי עיגול.
