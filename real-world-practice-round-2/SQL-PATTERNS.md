@@ -2,7 +2,7 @@
 
 [פרוטוקול התיעוד](README.md) · [צ׳יט שיט](SQL-CHEATSHEET.md) · [מפתח המשפחות](../README.md)
 
-**נקודת המשך** · תרגיל 10, השאלה ה־28 ברצף הכולל. אין תרגיל פתוח.
+**נקודת המשך** · תרגיל 11, השאלה ה־29 ברצף הכולל. אין תרגיל פתוח.
 
 **בקרת תוכן** · הביקורת התקופתית הושלמה עד תרגיל 05. ביקורת ממוקדת של רשימות המיומנויות ומפתח המיומנויות הושלמה עד תרגיל 08. הבדיקה התקופתית הבאה לאחר תרגיל 10.
 
@@ -19,6 +19,7 @@
 | חישוב יחס בין אגרגציות מותנות | [07 — Sending vs. Opening Snaps](#ex-07) |
 | דירוג תוצאות אגרגציה בתוך קבוצות | [08 — Highest-Grossing Items](#ex-08) |
 | דירוג רשומות בתוך קבוצות לפי מדד קיים | [09 — Top Three Salaries](#ex-09) |
+| חישוב יחס בין ספירות ייחודיות לאחר חיבור 1:N | [10 — Signup Activation Rate](#ex-10) |
 
 
 ## סיווג תרגילים — יסוד ושילוב
@@ -36,6 +37,7 @@
 | [07](#ex-07) | חישוב יחס בין אגרגציות מותנות | יסוד | כן |
 | [08](#ex-08) | דירוג תוצאות אגרגציה בתוך קבוצות | שילוב | כן |
 | [09](#ex-09) | דירוג רשומות בתוך קבוצות לפי מדד קיים | יסוד | כן |
+| [10](#ex-10) | חישוב יחס בין ספירות ייחודיות לאחר חיבור 1:N | שילוב | כן |
 
 שאלה שנדחתה להמשך: Tweets' Rolling Averages — מסגרות חלון וממוצע נע; אינה נספרת כתרגיל שהושלם.
 
@@ -43,12 +45,12 @@
 
 | נושא | תרגילים |
 |---|---|
-| חישובים אריתמטיים ופונקציות מתמטיות | [01](#ex-01) · [02](#ex-02) · [03](#ex-03) · [07](#ex-07) |
+| חישובים אריתמטיים ופונקציות מתמטיות | [01](#ex-01) · [02](#ex-02) · [03](#ex-03) · [07](#ex-07) · [10](#ex-10) |
 | סינון שורות | [02](#ex-02) · [08](#ex-08) |
-| אגרגציות | [02](#ex-02) · [03](#ex-03) · [04](#ex-04) · [07](#ex-07) · [08](#ex-08) |
-| אגרגציות מותנות | [07](#ex-07) |
-| חיבור טבלאות | [07](#ex-07) · [09](#ex-09) |
-| חישובים יחסיים | [07](#ex-07) |
+| אגרגציות | [02](#ex-02) · [03](#ex-03) · [04](#ex-04) · [07](#ex-07) · [08](#ex-08) · [10](#ex-10) |
+| אגרגציות מותנות | [07](#ex-07) · [10](#ex-10) |
+| חיבור טבלאות | [07](#ex-07) · [09](#ex-09) · [10](#ex-10) |
+| חישובים יחסיים | [07](#ex-07) · [10](#ex-10) |
 | סינון קבוצות | [04](#ex-04) |
 | פונקציות טקסט | [03](#ex-03) |
 | פונקציות חלון | [05](#ex-05) · [06](#ex-06) · [08](#ex-08) · [09](#ex-09) |
@@ -866,3 +868,105 @@ ORDER BY d.department_name ASC, s.salary DESC, s.name ASC;
 ### שיוך למאגר הקיים
 
 דירוג ובחירת רשומות בתוך קבוצות; חיבור טבלאות כמיומנות רוחבית.
+
+
+<a id="ex-10"></a>
+
+## תרגיל 10 — חישוב יחס בין ספירות ייחודיות לאחר חיבור 1:N
+
+DataLemur · Signup Activation Rate · שאלת מפתח — שילוב
+
+**מיומנויות לפי נושא**
+
+- **חיבור טבלאות** — שימור כלל הנרשמים בחיבור 1:N (`LEFT JOIN texts t ON e.email_id = t.email_id`).
+- **אגרגציות** — ספירת משתמשים ייחודיים לאחר חיבור (`COUNT(DISTINCT e.user_id)`).
+- **אגרגציות מותנות** — ספירת משתמשים ייחודיים שאישרו הרשמה (`COUNT(DISTINCT CASE WHEN t.signup_action = 'Confirmed' THEN e.user_id END)`).
+- **חישובים יחסיים** — חלוקת ספירת המאשרים בספירת הנרשמים, ללא חלוקת שלמים (`1.0 * numerator / denominator`).
+- **חישובים אריתמטיים ופונקציות מתמטיות** — עיגול היחס (`ROUND(expression, 2)`).
+
+### השאלה המקורית
+
+New TikTok users sign up with their emails. They confirmed their signup by replying to the text confirmation to activate their accounts. Users may receive multiple text messages for account confirmation until they have confirmed their new account.
+
+A senior analyst is interested to know the activation rate of specified users in the **emails** table. Write a query to find the activation rate. Round the percentage to 2 decimal places.
+
+Definitions:
+
+- **emails** table contain the information of user signup details.
+- **texts** table contains the users' activation information.
+
+Assumptions:
+
+- The analyst is interested in the activation rate of specific users in the **emails** table, which may not include all users that could potentially be found in the **texts** table.
+- For example, user 123 in the **emails** table may not be in the **texts** table and vice versa.
+
+emails example input:
+
+| email_id | user_id | signup_date |
+|---:|---:|---|
+| 125 | 7771 | 06/14/2022 00:00:00 |
+| 236 | 6950 | 07/01/2022 00:00:00 |
+| 433 | 1052 | 07/09/2022 00:00:00 |
+
+texts schema: text_id integer, email_id integer, signup_action varchar.
+
+Expected output:
+
+| activation_rate |
+|---:|
+| 0.33 |
+
+סוגי העמודות ב־emails ודוגמת הקלט של texts לא נמסרו.
+
+### ניתוח הפתרון
+
+**זיהוי המדד:** המילה Rate מציינת יחס. לפני בחירת פונקציה יש להגדיר את המונה והמכנה: מספר המשתמשים שהפעילו חשבון חלקי מספר המשתמשים שנרשמו. שניהם סופרים משתמשים, לא הודעות או תאריכים. הפלט המבוקש הוא מדד אחד לכל האוכלוסייה, ללא GROUP BY.
+
+**בניית האוכלוסייה:** emails היא אוכלוסיית הבסיס. LEFT JOIN שומר גם נרשמים ללא הודעות; הודעות ללא הרשמה מתאימה אינן נכללות. בהנחה ש־email_id ייחודי ב־emails, החיבור הוא 1:N. היעדר התאמות אינו קובע קרדינליות.
+
+**המחשה עצמאית (לא דוגמת המקור):** לאחר חיבור של שלושה נרשמים A, B, C עם הודעות:
+
+| user_id | signup_action |
+|---|---|
+| A | Not Confirmed |
+| A | Confirmed |
+| A | Confirmed |
+| B | Not Confirmed |
+| C | NULL |
+
+יש חמש שורות, אך שלושה משתמשים ורק משתמש מאושר אחד. COUNT(user_id) מחזיר 5; COUNT(CASE WHEN signup_action = 'Confirmed' THEN 1 END) מחזיר 2. היחס הנכון הוא 1/3. גם אם בפועל יש לכל משתמש לכל היותר אישור אחד, אין צורך להסתמך על כך.
+
+**מניעת Fan-out בשני המדדים:** במכנה COUNT(DISTINCT e.user_id) מחזיר 3. במונה CASE מחזיר A רק בשורות שאושרו ו־NULL בכל היתר. COUNT מתעלם מ־NULL ו־DISTINCT מאחד את שני מופעי A, ולכן מתקבל 1. שימוש ב־THEN 1 בתוך COUNT DISTINCT היה סופר לכל היותר ערך אחד לכל האוכלוסייה, ולא משתמשים שונים.
+
+| מדד | מקור הישות הנספרת | מקור התנאי |
+|---|---|---|
+| מכנה | emails.user_id (צד 1 בחיבור לפי email_id, בהנחת ייחודיות) | ללא תנאי |
+| מונה | emails.user_id | texts.signup_action (צד N) |
+
+הטבלה שממנה מגיע התנאי אינה בהכרח הטבלה שממנה מגיעה הישות הנספרת. אין להעביר את תנאי Confirmed ל־WHERE, משום שהוא יסיר נרשמים שלא אישרו ויפגע במכנה.
+
+**חישוב היחס:** הכפלה ב־1.0 לפני החלוקה מונעת חלוקת שלמים ב־PostgreSQL. אף שהניסוח אומר percentage, הפלט לדוגמה הוא 0.33 ולא 33.00; לכן לא מכפילים ב־100. אם אוכלוסיית הבסיס ריקה אפשר להגן על המכנה באמצעות NULLIF(denominator, 0).
+
+**חלופה רעיונית:** אפשר להכין מראש רשומה אחת לכל משתמש עם דגל הפעלה, ואז לחשב ממוצע של דגל 0/1. הפתרון הישיר מתאים כאן משום ששני המדדים הם ספירות ייחודיות; אין צורך ב־CTE רק בגלל חיבור 1:N. DISTINCT אינו פתרון כללי לכל מדד משוכפל, למשל סכומים כספיים.
+
+[צ׳יט שיט — ספירה ייחודית מותנית](SQL-CHEATSHEET.md#conditional-distinct-count)
+
+### פתרון SQL
+
+```sql
+SELECT
+    ROUND(
+        1.0 * COUNT(DISTINCT CASE
+            WHEN t.signup_action = 'Confirmed' THEN e.user_id
+        END)
+        / COUNT(DISTINCT e.user_id),
+        2
+    ) AS activation_rate
+FROM emails e
+LEFT JOIN texts t
+    ON e.email_id = t.email_id;
+```
+
+### שיוך למאגר הקיים
+
+חישובים יחסיים, אגרגציות מותנות ומניעת Fan-out כמיומנות רוחבית.
