@@ -478,7 +478,7 @@ The query also uses age_breakdown (user_id, age_bucket). Only these column names
 | send_perc | 100.0 * send_time / (send_time + open_time) |
 | open_perc | 100.0 * open_time / (send_time + open_time) |
 
-**מלכודות:** יש לסגור כל SUM אחרי END, להקיף את המכנה כולו בסוגריים, ולוודא שהוא כולל את שני סוגי הפעילות פעם אחת כל אחד. יש להכפיל ב־100.0 לפני החלוקה כדי להימנע מחלוקת שלמים. NULLIF מונע חלוקה באפס. ב־PostgreSQL, כאשר החישוב הוא מסוג float, יש להמיר ל־numeric לפני ROUND עם שני ארגומנטים.
+**מלכודות:** יש לסגור כל SUM אחרי END, להקיף את המכנה כולו בסוגריים, ולוודא שהוא כולל את שני סוגי הפעילות פעם אחת כל אחד. יש להכפיל ב־100.0 לפני החלוקה כדי להימנע מחלוקת שלמים. NULLIF מונע חלוקה באפס. המרת טיפוס לפני ROUND עשויה להידרש ב־PostgreSQL עבור double precision, אך אינה נדרשת בפתרון שעבד בתרגיל זה; התחביר הכללי מופיע בצ׳יט שיט.
 
 **בחירת דרך המימוש:** החישוב הישיר כולל שישה ביטויי אגרגציה מותנית, אך רק שני מדדים שונים. זהו תרגיל חשוב להבנת אגרגציות מותנות ויחס ביניהן. CTE מאפשר להגדיר את שני המדדים פעם אחת ולחשב את האחוזים בשאילתה החיצונית. אין כאן אגרגציה על אגרגציה: רמת הפירוט נשארת שורה לכל קבוצת גיל, והחישוב החיצוני הוא אריתמטי בלבד. ה־CTE אינו הכרחי ואינו מבטיח שיפור ביצועים.
 
@@ -489,7 +489,7 @@ The query also uses age_breakdown (user_id, age_bucket). Only these column names
 ```sql
 SELECT
     ab.age_bucket,
-    ROUND(CAST(
+    ROUND(
         100.0 * SUM(CASE WHEN a.activity_type = 'send'
                          THEN a.time_spent ELSE 0 END)
         / NULLIF(
@@ -498,8 +498,8 @@ SELECT
             + SUM(CASE WHEN a.activity_type = 'open'
                        THEN a.time_spent ELSE 0 END),
             0
-        ) AS NUMERIC), 2) AS send_perc,
-    ROUND(CAST(
+        ), 2) AS send_perc,
+    ROUND(
         100.0 * SUM(CASE WHEN a.activity_type = 'open'
                          THEN a.time_spent ELSE 0 END)
         / NULLIF(
@@ -508,7 +508,7 @@ SELECT
             + SUM(CASE WHEN a.activity_type = 'open'
                        THEN a.time_spent ELSE 0 END),
             0
-        ) AS NUMERIC), 2) AS open_perc
+        ), 2) AS open_perc
 FROM activities a
 JOIN age_breakdown ab ON a.user_id = ab.user_id
 GROUP BY ab.age_bucket;
@@ -530,10 +530,10 @@ WITH age_activity_totals AS (
 )
 SELECT
     age_bucket,
-    ROUND(CAST(100.0 * send_time
-        / NULLIF(send_time + open_time, 0) AS NUMERIC), 2) AS send_perc,
-    ROUND(CAST(100.0 * open_time
-        / NULLIF(send_time + open_time, 0) AS NUMERIC), 2) AS open_perc
+    ROUND(100.0 * send_time
+        / NULLIF(send_time + open_time, 0), 2) AS send_perc,
+    ROUND(100.0 * open_time
+        / NULLIF(send_time + open_time, 0), 2) AS open_perc
 FROM age_activity_totals;
 ```
 
