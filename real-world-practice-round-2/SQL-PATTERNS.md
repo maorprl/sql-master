@@ -398,15 +398,15 @@ Expected output:
 ### פתרון SQL
 
 ```sql
-WITH rn AS (
+WITH ranked_salaries AS (
     SELECT
         salary,
-        DENSE_RANK() OVER (ORDER BY salary DESC) AS dd
+        DENSE_RANK() OVER (ORDER BY salary DESC) AS salary_rank
     FROM employee
 )
 SELECT DISTINCT salary AS second_highest_salary
-FROM rn
-WHERE dd = 2;
+FROM ranked_salaries
+WHERE salary_rank = 2;
 ```
 
 **פתרון חלופי ללא פונקציות חלון:** כאשר נדרש רק הערך השני בגובהו, אפשר להסיר כפילויות תחילה, למיין ולדלג על הערך הראשון.
