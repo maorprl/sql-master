@@ -37,3 +37,5 @@ WHERE LOWER(company_name) LIKE '%tech%'
 **מלכודות:** המרה ב־SELECT בלבד אינה משפיעה על הסינון. התבנית צריכה להיות באותיות קטנות. ערכי NULL אינם עוברים את התנאי.
 
 [תרגיל 02](SQL-PATTERNS.md#ex-02).
+
+תרגול חוזר: [E01 — Booking.com](easy/QUESTIONS.md#e01).
