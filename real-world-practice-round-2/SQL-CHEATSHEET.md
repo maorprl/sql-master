@@ -225,6 +225,82 @@ SAFE_DIVIDE מחזיר NULL במקרה של שגיאת חלוקה, לרבות מ
 
 **בחירת THEN ו־ELSE:** הפונקציה החיצונית קובעת את האגרגציה. THEN 1 משמש לספירת רשומות, THEN entity_id לספירה ייחודית, ו־THEN amount לסכום או ממוצע. ללא ELSE מתקבל NULL. COUNT ו־AVG מתעלמים מ־NULL; ELSE 0 בתוך COUNT יספור גם רשומות שאינן עומדות בתנאי, ובתוך AVG יכלול אותן כמספר אפס. SUM של דגלים מחזיר NULL באוכלוסייה ריקה, בעוד COUNT מחזיר 0.
 
+### דוגמאות עסקיות — אותה טבלת orders
+
+נתונים להמחשה:
+
+| order_id | customer_id | status | amount |
+|---:|---:|---|---:|
+| 1 | 101 | Completed | 100 |
+| 2 | 101 | Completed | 200 |
+| 3 | 102 | Completed | 300 |
+| 4 | 103 | Cancelled | 400 |
+
+**1. כמה הזמנות הושלמו? — ספירה מותנית**
+
+```sql
+SELECT COUNT(CASE WHEN status = 'Completed' THEN 1 END)
+    AS completed_orders
+FROM orders;
+-- 3
+```
+
+**2. כמה לקוחות ייחודיים השלימו הזמנה? — ספירה ייחודית מותנית**
+
+```sql
+SELECT COUNT(DISTINCT CASE
+    WHEN status = 'Completed' THEN customer_id
+END) AS completed_customers
+FROM orders;
+-- 2
+```
+
+לקוח 101 נספר פעם אחת, אף שהשלים שתי הזמנות.
+
+**3. כמה הזמנות הושלמו? — סכימת דגלים**
+
+```sql
+SELECT SUM(CASE WHEN status = 'Completed' THEN 1 ELSE 0 END)
+    AS completed_orders
+FROM orders;
+-- 3
+```
+
+**4. מה סך ההכנסות מהזמנות שהושלמו? — סכימה מותנית**
+
+```sql
+SELECT SUM(CASE WHEN status = 'Completed' THEN amount ELSE 0 END)
+    AS completed_revenue
+FROM orders;
+-- 600
+```
+
+**5. מה שווי ההזמנה הממוצע של הזמנות שהושלמו? — ממוצע מותנה**
+
+```sql
+SELECT AVG(CASE WHEN status = 'Completed' THEN amount END)
+    AS avg_completed_order
+FROM orders;
+-- 200
+```
+
+אם מוסיפים ELSE 0 לממוצע, התוצאה תהיה 150 במקום 200, כי גם ההזמנה שבוטלה תשתתף במכנה.
+
+**6. מה שיעור הלקוחות שהשלימו לפחות הזמנה אחת? — יחס בין ספירות ייחודיות**
+
+```sql
+SELECT ROUND(
+    1.0 * COUNT(DISTINCT CASE
+        WHEN status = 'Completed' THEN customer_id
+    END) / NULLIF(COUNT(DISTINCT customer_id), 0),
+    2
+) AS completion_rate
+FROM orders;
+-- 0.67
+```
+
+המונה הוא 2 לקוחות ייחודיים והמכנה הוא 3 לקוחות ייחודיים. הפלט הוא יחס, לא אחוז. כאן אוכלוסיית הבסיס היא לקוחות המופיעים ב־orders בלבד.
+
 **חלופות לפי ניב:**
 
 PostgreSQL:
