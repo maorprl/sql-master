@@ -9,7 +9,7 @@
 | פונקציות מתמטיות | [ערך מוחלט (ABS)](#abs) | [02](SQL-PATTERNS.md#ex-02) |
 | פונקציות מתמטיות | [עיגול (ROUND)](#round) | [03](SQL-PATTERNS.md#ex-03) · [07](SQL-PATTERNS.md#ex-07) · [10](SQL-PATTERNS.md#ex-10) |
 | חישובים יחסיים | [מניעת חלוקה באפס (NULLIF, SAFE_DIVIDE)](#safe-division) | [07](SQL-PATTERNS.md#ex-07) |
-| אגרגציות מותנות | [ספירה ייחודית מותנית](#conditional-distinct-count) | [10](SQL-PATTERNS.md#ex-10) |
+| אגרגציות מותנות | [אגרגציות מותנות — COUNT, SUM, AVG, DISTINCT](#conditional-distinct-count) | [07](SQL-PATTERNS.md#ex-07) · [10](SQL-PATTERNS.md#ex-10) |
 | פונקציות טקסט | [שרשור (CONCAT)](#concat) | [03](SQL-PATTERNS.md#ex-03) |
 | פונקציות חלון | [מספור שורות (ROW_NUMBER)](#row-number) | [05](SQL-PATTERNS.md#ex-05) |
 | פונקציות חלון | [השוואת פונקציות דירוג (ROW_NUMBER, RANK, DENSE_RANK)](#ranking-functions) | [06](SQL-PATTERNS.md#ex-06) |
@@ -209,28 +209,42 @@ SAFE_DIVIDE מחזיר NULL במקרה של שגיאת חלוקה, לרבות מ
 
 <a id="conditional-distinct-count"></a>
 
-## אגרגציות מותנות — ספירה ייחודית מותנית
+## אגרגציות מותנות — בחירת COUNT, SUM, AVG ו־DISTINCT
 
-כאשר צריך לספור ישויות ייחודיות המקיימות תנאי, לרבות לאחר חיבור 1:N.
+**כלל בחירה:** מה מחשבים (כמות, סכום או ממוצע)? האם רק רשומות המקיימות תנאי משתתפות במדד? האם יש לספור ישויות ייחודיות?
 
-**PostgreSQL ו־BigQuery:**
+**תחביר משותף ל־PostgreSQL ול־BigQuery:**
+
+| דרישה | תחביר |
+|---|---|
+| ספירת רשומות | `COUNT(CASE WHEN condition THEN 1 END)` |
+| ספירת רשומות באמצעות דגלים | `SUM(CASE WHEN condition THEN 1 ELSE 0 END)` |
+| ספירת ישויות ייחודיות | `COUNT(DISTINCT CASE WHEN condition THEN entity_id END)` |
+| סכימת ערכים | `SUM(CASE WHEN condition THEN amount ELSE 0 END)` |
+| ממוצע ערכים | `AVG(CASE WHEN condition THEN amount END)` |
+
+**בחירת THEN ו־ELSE:** הפונקציה החיצונית קובעת את האגרגציה. THEN 1 משמש לספירת רשומות, THEN entity_id לספירה ייחודית, ו־THEN amount לסכום או ממוצע. ללא ELSE מתקבל NULL. COUNT ו־AVG מתעלמים מ־NULL; ELSE 0 בתוך COUNT יספור גם רשומות שאינן עומדות בתנאי, ובתוך AVG יכלול אותן כמספר אפס. SUM של דגלים מחזיר NULL באוכלוסייה ריקה, בעוד COUNT מחזיר 0.
+
+**חלופות לפי ניב:**
+
+PostgreSQL:
 
 ```sql
-COUNT(DISTINCT CASE WHEN condition THEN entity_id END)
-```
-
-**BigQuery — חלופה:**
-
-```sql
-COUNT(DISTINCT IF(condition, entity_id, NULL))
-```
-
-**PostgreSQL — חלופה:**
-
-```sql
+COUNT(*) FILTER (WHERE condition)
 COUNT(DISTINCT entity_id) FILTER (WHERE condition)
+SUM(amount) FILTER (WHERE condition)
+AVG(amount) FILTER (WHERE condition)
 ```
 
-אין להשתמש ב־THEN 1 כאשר סופרים ישויות ייחודיות. COUNT מתעלם מ־NULL; DISTINCT מסיר מופעים חוזרים של מזהה הישות.
+BigQuery:
 
-[תרגיל 10](SQL-PATTERNS.md#ex-10).
+```sql
+COUNTIF(condition)
+COUNT(DISTINCT IF(condition, entity_id, NULL))
+SUM(IF(condition, amount, 0))
+AVG(IF(condition, amount, NULL))
+```
+
+בספירה ייחודית אין להשתמש ב־THEN 1: DISTINCT יספור לכל היותר ערך אחד. לאחר חיבור 1:N יש לבדוק מהי הישות הנספרת; DISTINCT על מזהה מתאים מונע ספירה כפולה, אך אינו פתרון כללי לסכומים משוכפלים. כאשר התנאי חל על מדד אחד בלבד, אין להעבירו ל־WHERE אם הדבר משנה מדדים אחרים.
+
+[תרגיל 07](SQL-PATTERNS.md#ex-07) · [תרגיל 10](SQL-PATTERNS.md#ex-10).
