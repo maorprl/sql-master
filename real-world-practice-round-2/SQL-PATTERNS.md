@@ -2,7 +2,7 @@
 
 [פרוטוקול התיעוד](README.md) · [צ׳יט שיט](SQL-CHEATSHEET.md) · [מפתח המשפחות](../README.md)
 
-**נקודת המשך** · תרגיל 06, השאלה ה־24 ברצף הכולל. אין תרגיל פתוח.
+**נקודת המשך** · תרגיל 07, השאלה ה־25 ברצף הכולל. אין תרגיל פתוח.
 
 **בקרת תוכן** · הושלמה עד תרגיל 05. הבדיקה הבאה לאחר תרגיל 10.
 
@@ -14,7 +14,8 @@
 | אגרגציה על ביטוי חשבוני | [02 — Pharmacy Analytics (Part 2)](#ex-02) |
 | עיגול ועיצוב מספרים לתצוגה | [03 — Pharmacy Analytics (Part 3)](#ex-03) |
 | אגרגציה על אגרגציה | [04 — Patient Support Analysis (Part 1)](#ex-04) |
-| בחירת הרשומה ה־N בכל קבוצה | [05 — User's Third Transaction](#ex-05) |
+| מספור רשומות בתוך קבוצה וסינון לפי המספר הסידורי | [05 — User's Third Transaction](#ex-05) |
+| דירוג ערכים עם כפילויות וללא דילוגים | [06 — Second Highest Salary](#ex-06) |
 
 ## מפתח מיומנויות
 
@@ -25,10 +26,11 @@
 | אגרגציות | [02](#ex-02) · [03](#ex-03) · [04](#ex-04) |
 | סינון קבוצות | [04](#ex-04) |
 | פונקציות טקסט | [03](#ex-03) |
-| פונקציות חלון | [05](#ex-05) |
-| טבלאות ביניים | [04](#ex-04) · [05](#ex-05) |
-| סינון לפי תוצאת פונקציית חלון | [05](#ex-05) |
-| מיון והגבלת תוצאות | [01](#ex-01) · [02](#ex-02) · [03](#ex-03) |
+| פונקציות חלון | [05](#ex-05) · [06](#ex-06) |
+| טבלאות ביניים | [04](#ex-04) · [05](#ex-05) · [06](#ex-06) |
+| סינון לפי תוצאת פונקציית חלון | [05](#ex-05) · [06](#ex-06) |
+| הסרת כפילויות | [06](#ex-06) |
+| מיון והגבלת תוצאות | [01](#ex-01) · [02](#ex-02) · [03](#ex-03) · [06](#ex-06) |
 
 <a id="ex-01"></a>
 
@@ -254,7 +256,7 @@ FROM cte;
 
 <a id="ex-05"></a>
 
-## תרגיל 05 — בחירת הרשומה ה־N בכל קבוצה
+## תרגיל 05 — מספור רשומות בתוך קבוצה וסינון לפי המספר הסידורי
 
 DataLemur · User's Third Transaction · Medium · תרגיל יסוד
 
@@ -338,3 +340,86 @@ WHERE rn = 3;
 ### שיוך למאגר הקיים
 
 משפחה 6 — דירוג ובחירת רשומות בתוך קבוצות.
+
+
+<a id="ex-06"></a>
+
+## תרגיל 06 — דירוג ערכים עם כפילויות וללא דילוגים
+
+[Second Highest Salary](https://datalemur.com/questions/sql-second-highest-salary) · DataLemur
+
+**מיומנויות לפי נושא**
+
+- **פונקציות חלון** — דירוג ערכים זהים באותו דירוג ללא דילוגים (`DENSE_RANK`), מיון יורד בתוך החלון (`ORDER BY salary DESC`).
+- **טבלאות ביניים** — חישוב הדירוג ב־`CTE` לצורך סינון בשלב הבא.
+- **סינון לפי תוצאת פונקציית חלון** — בחירת דירוג 2 (`WHERE`).
+- **הסרת כפילויות** — החזרת כל משכורת מתאימה פעם אחת (`DISTINCT`).
+- **מיון והגבלת תוצאות** — בפתרון החלופי, מיון ערכים ייחודיים ובחירת הערך השני (`ORDER BY`, `LIMIT`, `OFFSET`).
+
+### השאלה המקורית
+
+Imagine you're an HR analyst at a tech company tasked with analyzing employee salaries. Your manager is keen on understanding the pay distribution and asks you to determine the second highest salary among all employees.
+
+It's possible that multiple employees may share the same second highest salary. In case of duplicate, display the salary only once.
+
+Schema: employee (employee_id integer, name string, salary integer, department_id integer, manager_id integer).
+
+| employee_id | name | salary | department_id | manager_id |
+|---|---|---:|---|---|
+| 1 | Emma Thompson | 3800 | 1 | 6 |
+| 2 | Daniel Rodriguez | 2230 | 1 | 7 |
+| 3 | Olivia Smith | 2000 | 1 | 8 |
+
+Expected output:
+
+| second_highest_salary |
+|---:|
+| 2230 |
+
+### ניתוח הפתרון
+
+**איך מזהים את הדפוס?** "second highest salary" מתייחס לערך השני בגובהו, לא לעובד השני. האפשרות של משכורות זהות מחייבת להבחין בין דירוג רשומות לדירוג ערכים ייחודיים.
+
+| salary | ROW_NUMBER | RANK | DENSE_RANK |
+|---:|---:|---:|---:|
+| 5000 | 1 | 1 | 1 |
+| 5000 | 2 | 1 | 1 |
+| 4000 | 3 | 3 | 2 |
+| 4000 | 4 | 3 | 2 |
+| 3000 | 5 | 5 | 3 |
+
+- ROW_NUMBER ממספר כל רשומה בנפרד; RANK נותן דירוג זהה לערכים זהים אך מדלג על דירוגים; DENSE_RANK נותן דירוג זהה ללא דילוגים. לכן רק DENSE_RANK על הרשומות המקוריות מבטיח שהערך השני בגובהו יקבל דירוג 2.
+- ORDER BY salary DESC בתוך OVER מדרג מהגבוה לנמוך. ללא PARTITION BY הדירוג הוא בכלל החברה. PARTITION BY היה מחלק את החישוב לקבוצות פנימיות, למשל מחלקות, ולא קובע אילו עמודות יוצגו.
+- פונקציית החלון שומרת על רמת הפירוט המקורית: שורה לכל עובד. היא אינה מסירה כפילויות.
+- WHERE מתבצע לפני פונקציות החלון, ולכן מחשבים את הדירוג ב־CTE ומסננים בשאילתה החיצונית. DISTINCT מסיר את כפילויות המשכורת שנותרו לאחר הסינון. מציגים רק את עמודת המשכורת בשם הנדרש.
+
+[צ׳יט שיט — השוואת פונקציות דירוג](SQL-CHEATSHEET.md#ranking-functions)
+
+### פתרון SQL
+
+```sql
+WITH rn AS (
+    SELECT
+        salary,
+        DENSE_RANK() OVER (ORDER BY salary DESC) AS dd
+    FROM employee
+)
+SELECT DISTINCT salary AS second_highest_salary
+FROM rn
+WHERE dd = 2;
+```
+
+**פתרון חלופי ללא פונקציות חלון:** כאשר נדרש רק הערך השני בגובהו, אפשר להסיר כפילויות תחילה, למיין ולדלג על הערך הראשון.
+
+```sql
+SELECT DISTINCT salary AS second_highest_salary
+FROM employee
+ORDER BY salary DESC
+LIMIT 1 OFFSET 1;
+```
+
+שני הפתרונות מניחים משכורות שאינן NULL; אם קיימים ערכים חסרים יש לסנן אותם לפני הדירוג או המיון. אם אין שני ערכים שונים, הפתרונות מחזירים אפס שורות; השאלה שסופקה אינה דורשת להחזיר NULL במקרה כזה.
+
+### שיוך למאגר הקיים
+
+משפחה 6 — דירוג ובחירת רשומות מכלל האוכלוסייה.
