@@ -1,6 +1,6 @@
 # מסלול Easy — סדר תרגול
 
-**התקדמות: 1/51** · התרגיל הבא E07 (מיקום 02). כל השאלות פתוחות לניסיון עצמאי, גם אם נפתרו בעבר. אין תרגיל פתוח.
+**התקדמות: 3/51** · התרגיל הבא E01 (מיקום 04). כל השאלות פתוחות לניסיון עצמאי, גם אם נפתרו בעבר. אין תרגיל פתוח.
 
 [מפת כלל החברות](../SQL-COMPANY-MAP.md) · [פרוטוקול](README.md) · [חוברת שאלות וסכמה](easy/QUESTIONS.md) · [הקמת BigQuery](easy/README.md)
 
@@ -13,8 +13,8 @@
 | מיקום ברצף | מזהה קבוע | חברה | תרגיל | דירוג מקור | זמינות נתונים | סטטוס |
 |---:|---|---|---|---|---|---|
 | 01 | [E10](easy/QUESTIONS.md#e10) | [Tesla/1](../SQL-COMPANY-MAP.md#co-tesla) | Unfinished Parts | Easy | דוגמה | נפתר עצמאית |
-| 02 | [E07](easy/QUESTIONS.md#e07) | [monday.com/1](../SQL-COMPANY-MAP.md#co-monday-com) | איתור פרטי לקוח | — | דוגמה | טרם התחיל |
-| 03 | [E05](easy/QUESTIONS.md#e05) | [Microsoft/1](../SQL-COMPANY-MAP.md#co-microsoft) | לקוחות לניתוח מכירות | — | דוגמה | טרם התחיל |
+| 02 | [E07](easy/QUESTIONS.md#e07) | [monday.com/1](../SQL-COMPANY-MAP.md#co-monday-com) | איתור פרטי לקוח | — | דוגמה | נפתר לאחר רמז |
+| 03 | [E05](easy/QUESTIONS.md#e05) | [Microsoft/1](../SQL-COMPANY-MAP.md#co-microsoft) | לקוחות לניתוח מכירות | — | דוגמה | פתרון מודרך |
 | 04 | [E01](easy/QUESTIONS.md#e01) | [Booking.com/1](../SQL-COMPANY-MAP.md#co-booking-com) | חיפוש ברשומות לקוחות | — | דוגמה | טרם התחיל |
 | 05 | [E08](easy/QUESTIONS.md#e08) | [Payoneer/1](../SQL-COMPANY-MAP.md#co-payoneer) | לקוחות לפי דומיין | — | דוגמה | טרם התחיל |
 | 06 | [E03](easy/QUESTIONS.md#e03) | [Google/1](../SQL-COMPANY-MAP.md#co-google) | איתור מודעות | — | דוגמה | טרם התחיל |
