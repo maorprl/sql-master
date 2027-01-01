@@ -4,7 +4,7 @@
 
 **נקודת המשך** · תרגיל 11, השאלה ה־29 ברצף הכולל. אין תרגיל פתוח.
 
-**בקרת תוכן** · הביקורת התקופתית הושלמה עד תרגיל 05. ביקורת ממוקדת של רשימות המיומנויות ומפתח המיומנויות הושלמה עד תרגיל 08. הבדיקה התקופתית הבאה לאחר תרגיל 10.
+**בקרת תוכן** · הושלמה ביקורת תקופתית לתרגילים 01–10. הבדיקה הבאה לאחר תרגיל 15.
 
 ## מפתח נושאי
 
@@ -46,7 +46,7 @@
 | נושא | תרגילים |
 |---|---|
 | חישובים אריתמטיים ופונקציות מתמטיות | [01](#ex-01) · [02](#ex-02) · [03](#ex-03) · [07](#ex-07) · [10](#ex-10) |
-| סינון שורות | [02](#ex-02) · [08](#ex-08) |
+| סינון שורות | [02](#ex-02) · [07](#ex-07) · [08](#ex-08) |
 | אגרגציות | [02](#ex-02) · [03](#ex-03) · [04](#ex-04) · [07](#ex-07) · [08](#ex-08) · [10](#ex-10) |
 | אגרגציות מותנות | [07](#ex-07) · [10](#ex-10) |
 | חיבור טבלאות | [07](#ex-07) · [09](#ex-09) · [10](#ex-10) |
@@ -292,7 +292,7 @@ DataLemur · User's Third Transaction · Medium · תרגיל יסוד
 
 - **פונקציות חלון** — מספור עסקאות (`ROW_NUMBER`), חלוקה לפי משתמש (`PARTITION BY`) ומיון כרונולוגי בתוך החלון (`ORDER BY`).
 - **טבלאות ביניים** — שמירת המספר הסידורי לכל עסקה לצורך סינון בשלב הבא (`CTE`).
-- **סינון לפי תוצאת פונקציית חלון** — בחירת העסקה השלישית בשאילתה החיצונית (`WHERE rn = 3`).
+- **סינון לפי תוצאת פונקציית חלון** — בחירת העסקה השלישית בשאילתה החיצונית (`WHERE rn = 3`). חלופה ב־BigQuery היא `QUALIFY`.
 
 ### השאלה המקורית
 
@@ -344,7 +344,7 @@ ORDER BY בתוך OVER קובע את המספור; ORDER BY בסוף SELECT קו
 
 בניגוד לתרגיל 04, ה-CTE אינו משמש לאגרגציה על אגרגציה אלא לסינון לפי תוצאת פונקציית חלון.
 
-[צ׳יט שיט — ROW_NUMBER](SQL-CHEATSHEET.md#row-number)
+[צ׳יט שיט — ROW_NUMBER](SQL-CHEATSHEET.md#row-number) · [השוואת פונקציות דירוג](SQL-CHEATSHEET.md#ranking-functions)
 
 ### פתרון SQL
 
@@ -462,6 +462,7 @@ LIMIT 1 OFFSET 1;
 **מיומנויות לפי נושא**
 
 - **חיבור טבלאות** — הצמדת קבוצת גיל לפעילות לפי מזהה משתמש (`JOIN`).
+- **סינון שורות** — הכללת פעילויות שליחה ופתיחה בלבד (`WHERE a.activity_type IN ('send', 'open')`).
 - **אגרגציות** — קיבוץ לפי קבוצת גיל (`GROUP BY`).
 - **אגרגציות מותנות** — סכימת זמן בנפרד לפי סוג פעילות (`SUM(CASE WHEN ... THEN ... ELSE 0 END)`).
 - **חישובים יחסיים** — חלוקת כל מדד בסכום שני המדדים והמרה לאחוזים תוך מניעת חלוקה באפס (`100.0 * send_time / NULLIF(send_time + open_time, 0)`, ובאופן מקביל עבור `open_time`).
@@ -487,7 +488,32 @@ Effective April 15th, 2023, the solution has been updated and optimised.
 
 Schema: activities (activity_id integer, user_id integer, activity_type string ('send', 'open', 'chat'), time_spent float, activity_date datetime).
 
-The query also uses age_breakdown (user_id, age_bucket). Only these column names were supplied in the exercise discussion; the full second schema and original example input/output were not supplied.
+Schema: age_breakdown (user_id integer, age_bucket string).
+
+activities example input (DataLemur):
+
+| activity_id  | user_id  | activity_type  | time_spent  | activity_date |
+| --- | --- | --- | --- | --- |
+| 7274  | 123  | open  | 4.50  | 06/22/2022 12:00:00 |
+| 2425  | 123  | send  | 3.50  | 06/22/2022 12:00:00 |
+| 1413  | 456  | send  | 5.67  | 06/23/2022 12:00:00 |
+| 1414  | 789  | chat  | 11.00  | 06/25/2022 12:00:00 |
+| 2536  | 456  | open  | 3.00  | 06/25/2022 12:00:00 |
+
+age_breakdown example input:
+
+| user_id  | age_bucket |
+| --- | --- |
+| 123  | 31-35 |
+| 456  | 26-30 |
+| 789  | 21-25 |
+
+Example output:
+
+| age_bucket  | send_perc  | open_perc |
+| --- | --- | --- |
+| 26-30  | 65.40  | 34.60 |
+| 31-35  | 43.75  | 56.25 |
 
 ### ניתוח הפתרון
 
@@ -519,11 +545,11 @@ The query also uses age_breakdown (user_id, age_bucket). Only these column names
 
 המכנה הוא 100 ולא 150, משום ש־chat אינו חלק מהמדד. אחוז השליחה הוא 30% ואחוז הפתיחה 70%. בפתרון הישיר אין חובה ליצור את טבלת הביניים בפועל; היא ממחישה את שני המדדים שעליהם מבוסס החישוב.
 
-**מלכודות:** יש לסגור כל SUM אחרי END, להקיף את המכנה כולו בסוגריים, ולוודא שהוא כולל את שני סוגי הפעילות פעם אחת כל אחד. יש להכפיל ב־100.0 לפני החלוקה כדי להימנע מחלוקת שלמים. NULLIF מונע חלוקה באפס. המרת טיפוס לפני ROUND עשויה להידרש ב־PostgreSQL עבור double precision, אך אינה נדרשת בפתרון שעבד בתרגיל זה; התחביר הכללי מופיע בצ׳יט שיט.
+**מלכודות:** יש לסגור כל SUM אחרי END, להקיף את המכנה כולו בסוגריים, ולוודא שהוא כולל את שני סוגי הפעילות פעם אחת כל אחד. יש להכפיל ב־100.0 לפני החלוקה כדי להימנע מחלוקת שלמים. NULLIF מונע חלוקה באפס. שתי השאילתות מניחות תוצאה מסוג `numeric` ב־PostgreSQL. אם `time_spent` מוגדר בפועל כ־`double precision`, יש להמיר את היחס ל־`numeric` לפני העיגול לשתי ספרות, כמפורט בצ׳יט שיט.
 
 **בחירת דרך המימוש:** החישוב הישיר כולל שישה ביטויי אגרגציה מותנית, אך רק שני מדדים שונים. זהו תרגיל חשוב להבנת אגרגציות מותנות ויחס ביניהן. CTE מאפשר להגדיר את שני המדדים פעם אחת ולחשב את האחוזים בשאילתה החיצונית. אין כאן אגרגציה על אגרגציה: רמת הפירוט נשארת שורה לכל קבוצת גיל, והחישוב החיצוני הוא אריתמטי בלבד. ה־CTE אינו הכרחי ואינו מבטיח שיפור ביצועים.
 
-[צ׳יט שיט — מניעת חלוקה באפס](SQL-CHEATSHEET.md#safe-division) · [עיגול והמרת טיפוס](SQL-CHEATSHEET.md#round)
+[צ׳יט שיט — מניעת חלוקה באפס](SQL-CHEATSHEET.md#safe-division) · [עיגול והמרת טיפוס](SQL-CHEATSHEET.md#round) · [אגרגציות מותנות](SQL-CHEATSHEET.md#conditional-distinct-count)
 
 ### פתרון SQL — חישוב ישיר (PostgreSQL)
 
@@ -552,6 +578,7 @@ SELECT
         ), 2) AS open_perc
 FROM activities a
 JOIN age_breakdown ab ON a.user_id = ab.user_id
+WHERE a.activity_type IN ('send', 'open')
 GROUP BY ab.age_bucket;
 ```
 
@@ -567,6 +594,7 @@ WITH age_activity_totals AS (
                  THEN a.time_spent ELSE 0 END) AS open_time
     FROM activities a
     JOIN age_breakdown ab ON a.user_id = ab.user_id
+    WHERE a.activity_type IN ('send', 'open')
     GROUP BY ab.age_bucket
 )
 SELECT
@@ -578,7 +606,7 @@ SELECT
 FROM age_activity_totals;
 ```
 
-בשני הפתרונות קבוצת גיל עם פעילות chat בלבד תישאר בתוצאה עם אחוזים NULL. אם נדרש להחריג קבוצות ללא פעילות רלוונטית, יש לסנן את סוגי הפעילות לפני הקיבוץ. ב־BigQuery אפשר להשתמש גם ב־SAFE_DIVIDE למניעת חלוקה באפס.
+בדוגמה, לקבוצת 21–25 יש רק פעילות `chat`. הסינון לפני הקיבוץ מוציא אותה מהפלט. `CASE` מפריד בין שני הסכומים בתוך הקבוצות שנותרו. `NULLIF` עדיין נחוץ אם זמני השליחה והפתיחה מסתכמים באפס. ב־BigQuery אפשר להשתמש גם ב־`SAFE_DIVIDE`.
 
 ### שיוך למאגר הקיים
 
@@ -598,7 +626,7 @@ FROM age_activity_totals;
 - **אגרגציות** — סכימת הוצאות לכל מוצר בכל קטגוריה (`SUM`, `GROUP BY`).
 - **פונקציות חלון** — דירוג המדד המחושב בנפרד בכל קטגוריה (`DENSE_RANK`, `PARTITION BY`, `ORDER BY ... DESC`).
 - **טבלאות ביניים** — הפרדת חישוב המדד מהדירוג באמצעות שתי טבלאות ביניים תלויות (`WITH product_totals AS (...), ranked_products AS (...)`).
-- **סינון לפי תוצאת פונקציית חלון** — בחירת שני הדירוגים הראשונים (`WHERE product_rank <= 2`).
+- **סינון לפי תוצאת פונקציית חלון** — בחירת שני הדירוגים הראשונים (`WHERE product_rank <= 2`). חלופה ב־BigQuery היא `QUALIFY`.
 
 ### השאלה המקורית
 
@@ -614,7 +642,25 @@ Assume you're given a table containing data on Amazon customers and their spendi
 | spend | decimal |
 | transaction_date | timestamp |
 
-Table: product_spend. Original example input/output was not supplied.
+product_spend example input (DataLemur):
+
+| category  | product  | user_id  | spend  | transaction_date |
+| --- | --- | --- | --- | --- |
+| appliance  | refrigerator  | 165  | 246.00  | 12/26/2021 12:00:00 |
+| appliance  | refrigerator  | 123  | 299.99  | 03/02/2022 12:00:00 |
+| appliance  | washing machine  | 123  | 219.80  | 03/02/2022 12:00:00 |
+| electronics  | vacuum  | 178  | 152.00  | 04/05/2022 12:00:00 |
+| electronics  | wireless headset  | 156  | 249.90  | 07/08/2022 12:00:00 |
+| electronics  | vacuum  | 145  | 189.00  | 07/15/2022 12:00:00 |
+
+Example output:
+
+| category  | product  | total_spend |
+| --- | --- | --- |
+| appliance  | refrigerator  | 299.99 |
+| appliance  | washing machine  | 219.80 |
+| electronics  | vacuum  | 341.00 |
+| electronics  | wireless headset  | 249.90 |
 
 ### ניתוח הפתרון
 
@@ -722,14 +768,12 @@ FROM ranked_products
 WHERE product_rank <= 2;
 ```
 
-DENSE_RANK מחזיר את שני ערכי הדירוג הראשונים, ולכן בשוויון עשויים להופיע יותר משני מוצרים. אם הדרישה היא בדיוק שני מוצרים לכל קטגוריה (ככל שיש מספיק מוצרים), משתמשים ב־ROW_NUMBER עם שובר שוויון מוגדר, למשל product אם הוא ייחודי בתוך הקטגוריה. השאלה שסופקה אינה מגדירה מדיניות שוויון. ניתן גם לשלב את האגרגציה והדירוג באותו CTE באמצעות ORDER BY SUM(spend) בתוך החלון; ההפרדה כאן נועדה להבהיר את שלבי החישוב.
 
 [צ׳יט שיט — פונקציות דירוג](SQL-CHEATSHEET.md#ranking-functions)
 
 ### שיוך למאגר הקיים
 
 אגרגציות (משפחה 1) ודירוג ובחירת רשומות בתוך קבוצות.
-
 
 
 <a id="ex-09"></a>
@@ -743,7 +787,7 @@ DENSE_RANK מחזיר את שני ערכי הדירוג הראשונים, ולכ
 - **פונקציות חלון** — דירוג משכורות ללא דילוגים בשוויון, בנפרד לכל מחלקה (`DENSE_RANK() OVER (PARTITION BY department_id ORDER BY salary DESC)`).
 - **טבלאות ביניים** — חישוב הדירוג ושמירת מזהה המחלקה לצורך סינון וחיבור בשלב הבא (`CTE`).
 - **חיבור טבלאות** — הצמדת שם המחלקה לאחר חישוב הדירוג (`INNER JOIN department AS d ON s.department_id = d.department_id`).
-- **סינון לפי תוצאת פונקציית חלון** — בחירת שלושת הדירוגים הראשונים (`WHERE s.ranking <= 3`).
+- **סינון לפי תוצאת פונקציית חלון** — בחירת שלושת הדירוגים הראשונים (`WHERE s.ranking <= 3`). חלופה ב־BigQuery היא `QUALIFY`.
 - **מיון והגבלת תוצאות** — מיון לפי מחלקה, משכורת ושם עובד (`ORDER BY d.department_name ASC, s.salary DESC, s.name ASC`).
 
 ### השאלה
@@ -874,14 +918,14 @@ ORDER BY d.department_name ASC, s.salary DESC, s.name ASC;
 
 ## תרגיל 10 — חישוב יחס בין ספירות ייחודיות לאחר חיבור 1:N
 
-DataLemur · Signup Activation Rate · שאלת מפתח — שילוב
+[Signup Activation Rate](https://datalemur.com/questions/signup-confirmation-rate) · DataLemur · Medium · שאלת מפתח — שילוב
 
 **מיומנויות לפי נושא**
 
 - **חיבור טבלאות** — שימור כלל הנרשמים בחיבור 1:N (`LEFT JOIN texts t ON e.email_id = t.email_id`).
 - **אגרגציות** — ספירת משתמשים ייחודיים לאחר חיבור (`COUNT(DISTINCT e.user_id)`).
 - **אגרגציות מותנות** — ספירת משתמשים ייחודיים שאישרו הרשמה (`COUNT(DISTINCT CASE WHEN t.signup_action = 'Confirmed' THEN e.user_id END)`).
-- **חישובים יחסיים** — חלוקת ספירת המאשרים בספירת הנרשמים, ללא חלוקת שלמים (`1.0 * numerator / denominator`).
+- **חישובים יחסיים** — חלוקת ספירת המאשרים בספירת הנרשמים, תוך מניעת חלוקת שלמים וחלוקה באפס (`1.0 * numerator / NULLIF(denominator, 0)`).
 - **חישובים אריתמטיים ופונקציות מתמטיות** — עיגול היחס (`ROUND(expression, 2)`).
 
 ### השאלה המקורית
@@ -910,21 +954,48 @@ emails example input:
 
 texts schema: text_id integer, email_id integer, signup_action varchar.
 
-Expected output:
+emails schema: email_id integer, user_id integer, signup_date datetime.
+
+texts example input (DataLemur):
+
+| text_id | email_id | signup_action |
+|---:|---:|---|
+| 6878 | 125 | Confirmed |
+| 6920 | 236 | Not Confirmed |
+| 6994 | 236 | Confirmed |
+
+Example output (DataLemur):
+
+| confirm_rate |
+|---:|
+| 0.67 |
+
+Expected output (separate test case):
 
 | activation_rate |
 |---:|
 | 0.33 |
 
-סוגי העמודות ב־emails ודוגמת הקלט של texts לא נמסרו.
+הפלט `0.33` שייך לבדיקה נפרדת שנתוני הקלט המלאים שלה אינם זמינים. השאילתה משתמשת בשם העמודה `activation_rate` לפי פלט הבדיקה.
 
 ### ניתוח הפתרון
 
-**זיהוי המדד:** המילה Rate מציינת יחס. לפני בחירת פונקציה יש להגדיר את המונה והמכנה: מספר המשתמשים שהפעילו חשבון חלקי מספר המשתמשים שנרשמו. שניהם סופרים משתמשים, לא הודעות או תאריכים. הפלט המבוקש הוא מדד אחד לכל האוכלוסייה, ללא GROUP BY.
+**1. מי נמצא במכנה?** מתחילים מכל המשתמשים הייחודיים ב־`emails`. כל משתמש תורם פעם אחת למכנה, גם אם לא קיבל הודעה. הפלט הוא יחס אחד לכל האוכלוסייה ולכן אין צורך ב־`GROUP BY`.
 
-**בניית האוכלוסייה:** emails היא אוכלוסיית הבסיס. LEFT JOIN שומר גם נרשמים ללא הודעות; הודעות ללא הרשמה מתאימה אינן נכללות. בהנחה ש־email_id ייחודי ב־emails, החיבור הוא 1:N. היעדר התאמות אינו קובע קרדינליות.
+**2. מה משתכפל בחיבור?** בהנחה ש־`email_id` ייחודי ב־`emails`, לכל הרשמה יכולות להיות כמה הודעות ב־`texts`. זהו קשר 1:N. היעדר התאמות אינו קובע את סוג הקשר. `LEFT JOIN` משמר את כל ההרשמות ומתעלם מהודעות ללא הרשמה מתאימה. כך נראית דוגמת המקור אחרי החיבור.
 
-**המחשה עצמאית (לא דוגמת המקור):** לאחר חיבור של שלושה נרשמים A, B, C עם הודעות:
+| email_id | user_id | text_id | signup_action |
+|---:|---:|---:|---|
+| 125 | 7771 | 6878 | Confirmed |
+| 236 | 6950 | 6920 | Not Confirmed |
+| 236 | 6950 | 6994 | Confirmed |
+| 433 | 1052 | NULL | NULL |
+
+שתי ההודעות של הרשמה 236 משכפלות את שורת ההרשמה מצד ה־1 בתוצאת החיבור (Fan-out). ספירת השורות הייתה נותנת מכנה 4 ויחס שגוי של `2/4`. ספירת משתמשים ייחודיים נותנת `2/3`, כלומר `0.67`. `DISTINCT` בתוך הספירה מגן על המדד ומשאיר את ארבע שורות החיבור כפי שהן.
+
+**3. מה סופרים במונה?** משתמש שהפעיל את החשבון לפחות פעם אחת. `COUNT(CASE WHEN ... THEN 1 END)` סופר שורות מתאימות. `SUM(CASE WHEN ... THEN 1 ELSE 0 END)` סוכם דגלים ומשיג אותה ספירה בקלט שאינו ריק. כאן צריך לזהות משתמשים שונים, ולכן מחזירים את `e.user_id` מתוך `CASE` וסופרים אותו עם `DISTINCT`. בתרגיל [07](#ex-07) השאלה היא כמה זמן הצטבר, ולכן שם סוכמים את `time_spent` עצמו.
+
+**בדיקת קצה להמחשה בלבד** — נניח שהמערכת שמרה שני אישורים לאותו משתמש.
 
 | user_id | signup_action |
 |---|---|
@@ -936,7 +1007,7 @@ Expected output:
 
 יש חמש שורות, אך שלושה משתמשים ורק משתמש מאושר אחד. COUNT(user_id) מחזיר 5; COUNT(CASE WHEN signup_action = 'Confirmed' THEN 1 END) מחזיר 2. היחס הנכון הוא 1/3. גם אם בפועל יש לכל משתמש לכל היותר אישור אחד, אין צורך להסתמך על כך.
 
-**מניעת Fan-out בשני המדדים:** במכנה COUNT(DISTINCT e.user_id) מחזיר 3. במונה CASE מחזיר A רק בשורות שאושרו ו־NULL בכל היתר. COUNT מתעלם מ־NULL ו־DISTINCT מאחד את שני מופעי A, ולכן מתקבל 1. שימוש ב־THEN 1 בתוך COUNT DISTINCT היה סופר לכל היותר ערך אחד לכל האוכלוסייה, ולא משתמשים שונים.
+**יישום הספירה הייחודית:** במכנה COUNT(DISTINCT e.user_id) מחזיר 3. במונה CASE מחזיר A רק בשורות שאושרו ו־NULL בכל היתר. COUNT מתעלם מ־NULL ו־DISTINCT מאחד את שני מופעי A, ולכן מתקבל 1. שימוש ב־THEN 1 בתוך COUNT DISTINCT היה סופר לכל היותר ערך אחד לכל האוכלוסייה, ולא משתמשים שונים.
 
 | מדד | מקור הישות הנספרת | מקור התנאי |
 |---|---|---|
@@ -945,11 +1016,11 @@ Expected output:
 
 הטבלה שממנה מגיע התנאי אינה בהכרח הטבלה שממנה מגיעה הישות הנספרת. אין להעביר את תנאי Confirmed ל־WHERE, משום שהוא יסיר נרשמים שלא אישרו ויפגע במכנה.
 
-**חישוב היחס:** הכפלה ב־1.0 לפני החלוקה מונעת חלוקת שלמים ב־PostgreSQL. אף שהניסוח אומר percentage, הפלט לדוגמה הוא 0.33 ולא 33.00; לכן לא מכפילים ב־100. אם אוכלוסיית הבסיס ריקה אפשר להגן על המכנה באמצעות NULLIF(denominator, 0).
+**חישוב היחס** — כפל ב־`1.0` לפני החלוקה מונע חלוקת שלמים ב־PostgreSQL. שתי הדוגמאות מציגות יחס בין 0 ל־1, לכן אין כפל ב־100. כשאין נרשמים, `NULLIF` הופך את המכנה ל־`NULL` והיחס אינו מוגדר.
 
 **חלופה רעיונית:** אפשר להכין מראש רשומה אחת לכל משתמש עם דגל הפעלה, ואז לחשב ממוצע של דגל 0/1. הפתרון הישיר מתאים כאן משום ששני המדדים הם ספירות ייחודיות; אין צורך ב־CTE רק בגלל חיבור 1:N. DISTINCT אינו פתרון כללי לכל מדד משוכפל, למשל סכומים כספיים.
 
-[צ׳יט שיט — ספירה ייחודית מותנית](SQL-CHEATSHEET.md#conditional-distinct-count)
+[צ׳יט שיט — ספירה ייחודית מותנית](SQL-CHEATSHEET.md#conditional-distinct-count) · [עיגול](SQL-CHEATSHEET.md#round) · [מניעת חלוקה באפס](SQL-CHEATSHEET.md#safe-division)
 
 ### פתרון SQL
 
@@ -959,7 +1030,7 @@ SELECT
         1.0 * COUNT(DISTINCT CASE
             WHEN t.signup_action = 'Confirmed' THEN e.user_id
         END)
-        / COUNT(DISTINCT e.user_id),
+        / NULLIF(COUNT(DISTINCT e.user_id), 0),
         2
     ) AS activation_rate
 FROM emails e
