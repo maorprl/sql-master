@@ -2,7 +2,7 @@
 
 [פרוטוקול התיעוד](README.md) · [צ׳יט שיט](SQL-CHEATSHEET.md) · [מפתח המשפחות](../README.md)
 
-**נקודת המשך** · תרגיל 07, השאלה ה־25 ברצף הכולל. אין תרגיל פתוח.
+**נקודת המשך** · תרגיל 08, השאלה ה־26 ברצף הכולל. אין תרגיל פתוח.
 
 **בקרת תוכן** · הושלמה עד תרגיל 05. הבדיקה הבאה לאחר תרגיל 10.
 
@@ -16,18 +16,22 @@
 | אגרגציה על אגרגציה | [04 — Patient Support Analysis (Part 1)](#ex-04) |
 | מספור רשומות בתוך קבוצה וסינון לפי המספר הסידורי | [05 — User's Third Transaction](#ex-05) |
 | דירוג ערכים עם כפילויות וללא דילוגים | [06 — Second Highest Salary](#ex-06) |
+| חישוב יחס בין אגרגציות מותנות | [07 — Sending vs. Opening Snaps](#ex-07) |
 
 ## מפתח מיומנויות
 
 | נושא | תרגילים |
 |---|---|
-| חישובים אריתמטיים ופונקציות מתמטיות | [01](#ex-01) · [02](#ex-02) · [03](#ex-03) |
+| חישובים אריתמטיים ופונקציות מתמטיות | [01](#ex-01) · [02](#ex-02) · [03](#ex-03) · [07](#ex-07) |
 | סינון שורות | [02](#ex-02) |
-| אגרגציות | [02](#ex-02) · [03](#ex-03) · [04](#ex-04) |
+| אגרגציות | [02](#ex-02) · [03](#ex-03) · [04](#ex-04) · [07](#ex-07) |
+| אגרגציות מותנות | [07](#ex-07) |
+| חיבור טבלאות | [07](#ex-07) |
+| חישובים יחסיים | [07](#ex-07) |
 | סינון קבוצות | [04](#ex-04) |
 | פונקציות טקסט | [03](#ex-03) |
 | פונקציות חלון | [05](#ex-05) · [06](#ex-06) |
-| טבלאות ביניים | [04](#ex-04) · [05](#ex-05) · [06](#ex-06) |
+| טבלאות ביניים | [04](#ex-04) · [05](#ex-05) · [06](#ex-06) · [07](#ex-07) |
 | סינון לפי תוצאת פונקציית חלון | [05](#ex-05) · [06](#ex-06) |
 | הסרת כפילויות | [06](#ex-06) |
 | מיון והגבלת תוצאות | [01](#ex-01) · [02](#ex-02) · [03](#ex-03) · [06](#ex-06) |
@@ -423,3 +427,116 @@ LIMIT 1 OFFSET 1;
 ### שיוך למאגר הקיים
 
 משפחה 6 — דירוג ובחירת רשומות מכלל האוכלוסייה.
+
+
+<a id="ex-07"></a>
+
+## תרגיל 07 — חישוב יחס בין אגרגציות מותנות
+
+[Sending vs. Opening Snaps](https://datalemur.com/questions/time-spent-snaps) · DataLemur · קושי לא אומת
+
+**מיומנויות לפי נושא**
+
+- **חיבור טבלאות** — הצמדת קבוצת גיל לפעילות לפי מזהה משתמש (`JOIN`).
+- **אגרגציות** — קיבוץ לפי קבוצת גיל (`GROUP BY`).
+- **אגרגציות מותנות** — סכימת זמן בנפרד לפי סוג פעילות (`SUM(CASE WHEN ... THEN ... ELSE 0 END)`).
+- **חישובים יחסיים** — חלוקת כל מדד בסכום שני המדדים והמרה לאחוזים (`/ (send_time + open_time) * 100.0`).
+- **חישובים אריתמטיים ופונקציות מתמטיות** — חיבור, חילוק, כפל ועיגול (`ROUND`).
+- **טבלאות ביניים** — בפתרון החלופי, חישוב שני הסכומים פעם אחת ב־`CTE` ושימוש חוזר בהם.
+
+### השאלה המקורית
+
+This is the same question as problem #25 in the SQL Chapter of Ace the Data Science Interview!
+
+Assume you're given tables with information on Snapchat users, including their ages and time spent sending and opening snaps.
+
+Write a query to obtain a breakdown of the time spent sending vs. opening snaps as a percentage of total time spent on these activities grouped by age group. Round the percentage to 2 decimal places in the output.
+
+Notes:
+
+- Calculate the following percentages:
+  - time spent sending / (Time spent sending + Time spent opening)
+  - Time spent opening / (Time spent sending + Time spent opening)
+- To avoid integer division in percentages, multiply by 100.0 and not 100.
+
+Effective April 15th, 2023, the solution has been updated and optimised.
+
+Schema: activities (activity_id integer, user_id integer, activity_type string ('send', 'open', 'chat'), time_spent float, activity_date datetime).
+
+The query also uses age_breakdown (user_id, age_bucket). Only these column names were supplied in the exercise discussion; the full second schema and original example input/output were not supplied.
+
+### ניתוח הפתרון
+
+**איך מזהים את הדפוס?** הביטוי "grouped by age group" קובע את רמת הפירוט: שורה לכל קבוצת גיל. הביטוי "time spent sending vs. opening" דורש שני סכומים מאותה עמודה לפי תנאים שונים. הביטוי "as a percentage of total time spent on these activities" דורש יחס בין המדדים, כאשר המכנה כולל רק שליחה ופתיחה, ולא chat.
+
+תחילה מחברים את הפעילויות לקבוצות הגיל. בהנחה של שורה אחת לכל משתמש בטבלת הגיל, החיבור שומר על רמת הפירוט של הפעילויות. לאחר מכן מחשבים שני סכומים מותנים לכל קבוצת גיל.
+
+| מדד | חישוב |
+|---|---|
+| send_time | SUM של time_spent רק עבור send |
+| open_time | SUM של time_spent רק עבור open |
+| send_perc | 100.0 * send_time / (send_time + open_time) |
+| open_perc | 100.0 * open_time / (send_time + open_time) |
+
+**מלכודות:** יש לסגור כל SUM אחרי END, להקיף את המכנה כולו בסוגריים, ולוודא שהוא כולל את שני סוגי הפעילות פעם אחת כל אחד. יש להכפיל ב־100.0 לפני החלוקה כדי להימנע מחלוקת שלמים. NULLIF מונע חלוקה באפס. ב־PostgreSQL, כאשר החישוב הוא מסוג float, יש להמיר ל־numeric לפני ROUND עם שני ארגומנטים.
+
+**בחירת דרך המימוש:** החישוב הישיר כולל שישה ביטויי אגרגציה מותנית, אך רק שני מדדים שונים. זהו תרגיל חשוב להבנת אגרגציות מותנות ויחס ביניהן. CTE מאפשר להגדיר את שני המדדים פעם אחת ולחשב את האחוזים בשאילתה החיצונית. אין כאן אגרגציה על אגרגציה: רמת הפירוט נשארת שורה לכל קבוצת גיל, והחישוב החיצוני הוא אריתמטי בלבד. ה־CTE אינו הכרחי ואינו מבטיח שיפור ביצועים.
+
+### פתרון SQL — חישוב ישיר (PostgreSQL)
+
+```sql
+SELECT
+    ab.age_bucket,
+    ROUND(CAST(
+        100.0 * SUM(CASE WHEN a.activity_type = 'send'
+                         THEN a.time_spent ELSE 0 END)
+        / NULLIF(
+            SUM(CASE WHEN a.activity_type = 'send'
+                     THEN a.time_spent ELSE 0 END)
+            + SUM(CASE WHEN a.activity_type = 'open'
+                       THEN a.time_spent ELSE 0 END),
+            0
+        ) AS NUMERIC), 2) AS send_perc,
+    ROUND(CAST(
+        100.0 * SUM(CASE WHEN a.activity_type = 'open'
+                         THEN a.time_spent ELSE 0 END)
+        / NULLIF(
+            SUM(CASE WHEN a.activity_type = 'send'
+                     THEN a.time_spent ELSE 0 END)
+            + SUM(CASE WHEN a.activity_type = 'open'
+                       THEN a.time_spent ELSE 0 END),
+            0
+        ) AS NUMERIC), 2) AS open_perc
+FROM activities a
+JOIN age_breakdown ab ON a.user_id = ab.user_id
+GROUP BY ab.age_bucket;
+```
+
+### פתרון חלופי — CTE
+
+```sql
+WITH age_activity_totals AS (
+    SELECT
+        ab.age_bucket,
+        SUM(CASE WHEN a.activity_type = 'send'
+                 THEN a.time_spent ELSE 0 END) AS send_time,
+        SUM(CASE WHEN a.activity_type = 'open'
+                 THEN a.time_spent ELSE 0 END) AS open_time
+    FROM activities a
+    JOIN age_breakdown ab ON a.user_id = ab.user_id
+    GROUP BY ab.age_bucket
+)
+SELECT
+    age_bucket,
+    ROUND(CAST(100.0 * send_time
+        / NULLIF(send_time + open_time, 0) AS NUMERIC), 2) AS send_perc,
+    ROUND(CAST(100.0 * open_time
+        / NULLIF(send_time + open_time, 0) AS NUMERIC), 2) AS open_perc
+FROM age_activity_totals;
+```
+
+בשני הפתרונות קבוצת גיל עם פעילות chat בלבד תישאר בתוצאה עם אחוזים NULL. אם נדרש להחריג קבוצות ללא פעילות רלוונטית, יש לסנן את סוגי הפעילות לפני הקיבוץ. ב־BigQuery אפשר להשתמש גם ב־SAFE_DIVIDE למניעת חלוקה באפס.
+
+### שיוך למאגר הקיים
+
+אגרגציות מותנות (משפחה 1) וחישובים יחסיים.
