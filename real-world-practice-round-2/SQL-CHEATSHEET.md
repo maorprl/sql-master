@@ -8,11 +8,11 @@
 |---|---|---|
 | פונקציות מתמטיות | [ערך מוחלט (ABS)](#abs) | [02](SQL-PATTERNS.md#ex-02) |
 | פונקציות מתמטיות | [עיגול (ROUND)](#round) | [03](SQL-PATTERNS.md#ex-03) · [07](SQL-PATTERNS.md#ex-07) · [10](SQL-PATTERNS.md#ex-10) |
-| חישובים יחסיים | [מניעת חלוקה באפס (NULLIF, SAFE_DIVIDE)](#safe-division) | [07](SQL-PATTERNS.md#ex-07) |
+| חישובים יחסיים | [מניעת חלוקה באפס (NULLIF, SAFE_DIVIDE)](#safe-division) | [07](SQL-PATTERNS.md#ex-07) · [10](SQL-PATTERNS.md#ex-10) |
 | אגרגציות מותנות | [אגרגציות מותנות — COUNT, SUM, AVG, DISTINCT](#conditional-distinct-count) | [07](SQL-PATTERNS.md#ex-07) · [10](SQL-PATTERNS.md#ex-10) |
 | פונקציות טקסט | [שרשור (CONCAT)](#concat) | [03](SQL-PATTERNS.md#ex-03) |
 | פונקציות חלון | [מספור שורות (ROW_NUMBER)](#row-number) | [05](SQL-PATTERNS.md#ex-05) |
-| פונקציות חלון | [השוואת פונקציות דירוג (ROW_NUMBER, RANK, DENSE_RANK)](#ranking-functions) | [06](SQL-PATTERNS.md#ex-06) |
+| פונקציות חלון | [השוואת פונקציות דירוג (ROW_NUMBER, RANK, DENSE_RANK)](#ranking-functions) | [05](SQL-PATTERNS.md#ex-05) · [06](SQL-PATTERNS.md#ex-06) · [08](SQL-PATTERNS.md#ex-08) · [09](SQL-PATTERNS.md#ex-09) |
 
 <a id="abs"></a>
 
@@ -175,7 +175,7 @@ LIMIT 1 OFFSET 1;
 
 OFFSET 1 מדלג על הערך הראשון. אם קיימות משכורות NULL יש להחריג אותן לפני המיון או הדירוג.
 
-[תרגיל 05](SQL-PATTERNS.md#ex-05) · [תרגיל 06](SQL-PATTERNS.md#ex-06).
+[תרגיל 05](SQL-PATTERNS.md#ex-05) · [תרגיל 06](SQL-PATTERNS.md#ex-06) · [תרגיל 08](SQL-PATTERNS.md#ex-08) · [תרגיל 09](SQL-PATTERNS.md#ex-09).
 
 
 <a id="safe-division"></a>
@@ -204,7 +204,7 @@ SAFE_DIVIDE מחזיר NULL במקרה של שגיאת חלוקה, לרבות מ
 
 **שים לב:** יחס שאינו מוגדר אינו בהכרח אפס. משתמשים ב־COALESCE להחלפת NULL באפס רק אם זו הדרישה העסקית.
 
-[תרגיל 07](SQL-PATTERNS.md#ex-07).
+[תרגיל 07](SQL-PATTERNS.md#ex-07) · [תרגיל 10](SQL-PATTERNS.md#ex-10).
 
 
 <a id="conditional-distinct-count"></a>
