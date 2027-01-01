@@ -1,6 +1,6 @@
 # חוברת התרגול והדפוסים · תרגול לפי חברה
 
-[פרוטוקול](README.md) · [תור התרגול](EASY-QUEUE.md)
+[צ׳יט שיט](SQL-CHEATSHEET.md) · [פרוטוקול](README.md) · [תור התרגול](EASY-QUEUE.md)
 
 ## מפתח נושאי
 
@@ -63,6 +63,8 @@ SELECT *
 FROM `sql-interview-518218.practice_v2_monday_com.customers`
 WHERE LOWER(company_name) LIKE '%tech%';
 ```
+
+[צ׳יט שיט — חיפוש מחרוזת ללא תלות בגודל האותיות](SQL-CHEATSHEET.md#case-insensitive-search)
 
 ### שיוך למאגר הקיים
 
