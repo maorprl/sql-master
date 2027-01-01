@@ -10,6 +10,7 @@
 | פונקציות מתמטיות | [עיגול (ROUND)](#round) | [03](SQL-PATTERNS.md#ex-03) |
 | פונקציות טקסט | [שרשור (CONCAT)](#concat) | [03](SQL-PATTERNS.md#ex-03) |
 | פונקציות חלון | [מספור שורות (ROW_NUMBER)](#row-number) | [05](SQL-PATTERNS.md#ex-05) |
+| פונקציות חלון | [השוואת פונקציות דירוג (ROW_NUMBER, RANK, DENSE_RANK)](#ranking-functions) | [06](SQL-PATTERNS.md#ex-06) |
 
 <a id="abs"></a>
 
@@ -112,3 +113,48 @@ ROW_NUMBER() OVER (
 סינון לפי rn ב-PostgreSQL נעשה בשאילתה חיצונית; ב-BigQuery ניתן להשתמש גם ב-QUALIFY. כאשר ערכי המיון זהים, יש להוסיף שובר שוויון אם נדרש סדר חד-משמעי.
 
 [תרגיל 05](SQL-PATTERNS.md#ex-05).
+
+
+<a id="ranking-functions"></a>
+
+## פונקציות חלון — השוואת פונקציות דירוג (ROW_NUMBER, RANK, DENSE_RANK)
+
+**תחביר משותף ל־PostgreSQL ול־BigQuery:**
+
+```sql
+ROW_NUMBER() OVER (ORDER BY salary DESC)
+RANK() OVER (ORDER BY salary DESC)
+DENSE_RANK() OVER (ORDER BY salary DESC)
+```
+
+לדירוג נפרד בכל קבוצה מוסיפים PARTITION BY לפני ORDER BY:
+
+```sql
+DENSE_RANK() OVER (
+    PARTITION BY department_id
+    ORDER BY salary DESC
+)
+```
+
+| פונקציה | שימוש | דירוג עבור 5000, 5000, 4000, 3000 |
+|---|---|---|
+| ROW_NUMBER | מספר סידורי לכל רשומה | 1, 2, 3, 4 |
+| RANK | דירוג עם שוויון ודילוגים | 1, 1, 3, 4 |
+| DENSE_RANK | דירוג ערכים ללא דילוגים | 1, 1, 2, 3 |
+
+ב־PostgreSQL ניתן להשמיט ORDER BY גם ב־RANK וב־DENSE_RANK, ואז כל השורות בקבוצה מקבלות 1. ב־BigQuery שתי הפונקציות מחייבות ORDER BY. ללא PARTITION BY כל השורות בחלון אחד. מיון בתוך OVER אינו מבטיח סדר הצגה סופי.
+
+לסינון לפי דירוג ב־PostgreSQL משתמשים ב־CTE או בשאילתת משנה; ב־BigQuery אפשר גם QUALIFY. דירוג זהה אינו הסרת כפילויות; לצורך החזרת ערך יחיד אפשר להשתמש ב־SELECT DISTINCT.
+
+**חלופה לבחירת הערך ה־N הייחודי בלבד (שני הניבים):**
+
+```sql
+SELECT DISTINCT salary
+FROM employee
+ORDER BY salary DESC
+LIMIT 1 OFFSET 1;
+```
+
+OFFSET 1 מדלג על הערך הראשון. אם קיימות משכורות NULL יש להחריג אותן לפני המיון או הדירוג.
+
+[תרגיל 05](SQL-PATTERNS.md#ex-05) · [תרגיל 06](SQL-PATTERNS.md#ex-06).
