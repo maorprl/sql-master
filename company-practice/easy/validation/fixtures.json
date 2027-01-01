@@ -1,0 +1,4580 @@
+{
+  "0": {
+    "task": "Calculate the average duration in days of completed projects. Every supplied project has a start and end date. Use elapsed calendar days (end minus start), returning avg_duration_days.",
+    "tables": [
+      {
+        "name": "projects",
+        "cols": [
+          [
+            "project_id",
+            "i"
+          ],
+          [
+            "start_date",
+            "d"
+          ],
+          [
+            "end_date",
+            "d"
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            "2022-01-01",
+            "2022-01-11"
+          ],
+          [
+            2,
+            "2022-02-01",
+            "2022-02-21"
+          ],
+          [
+            3,
+            "2022-03-15",
+            "2022-03-15"
+          ],
+          [
+            4,
+            "2022-12-20",
+            "2023-01-09"
+          ]
+        ]
+      }
+    ],
+    "header": [
+      "avg_duration_days"
+    ],
+    "expected": [
+      [
+        12.5
+      ]
+    ],
+    "sql": "SELECT AVG(DATE_DIFF(end_date,start_date,DAY)) AS avg_duration_days FROM projects"
+  },
+  "1": {
+    "task": "Find the average project cost in each year. Return year and avg_cost.",
+    "tables": [
+      {
+        "name": "projects",
+        "cols": [
+          [
+            "project_id",
+            "i"
+          ],
+          [
+            "year",
+            "i"
+          ],
+          [
+            "project_name",
+            "s"
+          ],
+          [
+            "cost",
+            "n"
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            2021,
+            "Alpha",
+            100
+          ],
+          [
+            2,
+            2021,
+            "Beta",
+            300
+          ],
+          [
+            3,
+            2022,
+            "Alpha",
+            500
+          ],
+          [
+            4,
+            2022,
+            "Delta",
+            100
+          ],
+          [
+            5,
+            2023,
+            "Epsilon",
+            70
+          ]
+        ]
+      }
+    ],
+    "header": [
+      "year",
+      "avg_cost"
+    ],
+    "expected": [
+      [
+        2021,
+        200
+      ],
+      [
+        2022,
+        300
+      ],
+      [
+        2023,
+        70
+      ]
+    ],
+    "sql": "SELECT year,AVG(cost) AS avg_cost FROM projects GROUP BY year"
+  },
+  "2": {
+    "task": "Calculate the mean number of items per order from an aggregated frequency table. Return mean rounded to one decimal place.",
+    "tables": [
+      {
+        "name": "items_per_order",
+        "cols": [
+          [
+            "item_count",
+            "i"
+          ],
+          [
+            "order_occurrences",
+            "i"
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            8,
+            0
+          ]
+        ]
+      }
+    ],
+    "header": [
+      "mean"
+    ],
+    "expected": [
+      [
+        2.4
+      ]
+    ],
+    "sql": "SELECT ROUND(SUM(item_count*order_occurrences)*1.0/SUM(order_occurrences),1) AS mean FROM items_per_order"
+  },
+  "3": {
+    "task": "For each product and numeric month, find average star rating, rounded to two decimal places. Return mth, product and avg_stars, sorted by month then product.",
+    "tables": [
+      {
+        "name": "reviews",
+        "cols": [
+          [
+            "review_id",
+            "i"
+          ],
+          [
+            "user_id",
+            "i"
+          ],
+          [
+            "submit_date",
+            "ts"
+          ],
+          [
+            "product_id",
+            "i"
+          ],
+          [
+            "stars",
+            "i"
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            10,
+            "2022-06-01 00:00:00",
+            100,
+            5
+          ],
+          [
+            2,
+            11,
+            "2022-06-20 00:00:00",
+            100,
+            3
+          ],
+          [
+            3,
+            10,
+            "2022-06-20 00:00:00",
+            200,
+            2
+          ],
+          [
+            4,
+            12,
+            "2022-07-01 00:00:00",
+            100,
+            1
+          ],
+          [
+            5,
+            11,
+            "2022-07-30 00:00:00",
+            100,
+            4
+          ]
+        ]
+      }
+    ],
+    "header": [
+      "mth",
+      "product",
+      "avg_stars"
+    ],
+    "expected": [
+      [
+        6,
+        100,
+        4
+      ],
+      [
+        6,
+        200,
+        2
+      ],
+      [
+        7,
+        100,
+        2.5
+      ]
+    ],
+    "sql": "SELECT EXTRACT(MONTH FROM submit_date) AS mth,product_id AS product,ROUND(AVG(stars),2) AS avg_stars FROM reviews GROUP BY mth,product ORDER BY mth,product"
+  },
+  "4": {
+    "task": "For every customer return their largest individual purchase amount. Sort by that amount descending. Public alternative wording; the original Premium data and exact output aliases are unavailable.",
+    "tables": [
+      {
+        "name": "transactions",
+        "cols": [
+          [
+            "transaction_id",
+            "i"
+          ],
+          [
+            "customer_id",
+            "i"
+          ],
+          [
+            "purchase_amount",
+            "n"
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            10,
+            100
+          ],
+          [
+            2,
+            10,
+            90
+          ],
+          [
+            3,
+            20,
+            120
+          ],
+          [
+            4,
+            20,
+            5
+          ],
+          [
+            5,
+            30,
+            80
+          ],
+          [
+            6,
+            40,
+            30
+          ]
+        ]
+      }
+    ],
+    "header": [
+      "customer_id",
+      "purchase_amount"
+    ],
+    "expected": [
+      [
+        20,
+        120
+      ],
+      [
+        10,
+        100
+      ],
+      [
+        30,
+        80
+      ],
+      [
+        40,
+        30
+      ]
+    ],
+    "sql": "SELECT customer_id,MAX(purchase_amount) AS purchase_amount FROM transactions GROUP BY customer_id ORDER BY purchase_amount DESC"
+  },
+  "5": {
+    "task": "Calculate the total trade-in payout per store using the listed payout value of each traded model. Return store_id and payout_total, ordered highest first.",
+    "tables": [
+      {
+        "name": "trade_in_transactions",
+        "cols": [
+          [
+            "transaction_id",
+            "i"
+          ],
+          [
+            "model_id",
+            "i"
+          ],
+          [
+            "store_id",
+            "i"
+          ],
+          [
+            "transaction_date",
+            "d"
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            10,
+            1,
+            "2022-01-01"
+          ],
+          [
+            2,
+            10,
+            1,
+            "2022-01-02"
+          ],
+          [
+            3,
+            20,
+            1,
+            "2022-01-02"
+          ],
+          [
+            4,
+            20,
+            2,
+            "2022-01-03"
+          ],
+          [
+            5,
+            30,
+            2,
+            "2022-01-03"
+          ]
+        ]
+      },
+      {
+        "name": "trade_in_models",
+        "cols": [
+          [
+            "model_id",
+            "i"
+          ],
+          [
+            "model_name",
+            "s"
+          ],
+          [
+            "payout_amount",
+            "i"
+          ]
+        ],
+        "rows": [
+          [
+            10,
+            "Model A",
+            200
+          ],
+          [
+            20,
+            "Model B",
+            300
+          ],
+          [
+            30,
+            "Model C",
+            100
+          ],
+          [
+            40,
+            "Model D",
+            400
+          ]
+        ]
+      }
+    ],
+    "header": [
+      "store_id",
+      "payout_total"
+    ],
+    "expected": [
+      [
+        1,
+        700
+      ],
+      [
+        2,
+        400
+      ]
+    ],
+    "sql": "SELECT t.store_id,SUM(m.payout_amount) AS payout_total FROM trade_in_transactions t JOIN trade_in_models m USING(model_id) GROUP BY t.store_id ORDER BY payout_total DESC"
+  },
+  "6": {
+    "task": "Calculate the average review score per hotel for each calendar month. Report month (first day), hotel_id and avg_rating. The fixture spans more than one year.",
+    "tables": [
+      {
+        "name": "hotel_reviews",
+        "cols": [
+          [
+            "hotel_id",
+            "i"
+          ],
+          [
+            "user_id",
+            "i"
+          ],
+          [
+            "submit_date",
+            "d"
+          ],
+          [
+            "stars",
+            "i"
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            10,
+            "2022-01-05",
+            5
+          ],
+          [
+            1,
+            11,
+            "2022-01-20",
+            3
+          ],
+          [
+            2,
+            10,
+            "2022-01-05",
+            2
+          ],
+          [
+            1,
+            12,
+            "2022-02-01",
+            1
+          ],
+          [
+            1,
+            13,
+            "2023-01-01",
+            4
+          ]
+        ]
+      }
+    ],
+    "header": [
+      "month",
+      "hotel_id",
+      "avg_rating"
+    ],
+    "expected": [
+      [
+        "2022-01-01",
+        1,
+        4
+      ],
+      [
+        "2022-01-01",
+        2,
+        2
+      ],
+      [
+        "2022-02-01",
+        1,
+        1
+      ],
+      [
+        "2023-01-01",
+        1,
+        4
+      ]
+    ],
+    "sql": "SELECT DATE_TRUNC(submit_date,MONTH) AS month,hotel_id,AVG(stars) AS avg_rating FROM hotel_reviews GROUP BY month,hotel_id ORDER BY month,hotel_id"
+  },
+  "7": {
+    "task": "Return all customer records whose user-agent indicates an iPhone. Match the text iphone without regard to case.",
+    "tables": [
+      {
+        "name": "customers",
+        "cols": [
+          [
+            "customer_id",
+            "i"
+          ],
+          [
+            "user_name",
+            "s"
+          ],
+          [
+            "user_email",
+            "s"
+          ],
+          [
+            "user_agent",
+            "s"
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            "Ada",
+            "ada@example.test",
+            "Mozilla iPhone"
+          ],
+          [
+            2,
+            "Ben",
+            "ben@example.test",
+            "Android"
+          ],
+          [
+            3,
+            "Cia",
+            "cia@example.test",
+            "IPHONE Safari"
+          ],
+          [
+            4,
+            "Dan",
+            "dan@example.test",
+            null
+          ],
+          [
+            5,
+            "Eli",
+            "eli@example.test",
+            "iPad"
+          ]
+        ]
+      }
+    ],
+    "header": [
+      "customer_id",
+      "user_name",
+      "user_email",
+      "user_agent"
+    ],
+    "expected": [
+      [
+        1,
+        "Ada",
+        "ada@example.test",
+        "Mozilla iPhone"
+      ],
+      [
+        3,
+        "Cia",
+        "cia@example.test",
+        "IPHONE Safari"
+      ]
+    ],
+    "sql": "SELECT * FROM customers WHERE LOWER(user_agent) LIKE '%iphone%'"
+  },
+  "8": {
+    "task": "Return the three drugs with the greatest profit (sales less cost of goods sold), showing drug and total_profit in descending profit order. Assume one row per drug and no equal profits.",
+    "tables": [
+      {
+        "name": "pharmacy_sales",
+        "cols": [
+          [
+            "product_id",
+            "i"
+          ],
+          [
+            "units_sold",
+            "i"
+          ],
+          [
+            "total_sales",
+            "n"
+          ],
+          [
+            "cogs",
+            "n"
+          ],
+          [
+            "manufacturer",
+            "s"
+          ],
+          [
+            "drug",
+            "s"
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            100,
+            3600000,
+            3000000,
+            "Aster",
+            "Alpha"
+          ],
+          [
+            2,
+            80,
+            550000,
+            900000,
+            "Aster",
+            "Beta"
+          ],
+          [
+            3,
+            30,
+            200000,
+            300000,
+            "Beryl",
+            "Gamma"
+          ],
+          [
+            4,
+            40,
+            4100000,
+            3510000,
+            "Cedar",
+            "Delta"
+          ],
+          [
+            5,
+            60,
+            1800000,
+            1920000,
+            "Beryl",
+            "Epsilon"
+          ],
+          [
+            6,
+            50,
+            3950000,
+            3850000,
+            "Dahlia",
+            "Zeta"
+          ],
+          [
+            7,
+            20,
+            200000,
+            150000,
+            "Cedar",
+            "Eta"
+          ],
+          [
+            8,
+            30,
+            3950000,
+            4000000,
+            "Elm",
+            "Theta"
+          ]
+        ]
+      }
+    ],
+    "header": [
+      "drug",
+      "total_profit"
+    ],
+    "expected": [
+      [
+        "Alpha",
+        600000
+      ],
+      [
+        "Delta",
+        590000
+      ],
+      [
+        "Zeta",
+        100000
+      ]
+    ],
+    "sql": "SELECT drug,total_sales-cogs AS total_profit FROM pharmacy_sales ORDER BY total_profit DESC LIMIT 3"
+  },
+  "9": {
+    "task": "For each manufacturer with loss-making drugs, return manufacturer, the number of loss-making drugs and their total loss as a positive amount. Sort by total_loss descending.",
+    "tables": [
+      {
+        "name": "pharmacy_sales",
+        "cols": [
+          [
+            "product_id",
+            "i"
+          ],
+          [
+            "units_sold",
+            "i"
+          ],
+          [
+            "total_sales",
+            "n"
+          ],
+          [
+            "cogs",
+            "n"
+          ],
+          [
+            "manufacturer",
+            "s"
+          ],
+          [
+            "drug",
+            "s"
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            100,
+            3600000,
+            3000000,
+            "Aster",
+            "Alpha"
+          ],
+          [
+            2,
+            80,
+            550000,
+            900000,
+            "Aster",
+            "Beta"
+          ],
+          [
+            3,
+            30,
+            200000,
+            300000,
+            "Beryl",
+            "Gamma"
+          ],
+          [
+            4,
+            40,
+            4100000,
+            3510000,
+            "Cedar",
+            "Delta"
+          ],
+          [
+            5,
+            60,
+            1800000,
+            1920000,
+            "Beryl",
+            "Epsilon"
+          ],
+          [
+            6,
+            50,
+            3950000,
+            3850000,
+            "Dahlia",
+            "Zeta"
+          ],
+          [
+            7,
+            20,
+            200000,
+            150000,
+            "Cedar",
+            "Eta"
+          ],
+          [
+            8,
+            30,
+            3950000,
+            4000000,
+            "Elm",
+            "Theta"
+          ]
+        ]
+      }
+    ],
+    "header": [
+      "manufacturer",
+      "drug_count",
+      "total_loss"
+    ],
+    "expected": [
+      [
+        "Aster",
+        1,
+        350000
+      ],
+      [
+        "Beryl",
+        2,
+        220000
+      ],
+      [
+        "Elm",
+        1,
+        50000
+      ]
+    ],
+    "sql": "SELECT manufacturer,COUNT(drug) AS drug_count,SUM(cogs-total_sales) AS total_loss FROM pharmacy_sales WHERE total_sales<cogs GROUP BY manufacturer ORDER BY total_loss DESC"
+  },
+  "10": {
+    "task": "Calculate aggregate sales for each manufacturer. Format the amount rounded to the nearest million as $N million. Order by original sales descending then manufacturer ascending for equal original sales.",
+    "tables": [
+      {
+        "name": "pharmacy_sales",
+        "cols": [
+          [
+            "product_id",
+            "i"
+          ],
+          [
+            "units_sold",
+            "i"
+          ],
+          [
+            "total_sales",
+            "n"
+          ],
+          [
+            "cogs",
+            "n"
+          ],
+          [
+            "manufacturer",
+            "s"
+          ],
+          [
+            "drug",
+            "s"
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            100,
+            3600000,
+            3000000,
+            "Aster",
+            "Alpha"
+          ],
+          [
+            2,
+            80,
+            550000,
+            900000,
+            "Aster",
+            "Beta"
+          ],
+          [
+            3,
+            30,
+            200000,
+            300000,
+            "Beryl",
+            "Gamma"
+          ],
+          [
+            4,
+            40,
+            4100000,
+            3510000,
+            "Cedar",
+            "Delta"
+          ],
+          [
+            5,
+            60,
+            1800000,
+            1920000,
+            "Beryl",
+            "Epsilon"
+          ],
+          [
+            6,
+            50,
+            3950000,
+            3850000,
+            "Dahlia",
+            "Zeta"
+          ],
+          [
+            7,
+            20,
+            200000,
+            150000,
+            "Cedar",
+            "Eta"
+          ],
+          [
+            8,
+            30,
+            3950000,
+            4000000,
+            "Elm",
+            "Theta"
+          ]
+        ]
+      }
+    ],
+    "header": [
+      "manufacturer",
+      "sales_mil"
+    ],
+    "expected": [
+      [
+        "Cedar",
+        "$4 million"
+      ],
+      [
+        "Aster",
+        "$4 million"
+      ],
+      [
+        "Dahlia",
+        "$4 million"
+      ],
+      [
+        "Elm",
+        "$4 million"
+      ],
+      [
+        "Beryl",
+        "$2 million"
+      ]
+    ],
+    "sql": "SELECT manufacturer,CONCAT('$',CAST(CAST(ROUND(SUM(total_sales)/1000000) AS INT64) AS STRING),' million') AS sales_mil FROM pharmacy_sales GROUP BY manufacturer ORDER BY SUM(total_sales) DESC,manufacturer"
+  },
+  "11": {
+    "task": "Identify employees earning strictly more than their direct managers. Return employee_id and employee_name.",
+    "tables": [
+      {
+        "name": "employee",
+        "cols": [
+          [
+            "employee_id",
+            "i"
+          ],
+          [
+            "name",
+            "s"
+          ],
+          [
+            "salary",
+            "i"
+          ],
+          [
+            "department_id",
+            "i"
+          ],
+          [
+            "manager_id",
+            "i"
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            "Ada",
+            5000,
+            1,
+            null
+          ],
+          [
+            2,
+            "Ben",
+            6000,
+            1,
+            1
+          ],
+          [
+            3,
+            "Cia",
+            6000,
+            1,
+            1
+          ],
+          [
+            4,
+            "Dan",
+            5000,
+            1,
+            1
+          ],
+          [
+            5,
+            "Eli",
+            3000,
+            2,
+            2
+          ],
+          [
+            6,
+            "Fox",
+            4000,
+            2,
+            99
+          ]
+        ]
+      }
+    ],
+    "header": [
+      "employee_id",
+      "employee_name"
+    ],
+    "expected": [
+      [
+        2,
+        "Ben"
+      ],
+      [
+        3,
+        "Cia"
+      ]
+    ],
+    "sql": "SELECT e.employee_id,e.name AS employee_name FROM employee e JOIN employee m ON e.manager_id=m.employee_id WHERE e.salary>m.salary"
+  },
+  "12": {
+    "task": "Return the second highest distinct employee salary once, even if several employees share it. The fixture has at least two distinct salaries.",
+    "tables": [
+      {
+        "name": "employee",
+        "cols": [
+          [
+            "employee_id",
+            "i"
+          ],
+          [
+            "name",
+            "s"
+          ],
+          [
+            "salary",
+            "i"
+          ],
+          [
+            "department_id",
+            "i"
+          ],
+          [
+            "manager_id",
+            "i"
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            "Ada",
+            7000,
+            1,
+            null
+          ],
+          [
+            2,
+            "Ben",
+            7000,
+            1,
+            1
+          ],
+          [
+            3,
+            "Cia",
+            5500,
+            1,
+            1
+          ],
+          [
+            4,
+            "Dan",
+            5500,
+            2,
+            1
+          ],
+          [
+            5,
+            "Eli",
+            4000,
+            2,
+            1
+          ]
+        ]
+      }
+    ],
+    "header": [
+      "second_highest_salary"
+    ],
+    "expected": [
+      [
+        5500
+      ]
+    ],
+    "sql": "SELECT DISTINCT salary AS second_highest_salary FROM employee ORDER BY salary DESC LIMIT 1 OFFSET 1"
+  },
+  "13": {
+    "task": "Find all page IDs having no likes. Return page_id in ascending order.",
+    "tables": [
+      {
+        "name": "pages",
+        "cols": [
+          [
+            "page_id",
+            "i"
+          ],
+          [
+            "page_name",
+            "s"
+          ]
+        ],
+        "rows": [
+          [
+            10,
+            "A"
+          ],
+          [
+            20,
+            "B"
+          ],
+          [
+            30,
+            "C"
+          ],
+          [
+            40,
+            "D"
+          ]
+        ]
+      },
+      {
+        "name": "page_likes",
+        "cols": [
+          [
+            "user_id",
+            "i"
+          ],
+          [
+            "page_id",
+            "i"
+          ],
+          [
+            "liked_date",
+            "d"
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            10,
+            "2022-01-01"
+          ],
+          [
+            2,
+            10,
+            "2022-01-02"
+          ],
+          [
+            2,
+            30,
+            "2022-01-03"
+          ],
+          [
+            3,
+            99,
+            "2022-01-04"
+          ]
+        ]
+      }
+    ],
+    "header": [
+      "page_id"
+    ],
+    "expected": [
+      [
+        20
+      ],
+      [
+        40
+      ]
+    ],
+    "sql": "SELECT p.page_id FROM pages p WHERE NOT EXISTS(SELECT 1 FROM page_likes l WHERE l.page_id=p.page_id) ORDER BY p.page_id"
+  },
+  "14": {
+    "task": "For users with at least two Facebook posts in 2021, report the elapsed calendar days between the earliest and latest 2021 posts. Return user_id and days_between.",
+    "tables": [
+      {
+        "name": "posts",
+        "cols": [
+          [
+            "user_id",
+            "i"
+          ],
+          [
+            "post_id",
+            "i"
+          ],
+          [
+            "post_content",
+            "s"
+          ],
+          [
+            "post_date",
+            "ts"
+          ]
+        ],
+        "rows": [
+          [
+            10,
+            1,
+            "a",
+            "2020-12-31 23:00:00"
+          ],
+          [
+            10,
+            2,
+            "b",
+            "2021-01-01 23:00:00"
+          ],
+          [
+            10,
+            3,
+            "c",
+            "2021-01-03 01:00:00"
+          ],
+          [
+            20,
+            4,
+            "d",
+            "2021-12-31 00:00:00"
+          ],
+          [
+            20,
+            5,
+            "e",
+            "2022-01-01 00:00:00"
+          ],
+          [
+            30,
+            6,
+            "f",
+            "2021-02-01 01:00:00"
+          ],
+          [
+            30,
+            7,
+            "g",
+            "2021-02-01 02:00:00"
+          ]
+        ]
+      }
+    ],
+    "header": [
+      "user_id",
+      "days_between"
+    ],
+    "expected": [
+      [
+        10,
+        2
+      ],
+      [
+        30,
+        0
+      ]
+    ],
+    "sql": "SELECT user_id,DATE_DIFF(DATE(MAX(post_date)),DATE(MIN(post_date)),DAY) AS days_between FROM posts WHERE EXTRACT(YEAR FROM post_date)=2021 GROUP BY user_id HAVING COUNT(*)>=2"
+  },
+  "15": {
+    "task": "For each app with impressions in 2022, calculate click-through rate as clicks divided by impressions, expressed as a percentage rounded to two decimals. Return app_id and ctr. All included apps have at least one impression.",
+    "tables": [
+      {
+        "name": "events",
+        "cols": [
+          [
+            "app_id",
+            "i"
+          ],
+          [
+            "event_type",
+            "s"
+          ],
+          [
+            "timestamp",
+            "ts"
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            "impression",
+            "2022-01-01 00:00:00"
+          ],
+          [
+            1,
+            "impression",
+            "2022-01-02 00:00:00"
+          ],
+          [
+            1,
+            "click",
+            "2022-01-02 00:00:00"
+          ],
+          [
+            1,
+            "other",
+            "2022-01-03 00:00:00"
+          ],
+          [
+            1,
+            "click",
+            "2021-01-01 00:00:00"
+          ],
+          [
+            2,
+            "impression",
+            "2022-01-01 00:00:00"
+          ],
+          [
+            2,
+            "other",
+            "2022-01-02 00:00:00"
+          ],
+          [
+            3,
+            "impression",
+            "2022-12-31 23:59:59"
+          ],
+          [
+            3,
+            "click",
+            "2022-12-31 23:59:59"
+          ]
+        ]
+      }
+    ],
+    "header": [
+      "app_id",
+      "ctr"
+    ],
+    "expected": [
+      [
+        1,
+        50
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        100
+      ]
+    ],
+    "sql": "SELECT app_id,ROUND(100.0*SUM(CASE WHEN event_type='click' THEN 1 ELSE 0 END)/SUM(CASE WHEN event_type='impression' THEN 1 ELSE 0 END),2) AS ctr FROM events WHERE EXTRACT(YEAR FROM timestamp)=2022 GROUP BY app_id HAVING SUM(CASE WHEN event_type='impression' THEN 1 ELSE 0 END)>0"
+  },
+  "16": {
+    "task": "Return every ad record with active status, more than 500,000 impressions and a last update in calendar year 2024.",
+    "tables": [
+      {
+        "name": "ads",
+        "cols": [
+          [
+            "ad_id",
+            "i"
+          ],
+          [
+            "name",
+            "s"
+          ],
+          [
+            "status",
+            "s"
+          ],
+          [
+            "impressions",
+            "i"
+          ],
+          [
+            "last_updated",
+            "ts"
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            "Search",
+            "active",
+            600000,
+            "2024-01-01 00:00:00"
+          ],
+          [
+            2,
+            "Display",
+            "active",
+            500000,
+            "2024-08-01 00:00:00"
+          ],
+          [
+            3,
+            "Video",
+            "inactive",
+            700000,
+            "2024-06-01 00:00:00"
+          ],
+          [
+            4,
+            "Brand",
+            "active",
+            800000,
+            "2023-12-31 23:59:59"
+          ],
+          [
+            5,
+            "App",
+            "active",
+            700000,
+            "2024-12-31 23:59:59"
+          ],
+          [
+            6,
+            "Shop",
+            "active",
+            900000,
+            "2025-01-01 00:00:00"
+          ]
+        ]
+      }
+    ],
+    "header": [
+      "ad_id",
+      "name",
+      "status",
+      "impressions",
+      "last_updated"
+    ],
+    "expected": [
+      [
+        1,
+        "Search",
+        "active",
+        600000,
+        "2024-01-01 00:00:00"
+      ],
+      [
+        5,
+        "App",
+        "active",
+        700000,
+        "2024-12-31 23:59:59"
+      ]
+    ],
+    "sql": "SELECT * FROM ads WHERE status='active' AND impressions>500000 AND EXTRACT(YEAR FROM last_updated)=2024"
+  },
+  "17": {
+    "task": "Calculate return on ad spend for each advertiser, defined as total ad revenue divided by total ad spend. Return advertiser_id and roas rounded to two decimals. For a zero total spend return NULL. This is a public alternative adaptation; the exact Premium output format and zero-spend policy are unavailable.",
+    "tables": [
+      {
+        "name": "ad_campaigns",
+        "cols": [
+          [
+            "campaign_id",
+            "i"
+          ],
+          [
+            "advertiser_id",
+            "i"
+          ],
+          [
+            "ad_spend",
+            "n"
+          ],
+          [
+            "ad_revenue",
+            "n"
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            10,
+            100,
+            200
+          ],
+          [
+            2,
+            10,
+            300,
+            900
+          ],
+          [
+            3,
+            20,
+            50,
+            0
+          ],
+          [
+            4,
+            20,
+            50,
+            70
+          ],
+          [
+            5,
+            30,
+            0,
+            300
+          ]
+        ]
+      }
+    ],
+    "header": [
+      "advertiser_id",
+      "roas"
+    ],
+    "expected": [
+      [
+        10,
+        2.75
+      ],
+      [
+        20,
+        0.7
+      ],
+      [
+        30,
+        null
+      ]
+    ],
+    "sql": "SELECT advertiser_id,ROUND(SAFE_DIVIDE(SUM(ad_revenue),SUM(ad_spend)),2) AS roas FROM ad_campaigns GROUP BY advertiser_id"
+  },
+  "19": {
+    "task": "Count the filings made using the TurboTax and QuickBooks product families across all years. Return one row with turbotax_total and quickbooks_total. Each user files at most once per year.",
+    "tables": [
+      {
+        "name": "tax_filings",
+        "cols": [
+          [
+            "filing_id",
+            "i"
+          ],
+          [
+            "user_id",
+            "s"
+          ],
+          [
+            "filing_date",
+            "ts"
+          ],
+          [
+            "product",
+            "s"
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            "U1",
+            "2020-04-01 00:00:00",
+            "TurboTax Online"
+          ],
+          [
+            2,
+            "U1",
+            "2021-04-01 00:00:00",
+            "QuickBooks Desktop"
+          ],
+          [
+            3,
+            "U2",
+            "2020-04-01 00:00:00",
+            "TurboTax Deluxe"
+          ],
+          [
+            4,
+            "U3",
+            "2021-04-01 00:00:00",
+            "QuickBooks Online"
+          ],
+          [
+            5,
+            "U4",
+            "2021-04-01 00:00:00",
+            "Other"
+          ]
+        ]
+      }
+    ],
+    "header": [
+      "turbotax_total",
+      "quickbooks_total"
+    ],
+    "expected": [
+      [
+        2,
+        2
+      ]
+    ],
+    "sql": "SELECT SUM(CASE WHEN product LIKE 'TurboTax%' THEN 1 ELSE 0 END) AS turbotax_total,SUM(CASE WHEN product LIKE 'QuickBooks%' THEN 1 ELSE 0 END) AS quickbooks_total FROM tax_filings"
+  },
+  "20": {
+    "task": "For each type of credit card, calculate the difference between largest and smallest monthly issuance amounts. Return card_name and difference, descending by difference.",
+    "tables": [
+      {
+        "name": "monthly_cards_issued",
+        "cols": [
+          [
+            "card_name",
+            "s"
+          ],
+          [
+            "issued_amount",
+            "i"
+          ],
+          [
+            "issue_month",
+            "i"
+          ],
+          [
+            "issue_year",
+            "i"
+          ]
+        ],
+        "rows": [
+          [
+            "A",
+            100,
+            1,
+            2021
+          ],
+          [
+            "A",
+            300,
+            2,
+            2021
+          ],
+          [
+            "A",
+            200,
+            1,
+            2022
+          ],
+          [
+            "B",
+            80,
+            1,
+            2021
+          ],
+          [
+            "B",
+            100,
+            2,
+            2021
+          ],
+          [
+            "C",
+            40,
+            1,
+            2021
+          ]
+        ]
+      }
+    ],
+    "header": [
+      "card_name",
+      "difference"
+    ],
+    "expected": [
+      [
+        "A",
+        200
+      ],
+      [
+        "B",
+        20
+      ],
+      [
+        "C",
+        0
+      ]
+    ],
+    "sql": "SELECT card_name,MAX(issued_amount)-MIN(issued_amount) AS difference FROM monthly_cards_issued GROUP BY card_name ORDER BY difference DESC"
+  },
+  "21": {
+    "task": "Return IDs of candidates who have all three skills Python, Tableau and PostgreSQL. Candidates may have additional skills. Assume each candidate-skill pair is unique. Sort IDs ascending.",
+    "tables": [
+      {
+        "name": "candidates",
+        "cols": [
+          [
+            "candidate_id",
+            "i"
+          ],
+          [
+            "skill",
+            "s"
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            "Python"
+          ],
+          [
+            1,
+            "Tableau"
+          ],
+          [
+            1,
+            "PostgreSQL"
+          ],
+          [
+            1,
+            "R"
+          ],
+          [
+            2,
+            "Python"
+          ],
+          [
+            2,
+            "Tableau"
+          ],
+          [
+            2,
+            "R"
+          ],
+          [
+            3,
+            "Python"
+          ],
+          [
+            3,
+            "Tableau"
+          ],
+          [
+            3,
+            "PostgreSQL"
+          ]
+        ]
+      }
+    ],
+    "header": [
+      "candidate_id"
+    ],
+    "expected": [
+      [
+        1
+      ],
+      [
+        3
+      ]
+    ],
+    "sql": "SELECT candidate_id FROM candidates WHERE skill IN ('Python','Tableau','PostgreSQL') GROUP BY candidate_id HAVING COUNT(DISTINCT skill)=3 ORDER BY candidate_id"
+  },
+  "22": {
+    "task": "Count companies that have listed the same job more than once. A duplicate has the same company_id, title and description. Report companies_with_duplicates; a company with multiple duplicate groups counts once.",
+    "tables": [
+      {
+        "name": "job_listings",
+        "cols": [
+          [
+            "job_id",
+            "i"
+          ],
+          [
+            "company_id",
+            "i"
+          ],
+          [
+            "title",
+            "s"
+          ],
+          [
+            "description",
+            "s"
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            10,
+            "Analyst",
+            "A"
+          ],
+          [
+            2,
+            10,
+            "Analyst",
+            "A"
+          ],
+          [
+            3,
+            10,
+            "Engineer",
+            "B"
+          ],
+          [
+            4,
+            10,
+            "Engineer",
+            "B"
+          ],
+          [
+            5,
+            20,
+            "Analyst",
+            "A"
+          ],
+          [
+            6,
+            20,
+            "Analyst",
+            "C"
+          ],
+          [
+            7,
+            30,
+            "Analyst",
+            "A"
+          ],
+          [
+            8,
+            30,
+            "Analyst",
+            "A"
+          ],
+          [
+            9,
+            40,
+            "Manager",
+            "D"
+          ]
+        ]
+      }
+    ],
+    "header": [
+      "companies_with_duplicates"
+    ],
+    "expected": [
+      [
+        2
+      ]
+    ],
+    "sql": "WITH dup AS (SELECT company_id,title,description FROM job_listings GROUP BY company_id,title,description HAVING COUNT(*)>1) SELECT COUNT(DISTINCT company_id) AS companies_with_duplicates FROM dup"
+  },
+  "23": {
+    "task": "A power creator has more followers than their employer. Return profile IDs of power creators ascending. Each profile has one employer.",
+    "tables": [
+      {
+        "name": "personal_profiles",
+        "cols": [
+          [
+            "profile_id",
+            "i"
+          ],
+          [
+            "name",
+            "s"
+          ],
+          [
+            "followers",
+            "i"
+          ],
+          [
+            "employer_id",
+            "i"
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            "Ada",
+            100,
+            10
+          ],
+          [
+            2,
+            "Ben",
+            50,
+            10
+          ],
+          [
+            3,
+            "Cia",
+            60,
+            20
+          ],
+          [
+            4,
+            "Dan",
+            120,
+            20
+          ],
+          [
+            5,
+            "Eli",
+            500,
+            99
+          ]
+        ]
+      },
+      {
+        "name": "company_pages",
+        "cols": [
+          [
+            "company_id",
+            "i"
+          ],
+          [
+            "name",
+            "s"
+          ],
+          [
+            "followers",
+            "i"
+          ]
+        ],
+        "rows": [
+          [
+            10,
+            "A",
+            50
+          ],
+          [
+            20,
+            "B",
+            60
+          ],
+          [
+            30,
+            "C",
+            80
+          ]
+        ]
+      }
+    ],
+    "header": [
+      "profile_id"
+    ],
+    "expected": [
+      [
+        1
+      ],
+      [
+        4
+      ]
+    ],
+    "sql": "SELECT p.profile_id FROM personal_profiles p JOIN company_pages c ON p.employer_id=c.company_id WHERE p.followers>c.followers ORDER BY p.profile_id"
+  },
+  "24": {
+    "task": "Return user profiles listing Python as a complete skill. The skills column is a comma-separated list, with optional spaces. Match case-insensitively.",
+    "tables": [
+      {
+        "name": "user_profiles",
+        "cols": [
+          [
+            "user_id",
+            "i"
+          ],
+          [
+            "first_name",
+            "s"
+          ],
+          [
+            "last_name",
+            "s"
+          ],
+          [
+            "skills",
+            "s"
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            "Ada",
+            "Ray",
+            "SQL, Python"
+          ],
+          [
+            2,
+            "Ben",
+            "Fox",
+            "Pythonista, SQL"
+          ],
+          [
+            3,
+            "Cia",
+            "Kay",
+            "PYTHON"
+          ],
+          [
+            4,
+            "Dan",
+            "Li",
+            "Excel, R"
+          ],
+          [
+            5,
+            "Eli",
+            "Wu",
+            null
+          ]
+        ]
+      }
+    ],
+    "header": [
+      "user_id",
+      "first_name",
+      "last_name",
+      "skills"
+    ],
+    "expected": [
+      [
+        1,
+        "Ada",
+        "Ray",
+        "SQL, Python"
+      ],
+      [
+        3,
+        "Cia",
+        "Kay",
+        "PYTHON"
+      ]
+    ],
+    "sql": "SELECT * FROM user_profiles WHERE REGEXP_CONTAINS(LOWER(skills), r'(^|,)\\s*python\\s*(,|$)')"
+  },
+  "25": {
+    "task": "Find the two users who sent the most messages during August 2022. Return sender_id and message_count, highest first. No ties in that month.",
+    "tables": [
+      {
+        "name": "messages",
+        "cols": [
+          [
+            "message_id",
+            "i"
+          ],
+          [
+            "sender_id",
+            "i"
+          ],
+          [
+            "receiver_id",
+            "i"
+          ],
+          [
+            "content",
+            "s"
+          ],
+          [
+            "sent_date",
+            "ts"
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            10,
+            20,
+            "a",
+            "2022-08-01 00:00:00"
+          ],
+          [
+            2,
+            10,
+            20,
+            "b",
+            "2022-08-15 00:00:00"
+          ],
+          [
+            3,
+            10,
+            30,
+            "c",
+            "2022-08-31 23:59:59"
+          ],
+          [
+            4,
+            20,
+            10,
+            "d",
+            "2022-08-01 00:00:00"
+          ],
+          [
+            5,
+            20,
+            10,
+            "e",
+            "2022-08-02 00:00:00"
+          ],
+          [
+            6,
+            30,
+            10,
+            "f",
+            "2022-08-01 00:00:00"
+          ],
+          [
+            7,
+            30,
+            10,
+            "g",
+            "2021-08-01 00:00:00"
+          ],
+          [
+            8,
+            30,
+            10,
+            "h",
+            "2022-09-01 00:00:00"
+          ]
+        ]
+      }
+    ],
+    "header": [
+      "sender_id",
+      "message_count"
+    ],
+    "expected": [
+      [
+        10,
+        3
+      ],
+      [
+        20,
+        2
+      ]
+    ],
+    "sql": "SELECT sender_id,COUNT(*) AS message_count FROM messages WHERE EXTRACT(YEAR FROM sent_date)=2022 AND EXTRACT(MONTH FROM sent_date)=8 GROUP BY sender_id ORDER BY message_count DESC LIMIT 2"
+  },
+  "26": {
+    "task": "Return all sales records for software sold after 2015 outside Europe. Product type and region use the displayed spelling.",
+    "tables": [
+      {
+        "name": "sales",
+        "cols": [
+          [
+            "sales_id",
+            "i"
+          ],
+          [
+            "customer_id",
+            "s"
+          ],
+          [
+            "product_id",
+            "s"
+          ],
+          [
+            "product_type",
+            "s"
+          ],
+          [
+            "sales_year",
+            "i"
+          ],
+          [
+            "sales_region",
+            "s"
+          ],
+          [
+            "units_sold",
+            "i"
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            "C1",
+            "P1",
+            "Software",
+            2016,
+            "Asia",
+            10
+          ],
+          [
+            2,
+            "C2",
+            "P2",
+            "Hardware",
+            2024,
+            "Asia",
+            50
+          ],
+          [
+            3,
+            "C1",
+            "P1",
+            "Software",
+            2015,
+            "Asia",
+            30
+          ],
+          [
+            4,
+            "C3",
+            "P2",
+            "Software",
+            2024,
+            "Europe",
+            40
+          ],
+          [
+            5,
+            "C4",
+            "P3",
+            "Software",
+            2025,
+            "North America",
+            12
+          ]
+        ]
+      }
+    ],
+    "header": [
+      "sales_id",
+      "customer_id",
+      "product_id",
+      "product_type",
+      "sales_year",
+      "sales_region",
+      "units_sold"
+    ],
+    "expected": [
+      [
+        1,
+        "C1",
+        "P1",
+        "Software",
+        2016,
+        "Asia",
+        10
+      ],
+      [
+        5,
+        "C4",
+        "P3",
+        "Software",
+        2025,
+        "North America",
+        12
+      ]
+    ],
+    "sql": "SELECT * FROM sales WHERE product_type='Software' AND sales_year>2015 AND sales_region<>'Europe'"
+  },
+  "27": {
+    "task": "Return all employee records where the job description contains the word AI (case-insensitive). Match AI as a separate word.",
+    "tables": [
+      {
+        "name": "employees",
+        "cols": [
+          [
+            "emp_id",
+            "i"
+          ],
+          [
+            "first_name",
+            "s"
+          ],
+          [
+            "last_name",
+            "s"
+          ],
+          [
+            "email",
+            "s"
+          ],
+          [
+            "job_description",
+            "s"
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            "Ada",
+            "Ray",
+            "a@example.test",
+            "AI Engineer"
+          ],
+          [
+            2,
+            "Ben",
+            "Fox",
+            "b@example.test",
+            "Retail Manager"
+          ],
+          [
+            3,
+            "Cia",
+            "Kay",
+            "c@example.test",
+            "Analyst - ai"
+          ],
+          [
+            4,
+            "Dan",
+            "Li",
+            "d@example.test",
+            "Data Engineer"
+          ]
+        ]
+      }
+    ],
+    "header": [
+      "emp_id",
+      "first_name",
+      "last_name",
+      "email",
+      "job_description"
+    ],
+    "expected": [
+      [
+        1,
+        "Ada",
+        "Ray",
+        "a@example.test",
+        "AI Engineer"
+      ],
+      [
+        3,
+        "Cia",
+        "Kay",
+        "c@example.test",
+        "Analyst - ai"
+      ]
+    ],
+    "sql": "SELECT * FROM employees WHERE REGEXP_CONTAINS(LOWER(job_description), r'\\bai\\b')"
+  },
+  "28": {
+    "task": "Summarize sales revenue by product line from 2021 transactions. The tables contain only 2021 transactions. Return product_line and total_revenue in descending revenue order.",
+    "tables": [
+      {
+        "name": "products",
+        "cols": [
+          [
+            "product_id",
+            "i"
+          ],
+          [
+            "product_name",
+            "s"
+          ],
+          [
+            "product_line",
+            "s"
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            "A",
+            "GPU"
+          ],
+          [
+            2,
+            "B",
+            "GPU"
+          ],
+          [
+            3,
+            "C",
+            "DPU"
+          ],
+          [
+            4,
+            "D",
+            "CPU"
+          ]
+        ]
+      },
+      {
+        "name": "transactions",
+        "cols": [
+          [
+            "transaction_id",
+            "i"
+          ],
+          [
+            "product_id",
+            "i"
+          ],
+          [
+            "amount",
+            "i"
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            1,
+            100
+          ],
+          [
+            2,
+            1,
+            300
+          ],
+          [
+            3,
+            2,
+            200
+          ],
+          [
+            4,
+            3,
+            150
+          ]
+        ]
+      }
+    ],
+    "header": [
+      "product_line",
+      "total_revenue"
+    ],
+    "expected": [
+      [
+        "GPU",
+        600
+      ],
+      [
+        "DPU",
+        150
+      ]
+    ],
+    "sql": "SELECT p.product_line,SUM(t.amount) AS total_revenue FROM transactions t JOIN products p USING(product_id) GROUP BY p.product_line ORDER BY total_revenue DESC"
+  },
+  "29": {
+    "task": "Count total laptop views and total mobile views. Mobile includes tablets and phones. Return one row with laptop_views and mobile_views.",
+    "tables": [
+      {
+        "name": "viewership",
+        "cols": [
+          [
+            "user_id",
+            "i"
+          ],
+          [
+            "device_type",
+            "s"
+          ],
+          [
+            "view_time",
+            "ts"
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            "laptop",
+            "2022-01-01 00:00:00"
+          ],
+          [
+            1,
+            "tablet",
+            "2022-01-02 00:00:00"
+          ],
+          [
+            2,
+            "phone",
+            "2022-01-01 00:00:00"
+          ],
+          [
+            2,
+            "phone",
+            "2022-01-02 00:00:00"
+          ],
+          [
+            3,
+            "laptop",
+            "2022-01-01 00:00:00"
+          ]
+        ]
+      }
+    ],
+    "header": [
+      "laptop_views",
+      "mobile_views"
+    ],
+    "expected": [
+      [
+        2,
+        3
+      ]
+    ],
+    "sql": "SELECT SUM(CASE WHEN device_type='laptop' THEN 1 ELSE 0 END) AS laptop_views,SUM(CASE WHEN device_type IN ('tablet','phone') THEN 1 ELSE 0 END) AS mobile_views FROM viewership"
+  },
+  "30": {
+    "task": "For each salesperson in the quota table, determine if total deal size meets or exceeds the annual quota. Include salespeople without deals, who have zero sales. Return employee_id and made_quota (yes/no), sorted by ID. The inclusion of employees without deals is an explicit exercise clarification.",
+    "tables": [
+      {
+        "name": "deals",
+        "cols": [
+          [
+            "employee_id",
+            "i"
+          ],
+          [
+            "deal_size",
+            "i"
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            100
+          ],
+          [
+            1,
+            100
+          ],
+          [
+            2,
+            40
+          ],
+          [
+            2,
+            50
+          ],
+          [
+            3,
+            300
+          ],
+          [
+            5,
+            200
+          ]
+        ]
+      },
+      {
+        "name": "sales_quotas",
+        "cols": [
+          [
+            "employee_id",
+            "i"
+          ],
+          [
+            "quota",
+            "i"
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            200
+          ],
+          [
+            2,
+            100
+          ],
+          [
+            3,
+            250
+          ],
+          [
+            4,
+            100
+          ]
+        ]
+      }
+    ],
+    "header": [
+      "employee_id",
+      "made_quota"
+    ],
+    "expected": [
+      [
+        1,
+        "yes"
+      ],
+      [
+        2,
+        "no"
+      ],
+      [
+        3,
+        "yes"
+      ],
+      [
+        4,
+        "no"
+      ]
+    ],
+    "sql": "SELECT q.employee_id,CASE WHEN COALESCE(SUM(d.deal_size),0)>=q.quota THEN 'yes' ELSE 'no' END AS made_quota FROM sales_quotas q LEFT JOIN deals d USING(employee_id) GROUP BY q.employee_id,q.quota ORDER BY q.employee_id"
+  },
+  "31": {
+    "task": "For each account, calculate its final balance from all deposits and withdrawals. The transaction history is complete and amounts are positive. Return account_id and final_balance.",
+    "tables": [
+      {
+        "name": "transactions",
+        "cols": [
+          [
+            "transaction_id",
+            "i"
+          ],
+          [
+            "account_id",
+            "i"
+          ],
+          [
+            "amount",
+            "n"
+          ],
+          [
+            "transaction_type",
+            "s"
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            10,
+            100,
+            "Deposit"
+          ],
+          [
+            2,
+            10,
+            40,
+            "Withdrawal"
+          ],
+          [
+            3,
+            10,
+            15,
+            "Withdrawal"
+          ],
+          [
+            4,
+            20,
+            30,
+            "Deposit"
+          ],
+          [
+            5,
+            20,
+            50,
+            "Withdrawal"
+          ],
+          [
+            6,
+            30,
+            17,
+            "Deposit"
+          ]
+        ]
+      }
+    ],
+    "header": [
+      "account_id",
+      "final_balance"
+    ],
+    "expected": [
+      [
+        10,
+        45
+      ],
+      [
+        20,
+        -20
+      ],
+      [
+        30,
+        17
+      ]
+    ],
+    "sql": "SELECT account_id,SUM(CASE WHEN LOWER(transaction_type)='deposit' THEN amount ELSE -amount END) AS final_balance FROM transactions GROUP BY account_id"
+  },
+  "33": {
+    "task": "List customers using the Gmail domain for correspondence. Return customer_ID, First_name, Last_name and Email. Match the domain case-insensitively.",
+    "tables": [
+      {
+        "name": "customers",
+        "cols": [
+          [
+            "customer_ID",
+            "i"
+          ],
+          [
+            "First_name",
+            "s"
+          ],
+          [
+            "Last_name",
+            "s"
+          ],
+          [
+            "Email",
+            "s"
+          ],
+          [
+            "Country",
+            "s"
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            "Ada",
+            "Ray",
+            "a@gmail.com",
+            "Israel"
+          ],
+          [
+            2,
+            "Ben",
+            "Fox",
+            "b@outlook.com",
+            "USA"
+          ],
+          [
+            3,
+            "Cia",
+            "Kay",
+            "c@GMAIL.COM",
+            "UK"
+          ],
+          [
+            4,
+            "Dan",
+            "Li",
+            "d@gmail.com.example",
+            "USA"
+          ],
+          [
+            5,
+            "Eli",
+            "Wu",
+            null,
+            "Israel"
+          ]
+        ]
+      }
+    ],
+    "header": [
+      "customer_ID",
+      "First_name",
+      "Last_name",
+      "Email"
+    ],
+    "expected": [
+      [
+        1,
+        "Ada",
+        "Ray",
+        "a@gmail.com"
+      ],
+      [
+        3,
+        "Cia",
+        "Kay",
+        "c@GMAIL.COM"
+      ]
+    ],
+    "sql": "SELECT customer_ID,First_name,Last_name,Email FROM customers WHERE LOWER(Email) LIKE '%@gmail.com'"
+  },
+  "34": {
+    "task": "For every game and numeric month, calculate average rating. All reviews in the fixture are from the same year. Return month, game and avg_rating, rounded to two decimal places.",
+    "tables": [
+      {
+        "name": "game_reviews",
+        "cols": [
+          [
+            "review_id",
+            "i"
+          ],
+          [
+            "user_id",
+            "i"
+          ],
+          [
+            "game_id",
+            "i"
+          ],
+          [
+            "review_date",
+            "d"
+          ],
+          [
+            "rating",
+            "i"
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            1,
+            10,
+            "2022-06-01",
+            5
+          ],
+          [
+            2,
+            2,
+            10,
+            "2022-06-15",
+            2
+          ],
+          [
+            3,
+            1,
+            20,
+            "2022-06-01",
+            3
+          ],
+          [
+            4,
+            3,
+            10,
+            "2022-07-01",
+            4
+          ],
+          [
+            5,
+            2,
+            20,
+            "2022-07-01",
+            5
+          ]
+        ]
+      }
+    ],
+    "header": [
+      "month",
+      "game",
+      "avg_rating"
+    ],
+    "expected": [
+      [
+        6,
+        10,
+        3.5
+      ],
+      [
+        6,
+        20,
+        3
+      ],
+      [
+        7,
+        10,
+        4
+      ],
+      [
+        7,
+        20,
+        5
+      ]
+    ],
+    "sql": "SELECT EXTRACT(MONTH FROM review_date) AS month,game_id AS game,ROUND(AVG(rating),2) AS avg_rating FROM game_reviews GROUP BY month,game"
+  },
+  "35": {
+    "task": "Report the number of distinct customers who placed orders and the average order amount over all orders. Return customer_count and average_order_amount.",
+    "tables": [
+      {
+        "name": "postmates_orders",
+        "cols": [
+          [
+            "id",
+            "i"
+          ],
+          [
+            "customer_id",
+            "i"
+          ],
+          [
+            "courier_id",
+            "i"
+          ],
+          [
+            "seller_id",
+            "i"
+          ],
+          [
+            "order_timestamp_utc",
+            "ts"
+          ],
+          [
+            "amount",
+            "n"
+          ],
+          [
+            "city_id",
+            "i"
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            1,
+            10,
+            100,
+            "2022-01-01 00:00:00",
+            20,
+            1
+          ],
+          [
+            2,
+            1,
+            11,
+            100,
+            "2022-01-02 00:00:00",
+            60,
+            1
+          ],
+          [
+            3,
+            2,
+            10,
+            101,
+            "2022-01-03 00:00:00",
+            10,
+            2
+          ],
+          [
+            4,
+            3,
+            12,
+            101,
+            "2022-01-04 00:00:00",
+            70,
+            2
+          ]
+        ]
+      }
+    ],
+    "header": [
+      "customer_count",
+      "average_order_amount"
+    ],
+    "expected": [
+      [
+        3,
+        40
+      ]
+    ],
+    "sql": "SELECT COUNT(DISTINCT customer_id) AS customer_count,AVG(amount) AS average_order_amount FROM postmates_orders"
+  },
+  "36": {
+    "task": "Find the top three cities by number of completed trade orders. Return city and total_orders ordered highest first. Assume no ties in counts.",
+    "tables": [
+      {
+        "name": "users",
+        "cols": [
+          [
+            "user_id",
+            "i"
+          ],
+          [
+            "city",
+            "s"
+          ],
+          [
+            "email",
+            "s"
+          ],
+          [
+            "signup_date",
+            "ts"
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            "A",
+            "a@example.test",
+            "2022-01-01 00:00:00"
+          ],
+          [
+            2,
+            "A",
+            "b@example.test",
+            "2022-01-01 00:00:00"
+          ],
+          [
+            3,
+            "B",
+            "c@example.test",
+            "2022-01-01 00:00:00"
+          ],
+          [
+            4,
+            "C",
+            "d@example.test",
+            "2022-01-01 00:00:00"
+          ],
+          [
+            5,
+            "D",
+            "e@example.test",
+            "2022-01-01 00:00:00"
+          ]
+        ]
+      },
+      {
+        "name": "trades",
+        "cols": [
+          [
+            "order_id",
+            "i"
+          ],
+          [
+            "user_id",
+            "i"
+          ],
+          [
+            "quantity",
+            "i"
+          ],
+          [
+            "status",
+            "s"
+          ],
+          [
+            "date",
+            "ts"
+          ],
+          [
+            "price",
+            "n"
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            1,
+            2,
+            "Completed",
+            "2022-02-01 00:00:00",
+            10
+          ],
+          [
+            2,
+            1,
+            1,
+            "Completed",
+            "2022-02-02 00:00:00",
+            10
+          ],
+          [
+            3,
+            2,
+            3,
+            "Completed",
+            "2022-02-01 00:00:00",
+            20
+          ],
+          [
+            4,
+            3,
+            9,
+            "Completed",
+            "2022-02-01 00:00:00",
+            20
+          ],
+          [
+            5,
+            3,
+            2,
+            "Completed",
+            "2022-02-02 00:00:00",
+            20
+          ],
+          [
+            6,
+            4,
+            2,
+            "Completed",
+            "2022-02-02 00:00:00",
+            20
+          ],
+          [
+            7,
+            5,
+            2,
+            "Cancelled",
+            "2022-02-02 00:00:00",
+            20
+          ]
+        ]
+      }
+    ],
+    "header": [
+      "city",
+      "total_orders"
+    ],
+    "expected": [
+      [
+        "A",
+        3
+      ],
+      [
+        "B",
+        2
+      ],
+      [
+        "C",
+        1
+      ]
+    ],
+    "sql": "SELECT u.city,COUNT(*) AS total_orders FROM trades t JOIN users u USING(user_id) WHERE t.status='Completed' GROUP BY u.city ORDER BY total_orders DESC LIMIT 3"
+  },
+  "37": {
+    "task": "List customers who signed up during 2024 and have never made any purchase, regardless of purchase date. Return customer_id, customer_name and signup_date, ordered by signup_date then customer_id. Independent fixture for the SQLQuokka exercise; the catalog labels it Shopify and the exercise text labels it Amazon.",
+    "tables": [
+      {
+        "name": "customers",
+        "cols": [
+          [
+            "customer_id",
+            "i"
+          ],
+          [
+            "customer_name",
+            "s"
+          ],
+          [
+            "signup_date",
+            "d"
+          ],
+          [
+            "country",
+            "s"
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            "Ada",
+            "2024-01-01",
+            "IL"
+          ],
+          [
+            2,
+            "Ben",
+            "2024-02-01",
+            "US"
+          ],
+          [
+            3,
+            "Cia",
+            "2023-12-31",
+            "IL"
+          ],
+          [
+            4,
+            "Dan",
+            "2024-12-31",
+            "GB"
+          ],
+          [
+            5,
+            "Eli",
+            "2025-01-01",
+            "US"
+          ],
+          [
+            6,
+            "Fox",
+            "2024-03-01",
+            "IL"
+          ]
+        ]
+      },
+      {
+        "name": "purchases",
+        "cols": [
+          [
+            "purchase_id",
+            "i"
+          ],
+          [
+            "customer_id",
+            "i"
+          ],
+          [
+            "purchase_date",
+            "d"
+          ],
+          [
+            "amount",
+            "n"
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            2,
+            "2025-01-01",
+            10
+          ],
+          [
+            2,
+            2,
+            "2024-02-01",
+            30
+          ],
+          [
+            3,
+            6,
+            "2024-04-01",
+            20
+          ],
+          [
+            4,
+            3,
+            "2024-01-01",
+            50
+          ]
+        ]
+      }
+    ],
+    "header": [
+      "customer_id",
+      "customer_name",
+      "signup_date"
+    ],
+    "expected": [
+      [
+        1,
+        "Ada",
+        "2024-01-01"
+      ],
+      [
+        4,
+        "Dan",
+        "2024-12-31"
+      ]
+    ],
+    "sql": "SELECT c.customer_id,c.customer_name,c.signup_date FROM customers c WHERE EXTRACT(YEAR FROM c.signup_date)=2024 AND NOT EXISTS(SELECT 1 FROM purchases p WHERE p.customer_id=c.customer_id) ORDER BY c.signup_date,c.customer_id"
+  },
+  "38": {
+    "task": "What proportion of marketing touch events in April 2022 were webinars? Express it as a percentage rounded to the nearest integer. Return webinar_pct.",
+    "tables": [
+      {
+        "name": "marketing_touches",
+        "cols": [
+          [
+            "event_id",
+            "i"
+          ],
+          [
+            "contact_id",
+            "i"
+          ],
+          [
+            "event_type",
+            "s"
+          ],
+          [
+            "event_date",
+            "d"
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            1,
+            "webinar",
+            "2022-04-01"
+          ],
+          [
+            2,
+            1,
+            "email",
+            "2022-04-02"
+          ],
+          [
+            3,
+            2,
+            "trial_request",
+            "2022-04-30"
+          ],
+          [
+            4,
+            1,
+            "webinar",
+            "2022-03-31"
+          ],
+          [
+            5,
+            3,
+            "webinar",
+            "2022-05-01"
+          ],
+          [
+            6,
+            2,
+            "webinar",
+            "2021-04-01"
+          ]
+        ]
+      }
+    ],
+    "header": [
+      "webinar_pct"
+    ],
+    "expected": [
+      [
+        33
+      ]
+    ],
+    "sql": "SELECT ROUND(100.0*SUM(CASE WHEN event_type='webinar' THEN 1 ELSE 0 END)/COUNT(*)) AS webinar_pct FROM marketing_touches WHERE EXTRACT(YEAR FROM event_date)=2022 AND EXTRACT(MONTH FROM event_date)=4"
+  },
+  "39": {
+    "task": "Calculate average clicks per content item during August 2022. Return content_id and avg_clicks.",
+    "tables": [
+      {
+        "name": "content_clicks",
+        "cols": [
+          [
+            "id",
+            "i"
+          ],
+          [
+            "content_id",
+            "i"
+          ],
+          [
+            "click_date",
+            "ts"
+          ],
+          [
+            "clicks",
+            "i"
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            10,
+            "2022-08-01 00:00:00",
+            10
+          ],
+          [
+            2,
+            10,
+            "2022-08-15 00:00:00",
+            30
+          ],
+          [
+            3,
+            20,
+            "2022-08-31 23:59:59",
+            15
+          ],
+          [
+            4,
+            10,
+            "2022-07-31 23:59:59",
+            80
+          ],
+          [
+            5,
+            20,
+            "2021-08-01 00:00:00",
+            100
+          ],
+          [
+            6,
+            30,
+            "2022-09-01 00:00:00",
+            100
+          ]
+        ]
+      }
+    ],
+    "header": [
+      "content_id",
+      "avg_clicks"
+    ],
+    "expected": [
+      [
+        10,
+        20
+      ],
+      [
+        20,
+        15
+      ]
+    ],
+    "sql": "SELECT content_id,AVG(clicks) AS avg_clicks FROM content_clicks WHERE EXTRACT(YEAR FROM click_date)=2022 AND EXTRACT(MONTH FROM click_date)=8 GROUP BY content_id"
+  },
+  "40": {
+    "task": "Return all records of clients located in New York whose names begin with A.",
+    "tables": [
+      {
+        "name": "clients",
+        "cols": [
+          [
+            "client_id",
+            "i"
+          ],
+          [
+            "name",
+            "s"
+          ],
+          [
+            "city",
+            "s"
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            "Ada Ray",
+            "New York"
+          ],
+          [
+            2,
+            "Ben Fox",
+            "New York"
+          ],
+          [
+            3,
+            "Avi Kay",
+            "Boston"
+          ],
+          [
+            4,
+            "Amir Li",
+            "New York"
+          ],
+          [
+            5,
+            "Cia Wu",
+            "Boston"
+          ]
+        ]
+      }
+    ],
+    "header": [
+      "client_id",
+      "name",
+      "city"
+    ],
+    "expected": [
+      [
+        1,
+        "Ada Ray",
+        "New York"
+      ],
+      [
+        4,
+        "Amir Li",
+        "New York"
+      ]
+    ],
+    "sql": "SELECT * FROM clients WHERE city='New York' AND name LIKE 'A%'"
+  },
+  "41": {
+    "task": "Return the part and assembly step for unfinished assembly steps. A step without a completion timestamp is unfinished.",
+    "tables": [
+      {
+        "name": "parts_assembly",
+        "cols": [
+          [
+            "part",
+            "s"
+          ],
+          [
+            "finish_date",
+            "ts"
+          ],
+          [
+            "assembly_step",
+            "i"
+          ]
+        ],
+        "rows": [
+          [
+            "wheel",
+            "2024-01-01 12:00:00",
+            1
+          ],
+          [
+            "wheel",
+            null,
+            2
+          ],
+          [
+            "seat",
+            null,
+            1
+          ],
+          [
+            "door",
+            "2024-01-02 09:00:00",
+            1
+          ]
+        ]
+      }
+    ],
+    "header": [
+      "part",
+      "assembly_step"
+    ],
+    "expected": [
+      [
+        "wheel",
+        2
+      ],
+      [
+        "seat",
+        1
+      ]
+    ],
+    "sql": "SELECT part,assembly_step FROM parts_assembly WHERE finish_date IS NULL"
+  },
+  "42": {
+    "task": "Find users who did not confirm their signup on the signup date but did confirm on the following calendar date. Return unique user_id values. Assume one signup per user and UTC timestamps.",
+    "tables": [
+      {
+        "name": "emails",
+        "cols": [
+          [
+            "email_id",
+            "i"
+          ],
+          [
+            "user_id",
+            "i"
+          ],
+          [
+            "signup_date",
+            "ts"
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            10,
+            "2022-01-01 23:55:00"
+          ],
+          [
+            2,
+            20,
+            "2022-01-01 00:00:00"
+          ],
+          [
+            3,
+            30,
+            "2022-01-01 00:00:00"
+          ],
+          [
+            4,
+            40,
+            "2022-01-01 10:00:00"
+          ],
+          [
+            5,
+            50,
+            "2022-01-01 00:00:00"
+          ]
+        ]
+      },
+      {
+        "name": "texts",
+        "cols": [
+          [
+            "text_id",
+            "i"
+          ],
+          [
+            "email_id",
+            "i"
+          ],
+          [
+            "signup_action",
+            "s"
+          ],
+          [
+            "action_date",
+            "ts"
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            1,
+            "Not Confirmed",
+            "2022-01-01 23:56:00"
+          ],
+          [
+            2,
+            1,
+            "Confirmed",
+            "2022-01-02 00:05:00"
+          ],
+          [
+            3,
+            1,
+            "Confirmed",
+            "2022-01-02 01:05:00"
+          ],
+          [
+            4,
+            2,
+            "Confirmed",
+            "2022-01-01 12:00:00"
+          ],
+          [
+            5,
+            2,
+            "Confirmed",
+            "2022-01-02 12:00:00"
+          ],
+          [
+            6,
+            3,
+            "Confirmed",
+            "2022-01-03 12:00:00"
+          ],
+          [
+            7,
+            4,
+            "Not Confirmed",
+            "2022-01-02 10:00:00"
+          ]
+        ]
+      }
+    ],
+    "header": [
+      "user_id"
+    ],
+    "expected": [
+      [
+        10
+      ]
+    ],
+    "sql": "SELECT DISTINCT e.user_id FROM emails e JOIN texts t ON e.email_id=t.email_id WHERE t.signup_action='Confirmed' AND DATE_DIFF(DATE(t.action_date),DATE(e.signup_date),DAY)=1 AND NOT EXISTS(SELECT 1 FROM texts t0 WHERE t0.email_id=e.email_id AND t0.signup_action='Confirmed' AND DATE(t0.action_date)=DATE(e.signup_date))"
+  },
+  "43": {
+    "task": "Calculate mean video duration in seconds for each user with at least one video. Return user_id and avg_video_length.",
+    "tables": [
+      {
+        "name": "users",
+        "cols": [
+          [
+            "user_id",
+            "i"
+          ],
+          [
+            "user_name",
+            "s"
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            "Ada"
+          ],
+          [
+            2,
+            "Ben"
+          ],
+          [
+            3,
+            "Cia"
+          ],
+          [
+            4,
+            "Dan"
+          ]
+        ]
+      },
+      {
+        "name": "videos",
+        "cols": [
+          [
+            "video_id",
+            "i"
+          ],
+          [
+            "user_id",
+            "i"
+          ],
+          [
+            "upload_date",
+            "d"
+          ],
+          [
+            "video_length_seconds",
+            "i"
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            1,
+            "2022-01-01",
+            60
+          ],
+          [
+            2,
+            1,
+            "2022-01-02",
+            30
+          ],
+          [
+            3,
+            2,
+            "2022-01-01",
+            120
+          ],
+          [
+            4,
+            3,
+            "2022-01-01",
+            30
+          ],
+          [
+            5,
+            3,
+            "2022-01-02",
+            50
+          ]
+        ]
+      }
+    ],
+    "header": [
+      "user_id",
+      "avg_video_length"
+    ],
+    "expected": [
+      [
+        1,
+        45
+      ],
+      [
+        2,
+        120
+      ],
+      [
+        3,
+        40
+      ]
+    ],
+    "sql": "SELECT u.user_id,AVG(v.video_length_seconds) AS avg_video_length FROM users u JOIN videos v USING(user_id) GROUP BY u.user_id"
+  },
+  "44": {
+    "task": "Build a histogram of number of tweets posted per user during 2022. Include users who posted at least one tweet in 2022. Output tweet_bucket and users_num.",
+    "tables": [
+      {
+        "name": "tweets",
+        "cols": [
+          [
+            "tweet_id",
+            "i"
+          ],
+          [
+            "user_id",
+            "i"
+          ],
+          [
+            "msg",
+            "s"
+          ],
+          [
+            "tweet_date",
+            "ts"
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            10,
+            "a",
+            "2022-01-01 00:00:00"
+          ],
+          [
+            2,
+            10,
+            "b",
+            "2022-01-02 00:00:00"
+          ],
+          [
+            3,
+            20,
+            "c",
+            "2022-01-03 00:00:00"
+          ],
+          [
+            4,
+            30,
+            "d",
+            "2022-01-01 00:00:00"
+          ],
+          [
+            5,
+            30,
+            "e",
+            "2022-12-31 23:59:59"
+          ],
+          [
+            6,
+            40,
+            "f",
+            "2021-01-01 00:00:00"
+          ],
+          [
+            7,
+            20,
+            "g",
+            "2023-01-01 00:00:00"
+          ],
+          [
+            8,
+            50,
+            "h",
+            "2022-05-01 00:00:00"
+          ]
+        ]
+      }
+    ],
+    "header": [
+      "tweet_bucket",
+      "users_num"
+    ],
+    "expected": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "sql": "WITH counts AS (SELECT user_id,COUNT(*) AS tweet_bucket FROM tweets WHERE EXTRACT(YEAR FROM tweet_date)=2022 GROUP BY user_id) SELECT tweet_bucket,COUNT(*) AS users_num FROM counts GROUP BY tweet_bucket"
+  },
+  "45": {
+    "task": "Return all user records with Gmail email addresses. Match the actual domain, ignoring case.",
+    "tables": [
+      {
+        "name": "users",
+        "cols": [
+          [
+            "user_id",
+            "i"
+          ],
+          [
+            "full_name",
+            "s"
+          ],
+          [
+            "registration_date",
+            "d"
+          ],
+          [
+            "email",
+            "s"
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            "Ada Ray",
+            "2024-01-01",
+            "ada@gmail.com"
+          ],
+          [
+            2,
+            "Ben Fox",
+            "2024-02-01",
+            "ben@outlook.com"
+          ],
+          [
+            3,
+            "Cia Kay",
+            "2024-02-02",
+            "cia@gmail.com"
+          ],
+          [
+            4,
+            "Dan Li",
+            "2024-03-01",
+            "dan@gmail.com.example"
+          ]
+        ]
+      }
+    ],
+    "header": [
+      "user_id",
+      "full_name",
+      "registration_date",
+      "email"
+    ],
+    "expected": [
+      [
+        1,
+        "Ada Ray",
+        "2024-01-01",
+        "ada@gmail.com"
+      ],
+      [
+        3,
+        "Cia Kay",
+        "2024-02-02",
+        "cia@gmail.com"
+      ]
+    ],
+    "sql": "SELECT * FROM users WHERE LOWER(email) LIKE '%@gmail.com'"
+  },
+  "46": {
+    "task": "Count policy holders who made at least three support calls. Each call has a unique case_id. Return policy_holder_count.",
+    "tables": [
+      {
+        "name": "callers",
+        "cols": [
+          [
+            "policy_holder_id",
+            "i"
+          ],
+          [
+            "case_id",
+            "s"
+          ],
+          [
+            "call_category",
+            "s"
+          ],
+          [
+            "call_date",
+            "ts"
+          ],
+          [
+            "call_duration_secs",
+            "i"
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            "a",
+            "benefits",
+            "2022-01-01 00:00:00",
+            60
+          ],
+          [
+            1,
+            "b",
+            "benefits",
+            "2022-01-02 00:00:00",
+            20
+          ],
+          [
+            1,
+            "c",
+            "claims",
+            "2022-01-03 00:00:00",
+            30
+          ],
+          [
+            2,
+            "d",
+            "benefits",
+            "2022-01-01 00:00:00",
+            50
+          ],
+          [
+            2,
+            "e",
+            "claims",
+            "2022-01-02 00:00:00",
+            70
+          ],
+          [
+            3,
+            "f",
+            "benefits",
+            "2022-01-01 00:00:00",
+            20
+          ],
+          [
+            3,
+            "g",
+            "claims",
+            "2022-01-02 00:00:00",
+            30
+          ],
+          [
+            3,
+            "h",
+            "claims",
+            "2022-01-03 00:00:00",
+            40
+          ],
+          [
+            3,
+            "i",
+            "benefits",
+            "2022-01-04 00:00:00",
+            50
+          ]
+        ]
+      }
+    ],
+    "header": [
+      "policy_holder_count"
+    ],
+    "expected": [
+      [
+        2
+      ]
+    ],
+    "sql": "WITH eligible AS (SELECT policy_holder_id FROM callers GROUP BY policy_holder_id HAVING COUNT(case_id)>=3) SELECT COUNT(*) AS policy_holder_count FROM eligible"
+  },
+  "47": {
+    "task": "Compute aggregate Apple Pay transaction volume per merchant, including merchants with no Apple Pay transactions (zero). Payment method case varies. Return merchant_id and total_transaction, highest volume first.",
+    "tables": [
+      {
+        "name": "transactions",
+        "cols": [
+          [
+            "merchant_id",
+            "i"
+          ],
+          [
+            "transaction_amount",
+            "i"
+          ],
+          [
+            "payment_method",
+            "s"
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            100,
+            "Apple Pay"
+          ],
+          [
+            1,
+            200,
+            "apple pay"
+          ],
+          [
+            1,
+            900,
+            "Chip"
+          ],
+          [
+            2,
+            400,
+            "Samsung Pay"
+          ],
+          [
+            3,
+            150,
+            "APPLE PAY"
+          ],
+          [
+            3,
+            30,
+            "Chip"
+          ]
+        ]
+      }
+    ],
+    "header": [
+      "merchant_id",
+      "total_transaction"
+    ],
+    "expected": [
+      [
+        1,
+        300
+      ],
+      [
+        3,
+        150
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "sql": "SELECT merchant_id,SUM(CASE WHEN LOWER(payment_method)='apple pay' THEN transaction_amount ELSE 0 END) AS total_transaction FROM transactions GROUP BY merchant_id ORDER BY total_transaction DESC"
+  },
+  "48": {
+    "task": "Calculate average rating per product per calendar month. Return month (first day), product_id and average_rating. Sort first by month ascending and then by average rating descending. There are no equal averages within each month.",
+    "tables": [
+      {
+        "name": "reviews",
+        "cols": [
+          [
+            "review_id",
+            "i"
+          ],
+          [
+            "user_id",
+            "i"
+          ],
+          [
+            "review_date",
+            "d"
+          ],
+          [
+            "product_id",
+            "i"
+          ],
+          [
+            "rating",
+            "i"
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            1,
+            "2022-01-05",
+            100,
+            5
+          ],
+          [
+            2,
+            2,
+            "2022-01-06",
+            100,
+            3
+          ],
+          [
+            3,
+            1,
+            "2022-01-07",
+            200,
+            5
+          ],
+          [
+            4,
+            1,
+            "2022-02-01",
+            100,
+            1
+          ],
+          [
+            5,
+            2,
+            "2022-02-02",
+            200,
+            2
+          ],
+          [
+            6,
+            1,
+            "2023-01-01",
+            100,
+            4
+          ]
+        ]
+      }
+    ],
+    "header": [
+      "month",
+      "product_id",
+      "average_rating"
+    ],
+    "expected": [
+      [
+        "2022-01-01",
+        200,
+        5
+      ],
+      [
+        "2022-01-01",
+        100,
+        4
+      ],
+      [
+        "2022-02-01",
+        200,
+        2
+      ],
+      [
+        "2022-02-01",
+        100,
+        1
+      ],
+      [
+        "2023-01-01",
+        100,
+        4
+      ]
+    ],
+    "sql": "SELECT DATE_TRUNC(review_date,MONTH) AS month,product_id,AVG(rating) AS average_rating FROM reviews GROUP BY month,product_id ORDER BY month,average_rating DESC"
+  },
+  "49": {
+    "task": "Return all customers with Gmail email addresses for a marketing campaign. Match the actual domain, ignoring case.",
+    "tables": [
+      {
+        "name": "customers",
+        "cols": [
+          [
+            "customer_id",
+            "i"
+          ],
+          [
+            "first_name",
+            "s"
+          ],
+          [
+            "last_name",
+            "s"
+          ],
+          [
+            "email",
+            "s"
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            "Ada",
+            "Ray",
+            "a@gmail.com"
+          ],
+          [
+            2,
+            "Ben",
+            "Fox",
+            "b@outlook.com"
+          ],
+          [
+            3,
+            "Cia",
+            "Kay",
+            "c@GMAIL.COM"
+          ],
+          [
+            4,
+            "Dan",
+            "Li",
+            "d@gmail.com.example"
+          ],
+          [
+            5,
+            "Eli",
+            "Wu",
+            null
+          ]
+        ]
+      }
+    ],
+    "header": [
+      "customer_id",
+      "first_name",
+      "last_name",
+      "email"
+    ],
+    "expected": [
+      [
+        1,
+        "Ada",
+        "Ray",
+        "a@gmail.com"
+      ],
+      [
+        3,
+        "Cia",
+        "Kay",
+        "c@GMAIL.COM"
+      ]
+    ],
+    "sql": "SELECT * FROM customers WHERE LOWER(email) LIKE '%@gmail.com'"
+  },
+  "50": {
+    "task": "Determine the number and percentage of businesses with a rating of four or five stars. Each business has exactly one row representing its average rating. Return business_count and top_rated_pct to the nearest integer percentage.",
+    "tables": [
+      {
+        "name": "reviews",
+        "cols": [
+          [
+            "business_id",
+            "i"
+          ],
+          [
+            "review_id",
+            "i"
+          ],
+          [
+            "review_stars",
+            "i"
+          ],
+          [
+            "review_date",
+            "ts"
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            10,
+            5,
+            "2022-01-01 00:00:00"
+          ],
+          [
+            2,
+            11,
+            4,
+            "2022-01-01 00:00:00"
+          ],
+          [
+            3,
+            12,
+            3,
+            "2022-01-01 00:00:00"
+          ],
+          [
+            4,
+            13,
+            2,
+            "2022-01-01 00:00:00"
+          ],
+          [
+            5,
+            14,
+            1,
+            "2022-01-01 00:00:00"
+          ]
+        ]
+      }
+    ],
+    "header": [
+      "business_count",
+      "top_rated_pct"
+    ],
+    "expected": [
+      [
+        2,
+        40
+      ]
+    ],
+    "sql": "SELECT SUM(CASE WHEN review_stars IN (4,5) THEN 1 ELSE 0 END) AS business_count,ROUND(100.0*SUM(CASE WHEN review_stars IN (4,5) THEN 1 ELSE 0 END)/COUNT(*)) AS top_rated_pct FROM reviews"
+  },
+  "51": {
+    "task": "Return the top three customers by number of products purchased (one transaction row per purchased item). Return user_id and product_num, descending by count and then by total spend to break ties.",
+    "tables": [
+      {
+        "name": "transactions",
+        "cols": [
+          [
+            "transaction_id",
+            "i"
+          ],
+          [
+            "product_id",
+            "i"
+          ],
+          [
+            "user_id",
+            "i"
+          ],
+          [
+            "spend",
+            "n"
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            1,
+            10,
+            10
+          ],
+          [
+            2,
+            1,
+            10,
+            20
+          ],
+          [
+            3,
+            2,
+            10,
+            30
+          ],
+          [
+            4,
+            1,
+            20,
+            70
+          ],
+          [
+            5,
+            2,
+            20,
+            40
+          ],
+          [
+            6,
+            3,
+            30,
+            20
+          ],
+          [
+            7,
+            4,
+            30,
+            30
+          ],
+          [
+            8,
+            1,
+            40,
+            999
+          ]
+        ]
+      }
+    ],
+    "header": [
+      "user_id",
+      "product_num"
+    ],
+    "expected": [
+      [
+        10,
+        3
+      ],
+      [
+        20,
+        2
+      ],
+      [
+        30,
+        2
+      ]
+    ],
+    "sql": "SELECT user_id,COUNT(*) AS product_num FROM transactions GROUP BY user_id ORDER BY product_num DESC,SUM(spend) DESC LIMIT 3"
+  },
+  "52": {
+    "task": "Return all customer records whose company name contains tech, ignoring case.",
+    "tables": [
+      {
+        "name": "customers",
+        "cols": [
+          [
+            "customer_id",
+            "i"
+          ],
+          [
+            "first_name",
+            "s"
+          ],
+          [
+            "last_name",
+            "s"
+          ],
+          [
+            "email",
+            "s"
+          ],
+          [
+            "company_name",
+            "s"
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            "Ada",
+            "Ray",
+            "a@example.test",
+            "TechWorks"
+          ],
+          [
+            2,
+            "Ben",
+            "Fox",
+            "b@example.test",
+            "Retail Ltd"
+          ],
+          [
+            3,
+            "Cia",
+            "Kay",
+            "c@example.test",
+            "Biotech"
+          ],
+          [
+            4,
+            "Dan",
+            "Li",
+            "d@example.test",
+            null
+          ]
+        ]
+      }
+    ],
+    "header": [
+      "customer_id",
+      "first_name",
+      "last_name",
+      "email",
+      "company_name"
+    ],
+    "expected": [
+      [
+        1,
+        "Ada",
+        "Ray",
+        "a@example.test",
+        "TechWorks"
+      ],
+      [
+        3,
+        "Cia",
+        "Kay",
+        "c@example.test",
+        "Biotech"
+      ]
+    ],
+    "sql": "SELECT * FROM customers WHERE LOWER(company_name) LIKE '%tech%'"
+  }
+}
