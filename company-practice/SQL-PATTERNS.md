@@ -7,13 +7,14 @@
 | נושא מקצועי | תרגיל |
 |---|---|
 | חיפוש מחרוזת ללא תלות בגודל האותיות | [02 — monday.com](#ex-02) |
+| חיפוש לפי סיומת מדויקת | [05 — Payoneer](#ex-05) |
 
 ## מפתח מיומנויות
 
 | נושא | תרגילים |
 |---|---|
-| סינון שורות | [02](#ex-02) |
-| פונקציות טקסט | [02](#ex-02) |
+| סינון שורות | [02](#ex-02) · [05](#ex-05) |
+| פונקציות טקסט | [02](#ex-02) · [05](#ex-05) |
 
 <a id="ex-02"></a>
 
@@ -69,3 +70,50 @@ WHERE LOWER(company_name) LIKE '%tech%';
 ### שיוך למאגר הקיים
 
 הנושא המרכזי הוא פונקציות טקסט וסינון שורות, ללא שיוך כפוי למשפחות החישוב האנליטי.
+
+<a id="ex-05"></a>
+
+## תרגיל 05 — חיפוש לפי סיומת מדויקת
+
+[Payoneer](https://datalemur.com/blog/payoneer-sql-interview-questions) · E08 · Easy 1 (דירוג פנימי)
+
+**מיומנויות לפי נושא**
+
+- **סינון שורות** — התאמת סיומת מדויקת (`WHERE ... LIKE '%@gmail.com'`).
+- **פונקציות טקסט** — נרמול גודל אותיות (`LOWER(Email)`).
+
+### השאלה
+
+List customers using the Gmail domain for correspondence. Return customer_ID, First_name, Last_name and Email. Match the domain case-insensitively.
+
+Table: `sql-interview-518218.practice_v2_payoneer.customers`
+
+Schema: customer_ID INT64, First_name STRING, Last_name STRING, Email STRING, Country STRING, customer_name STRING, registration_date DATE.
+
+Example input (subset of synthetic data):
+
+| customer_ID | First_name | Last_name | Email |
+|---|---|---|---|
+| 1 | Ada | Ray | a@gmail.com |
+| 2 | Ben | Fox | b@outlook.com |
+| 3 | Cia | Kay | c@GMAIL.COM |
+| 4 | Dan | Li | d@gmail.com.example |
+| 5 | Eli | Wu | NULL |
+
+### ניתוח הפתרון
+
+הדרישה לדומיין מסוים מצביעה על סיומת מדויקת, ולא על הופעת מחרוזת בכל מקום. מציבים אחוז רק בתחילת התבנית ומשאירים את @ כחלק מהסיומת. כך כתובת כמו d@gmail.com.example אינה מתאימה. LOWER מאפשר התאמה גם לאותיות גדולות. רמת הפירוט נשארת שורת לקוח ומחזירים רק את ארבע העמודות המבוקשות.
+
+### פתרון SQL
+
+```sql
+SELECT customer_ID, First_name, Last_name, Email
+FROM `sql-interview-518218.practice_v2_payoneer.customers`
+WHERE LOWER(Email) LIKE '%@gmail.com';
+```
+
+[צ׳יט שיט — חיפוש לפי סיומת](SQL-CHEATSHEET.md#suffix-search)
+
+### שיוך למאגר הקיים
+
+סינון שורות ופונקציות טקסט, ללא שיוך כפוי למשפחות החישוב האנליטי.
