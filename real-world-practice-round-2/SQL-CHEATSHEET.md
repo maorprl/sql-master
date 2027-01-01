@@ -7,7 +7,8 @@
 | תחום | פונקציה | תרגיל |
 |---|---|---|
 | פונקציות מתמטיות | [ערך מוחלט (ABS)](#abs) | [02](SQL-PATTERNS.md#ex-02) |
-| פונקציות מתמטיות | [עיגול (ROUND)](#round) | [03](SQL-PATTERNS.md#ex-03) |
+| פונקציות מתמטיות | [עיגול (ROUND)](#round) | [03](SQL-PATTERNS.md#ex-03) · [07](SQL-PATTERNS.md#ex-07) |
+| חישובים יחסיים | [מניעת חלוקה באפס (NULLIF, SAFE_DIVIDE)](#safe-division) | [07](SQL-PATTERNS.md#ex-07) |
 | פונקציות טקסט | [שרשור (CONCAT)](#concat) | [03](SQL-PATTERNS.md#ex-03) |
 | פונקציות חלון | [מספור שורות (ROW_NUMBER)](#row-number) | [05](SQL-PATTERNS.md#ex-05) |
 | פונקציות חלון | [השוואת פונקציות דירוג (ROW_NUMBER, RANK, DENSE_RANK)](#ranking-functions) | [06](SQL-PATTERNS.md#ex-06) |
@@ -51,7 +52,23 @@ ROUND(36400000.0 / 1000000) -- 36
 
 לעיגול במיליונים בתצוגה מחלקים במיליון ומעגלים. ב-PostgreSQL יש להימנע מחלוקת שלמים כשנדרש שבר; אפשר להשתמש במחלק עשרוני. גרסת ROUND עם מספר ספרות ב-PostgreSQL דורשת numeric ולא double precision.
 
-[תרגיל 03](SQL-PATTERNS.md#ex-03).
+**עיגול תוצאה מסוג float לשתי ספרות:**
+
+PostgreSQL — יש להמיר ל־numeric לפני שימוש ב־ROUND עם שני ארגומנטים:
+
+```sql
+ROUND(CAST(expression AS NUMERIC), 2)
+-- PostgreSQL shorthand:
+ROUND(expression::numeric, 2)
+```
+
+BigQuery — אפשר לעגל FLOAT64 ישירות:
+
+```sql
+ROUND(expression, 2)
+```
+
+[תרגיל 03](SQL-PATTERNS.md#ex-03) · [תרגיל 07](SQL-PATTERNS.md#ex-07).
 
 <a id="concat"></a>
 
@@ -158,3 +175,32 @@ LIMIT 1 OFFSET 1;
 OFFSET 1 מדלג על הערך הראשון. אם קיימות משכורות NULL יש להחריג אותן לפני המיון או הדירוג.
 
 [תרגיל 05](SQL-PATTERNS.md#ex-05) · [תרגיל 06](SQL-PATTERNS.md#ex-06).
+
+
+<a id="safe-division"></a>
+
+## חישובים יחסיים — מניעת חלוקה באפס (NULLIF, SAFE_DIVIDE)
+
+כאשר המכנה עשוי להיות אפס, למשל בחישוב שיעור המרה או אחוז מתוך סך פעילות, יש למנוע שגיאת חלוקה באפס.
+
+**PostgreSQL ו־BigQuery:**
+
+```sql
+numerator / NULLIF(denominator, 0)
+100.0 * numerator / NULLIF(denominator, 0)
+```
+
+NULLIF מחזיר NULL כאשר המכנה שווה לאפס, ולכן תוצאת החלוקה היא NULL. הכפלה ב־100.0 לפני החלוקה מונעת חלוקת שלמים ב־PostgreSQL כאשר שני המדדים שלמים.
+
+**BigQuery — חלופה ייעודית:**
+
+```sql
+SAFE_DIVIDE(numerator, denominator)
+100.0 * SAFE_DIVIDE(numerator, denominator)
+```
+
+SAFE_DIVIDE מחזיר NULL במקרה של שגיאת חלוקה, לרבות מכנה אפס.
+
+**שים לב:** יחס שאינו מוגדר אינו בהכרח אפס. משתמשים ב־COALESCE להחלפת NULL באפס רק אם זו הדרישה העסקית.
+
+[תרגיל 07](SQL-PATTERNS.md#ex-07).
