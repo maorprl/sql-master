@@ -2,7 +2,7 @@
 
 [פרוטוקול התיעוד](README.md) · [צ׳יט שיט](SQL-CHEATSHEET.md) · [מפתח המשפחות](../README.md)
 
-**נקודת המשך** · תרגיל 09, השאלה ה־27 ברצף הכולל. אין תרגיל פתוח.
+**נקודת המשך** · תרגיל 10, השאלה ה־28 ברצף הכולל. אין תרגיל פתוח.
 
 **בקרת תוכן** · הביקורת התקופתית הושלמה עד תרגיל 05. ביקורת ממוקדת של רשימות המיומנויות ומפתח המיומנויות הושלמה עד תרגיל 08. הבדיקה התקופתית הבאה לאחר תרגיל 10.
 
@@ -18,6 +18,7 @@
 | דירוג ערכים עם כפילויות וללא דילוגים | [06 — Second Highest Salary](#ex-06) |
 | חישוב יחס בין אגרגציות מותנות | [07 — Sending vs. Opening Snaps](#ex-07) |
 | דירוג תוצאות אגרגציה בתוך קבוצות | [08 — Highest-Grossing Items](#ex-08) |
+| דירוג רשומות בתוך קבוצות לפי מדד קיים | [09 — Top Three Salaries](#ex-09) |
 
 
 ## סיווג תרגילים — יסוד ושילוב
@@ -34,6 +35,7 @@
 | [06](#ex-06) | דירוג ערכים עם כפילויות וללא דילוגים | יסוד | כן |
 | [07](#ex-07) | חישוב יחס בין אגרגציות מותנות | יסוד | כן |
 | [08](#ex-08) | דירוג תוצאות אגרגציה בתוך קבוצות | שילוב | כן |
+| [09](#ex-09) | דירוג רשומות בתוך קבוצות לפי מדד קיים | יסוד | כן |
 
 שאלה שנדחתה להמשך: Tweets' Rolling Averages — מסגרות חלון וממוצע נע; אינה נספרת כתרגיל שהושלם.
 
@@ -45,15 +47,15 @@
 | סינון שורות | [02](#ex-02) · [08](#ex-08) |
 | אגרגציות | [02](#ex-02) · [03](#ex-03) · [04](#ex-04) · [07](#ex-07) · [08](#ex-08) |
 | אגרגציות מותנות | [07](#ex-07) |
-| חיבור טבלאות | [07](#ex-07) |
+| חיבור טבלאות | [07](#ex-07) · [09](#ex-09) |
 | חישובים יחסיים | [07](#ex-07) |
 | סינון קבוצות | [04](#ex-04) |
 | פונקציות טקסט | [03](#ex-03) |
-| פונקציות חלון | [05](#ex-05) · [06](#ex-06) · [08](#ex-08) |
-| טבלאות ביניים | [04](#ex-04) · [05](#ex-05) · [06](#ex-06) · [07](#ex-07) · [08](#ex-08) |
-| סינון לפי תוצאת פונקציית חלון | [05](#ex-05) · [06](#ex-06) · [08](#ex-08) |
+| פונקציות חלון | [05](#ex-05) · [06](#ex-06) · [08](#ex-08) · [09](#ex-09) |
+| טבלאות ביניים | [04](#ex-04) · [05](#ex-05) · [06](#ex-06) · [07](#ex-07) · [08](#ex-08) · [09](#ex-09) |
+| סינון לפי תוצאת פונקציית חלון | [05](#ex-05) · [06](#ex-06) · [08](#ex-08) · [09](#ex-09) |
 | הסרת כפילויות | [06](#ex-06) |
-| מיון והגבלת תוצאות | [01](#ex-01) · [02](#ex-02) · [03](#ex-03) · [06](#ex-06) |
+| מיון והגבלת תוצאות | [01](#ex-01) · [02](#ex-02) · [03](#ex-03) · [06](#ex-06) · [09](#ex-09) |
 | פונקציות תאריך | [08](#ex-08) |
 
 <a id="ex-01"></a>
@@ -726,3 +728,141 @@ DENSE_RANK מחזיר את שני ערכי הדירוג הראשונים, ולכ
 
 אגרגציות (משפחה 1) ודירוג ובחירת רשומות בתוך קבוצות.
 
+
+
+<a id="ex-09"></a>
+
+## תרגיל 09 — דירוג רשומות בתוך קבוצות לפי מדד קיים
+
+[Top Three Salaries](https://datalemur.com/questions/sql-top-three-salaries) · DataLemur · Medium · שאלת מפתח — יסוד
+
+**מיומנויות לפי נושא**
+
+- **פונקציות חלון** — דירוג משכורות ללא דילוגים בשוויון, בנפרד לכל מחלקה (`DENSE_RANK() OVER (PARTITION BY department_id ORDER BY salary DESC)`).
+- **טבלאות ביניים** — חישוב הדירוג ושמירת מזהה המחלקה לצורך סינון וחיבור בשלב הבא (`CTE`).
+- **חיבור טבלאות** — הצמדת שם המחלקה לאחר חישוב הדירוג (`INNER JOIN department AS d ON s.department_id = d.department_id`).
+- **סינון לפי תוצאת פונקציית חלון** — בחירת שלושת הדירוגים הראשונים (`WHERE s.ranking <= 3`).
+- **מיון והגבלת תוצאות** — מיון לפי מחלקה, משכורת ושם עובד (`ORDER BY d.department_name ASC, s.salary DESC, s.name ASC`).
+
+### השאלה
+
+English restatement of the source: Identify employees earning one of the three highest distinct salaries in their own department. Return department name, employee name and salary, retaining employees with tied salaries. Sort by department name ascending, salary descending and employee name ascending. Use a ranking window function that handles ties.
+
+Original sorting instruction supplied in the exercise: “In case of duplicates, sort the results of department name in ascending order, then by salary in descending order. If multiple employees have the same salary, then order them alphabetically.”
+
+Schema:
+
+| Table | Column | Type |
+|---|---|---|
+| employee | employee_id | integer |
+| employee | name | string |
+| employee | salary | integer |
+| employee | department_id | integer |
+| employee | manager_id | integer |
+| department | department_id | integer |
+| department | department_name | string |
+
+Source example input (employee):
+
+| employee_id | name | salary | department_id | manager_id |
+|---:|---|---:|---:|---:|
+| 1 | Emma Thompson | 3800 | 1 | 6 |
+| 2 | Daniel Rodriguez | 2230 | 1 | 7 |
+| 3 | Olivia Smith | 2000 | 1 | 8 |
+| 4 | Noah Johnson | 6800 | 2 | 9 |
+| 5 | Sophia Martinez | 1750 | 1 | 11 |
+| 6 | Liam Brown | 13000 | 3 | NULL |
+| 7 | Ava Garcia | 12500 | 3 | NULL |
+| 8 | William Davis | 6800 | 2 | NULL |
+| 9 | Isabella Wilson | 11000 | 3 | NULL |
+| 10 | James Anderson | 4000 | 1 | 11 |
+
+department:
+
+| department_id | department_name |
+|---:|---|
+| 1 | Data Analytics |
+| 2 | Data Science |
+
+Expected output:
+
+| department_name | name | salary |
+|---|---|---:|
+| Data Analytics | James Anderson | 4000 |
+| Data Analytics | Emma Thompson | 3800 |
+| Data Analytics | Daniel Rodriguez | 2230 |
+| Data Science | Noah Johnson | 6800 |
+| Data Science | William Davis | 6800 |
+
+### ניתוח הפתרון
+
+**איך מזהים את הדפוס?** שלוש המשכורות הגבוהות בכל מחלקה הן Top N בתוך קבוצות, ולא Top N מכל הטבלה. הישות המדורגת היא עובד, קבוצת ההשוואה היא מחלקה והמדד הוא salary. בניגוד לתרגיל 08, המדד כבר קיים ברמת העובד ולכן אין צורך ב־SUM או GROUP BY. החלון שומר על שורה לכל עובד.
+
+**בחירת פונקציית החלון:** נדרש דירוג של ערכי משכורת שונים, תוך שימור כל העובדים בעלי משכורת זהה. לדוגמה, עבור משכורות 100, 100, 90, 80, DENSE_RANK מחזיר 1, 1, 2, 3; RANK מחזיר 1, 1, 3, 4; ROW_NUMBER מעניק מספר שונה לכל עובד. לכן DENSE_RANK מאפשר להחזיר את כל העובדים בשלוש מדרגות השכר הגבוהות, גם אם מספרם גדול משלושה.
+
+**שלב 1 — חישוב הדירוג.** PARTITION BY department_id מתחיל את הדירוג מחדש בכל מחלקה. ORDER BY salary DESC נותן למשכורת הגבוהה ביותר דירוג 1. ללא ORDER BY כל הרשומות בקבוצה יקבלו דירוג 1 ב־PostgreSQL; ללא DESC הדירוג יתחיל מהמשכורת הנמוכה ביותר.
+
+טבלת ranked_salary מתוך דוגמת המקור (מסודרת לצורך המחשה):
+
+| department_id | name | salary | ranking |
+|---:|---|---:|---:|
+| 1 | James Anderson | 4000 | 1 |
+| 1 | Emma Thompson | 3800 | 2 |
+| 1 | Daniel Rodriguez | 2230 | 3 |
+| 1 | Olivia Smith | 2000 | 4 |
+| 1 | Sophia Martinez | 1750 | 5 |
+| 2 | Noah Johnson | 6800 | 1 |
+| 2 | William Davis | 6800 | 1 |
+| 3 | Liam Brown | 13000 | 1 |
+| 3 | Ava Garcia | 12500 | 2 |
+| 3 | Isabella Wilson | 11000 | 3 |
+
+**שלב 2 — סינון והעשרת התוצאה.** WHERE ranking <= 3 בוחר את הדירוגים 1–3. WHERE באותה רמת שאילתה מתבצע לפני החלון, ולכן נדרשת רמה חיצונית ב־PostgreSQL. הכינוי ranking שייך לביטוי החלון בתוך SELECT, לא לסוגריים הסוגרים את ה־CTE. ב־BigQuery אפשר להשתמש גם ב־QUALIFY.
+
+**מתי מחברים את טבלת המחלקות?**
+
+| עמודה | מקור | תפקיד |
+|---|---|---|
+| department_id | employee | חלוקה לקבוצות ומפתח חיבור |
+| salary | employee | דירוג ותצוגה |
+| name | employee | תצוגה |
+| department_name | department | תצוגה |
+
+כל הנתונים הדרושים לדירוג קיימים ב־employee. לכן אין צורך ב־department בתוך ה־CTE; מספיק לשמור את department_id ב־SELECT כדי לחבר בהמשך. בדוגמת המקור אין מחלקה 3 בטבלת department, ולכן העובדים שלה אינם מופיעים בפלט לאחר INNER JOIN.
+
+אפשר גם לבצע את החיבור לפני הדירוג. בהנחה של לכל היותר התאמה אחת לכל מזהה מחלקה, וכאשר הדירוג מחולק לפי department_id, שתי הדרכים מחזירות את אותם עובדים ודירוגים עבור המחלקות המתאימות. מחלקות ללא התאמה מוסרות בשלמותן ואינן משפיעות על דירוג מחלקות אחרות. אם מחלקים לפי department_name במקום מזהה, נדרשת גם ייחודיות שמות המחלקות; אחרת מחלקות שונות עלולות להתאחד. באופן כללי, יש לבדוק אם חיבור משנה את אוכלוסיית החישוב או את רמת הפירוט לפני שמזיזים אותו. אין להסיק מכך יתרון ביצועים מובטח.
+
+**שלב 3 — מיון הפלט.** ORDER BY בתוך OVER קובע את הדירוג; ORDER BY החיצוני קובע את סדר ההצגה. ממיינים תחילה לפי שם מחלקה עולה, לאחר מכן משכורת יורדת ולבסוף שם עובד עולה. Noah ו־William מקבלים שניהם דירוג 1, אך Noah מוצג ראשון. אין להוסיף name למיון בתוך DENSE_RANK: פעולה כזו תשנה את הגדרת השוויון ועלולה לתת דירוגים שונים למשכורות זהות.
+
+**כלל זיהוי להעברה:** כאשר מבקשים רשומות מובילות בכל קבוצה לפי מדד קיים, מדרגים ישירות ברמת הרשומה, מסננים לפי הדירוג ומצרפים מידע לתצוגה לפי הצורך. כאשר המדד אינו קיים ברמת הישות המדורגת, מוסיפים אגרגציה מקדימה כמו בתרגיל 08.
+
+[צ׳יט שיט — פונקציות דירוג](SQL-CHEATSHEET.md#ranking-functions)
+
+### פתרון SQL
+
+```sql
+WITH ranked_salary AS (
+    SELECT
+        name,
+        salary,
+        department_id,
+        DENSE_RANK() OVER (
+            PARTITION BY department_id
+            ORDER BY salary DESC
+        ) AS ranking
+    FROM employee
+)
+SELECT
+    d.department_name,
+    s.name,
+    s.salary
+FROM ranked_salary AS s
+INNER JOIN department AS d
+    ON s.department_id = d.department_id
+WHERE s.ranking <= 3
+ORDER BY d.department_name ASC, s.salary DESC, s.name ASC;
+```
+
+### שיוך למאגר הקיים
+
+דירוג ובחירת רשומות בתוך קבוצות; חיבור טבלאות כמיומנות רוחבית.
