@@ -1,6 +1,6 @@
 # פרוטוקול תרגול לפי חברה ורמת קושי
 
-[מפת חברות](../SQL-COMPANY-MAP.md) · [שלב Easy](EASY-QUEUE.md)
+[מפת חברות](../SQL-COMPANY-MAP.md) · [שלב Easy](EASY-QUEUE.md) · [סביבת BigQuery](easy/README.md)
 
 מתחילים מחדש. תרגילי החימום אינם משפיעים על ההתקדמות. אין לשנות את שני סבבי החימום.
 
