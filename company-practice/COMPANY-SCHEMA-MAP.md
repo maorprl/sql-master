@@ -4,16 +4,19 @@
 
 ## היקף ומצב
 
-- 172 שאלות, 55 קבוצות חברה/מקור, 192 שמות ישות מוצעים (לא מספר טבלאות סופי), 35 ישויות משותפות ליותר משאלה אחת.
+- 172 שאלות, 55 קבוצות חברה/מקור, 194 שמות ישות מוצעים לשאלות קוד (לא מספר טבלאות סופי), 33 ישויות משותפות ליותר משאלה אחת.
 - E: 51 — סכמת תרגיל Easy קיימת; לא הוכחה הרצת BigQuery על הסכמה המאוחדת.
 - D: 33 — עמודות וטיפוסים נצפו בדף שאלה ציבורי.
-- B: 46 — עמודות לדוגמה נצפו בבלוג המקור, לעיתים בלי טיפוסים או מפתחות.
-- A: 26 — עדות עמודות ממקור חלופי/משני, לא אימות מלא של הסכמה; חלופות לא זהות מחייבות בדיקה.
-- G: 16 — אין עדיין עמודות קלט מאומתות מספיק; שם הטבלה הוא השערת תכנון בלבד.
+- B: 50 — עמודות לדוגמה נצפו בבלוג המקור, לעיתים בלי טיפוסים או מפתחות.
+- A: 35 — עדות עמודות ממקור חלופי/משני, לא אימות מלא של הסכמה; חלופות לא זהות מחייבות בדיקה.
+- G: 2 — קיימת ראיה חלקית בלבד שלא מספיקה לאימות הסכמה התואמת.
+- X: 1 — שאלת תכנון מסד נתונים, אינה מחייבת סכמת קלט או נתוני התקנה.
 
 הסימון מציין **ראיות לסכמה** ולא אישור להכנסת תרגיל למאגר. גם D/B/A דורשים אימות נוסח, גרעין, מפתחות, סוגים, נתונים ותוצאות. לא נטען כי שאלות אכן נשאלו בחברות. שמות הטבלאות בהצעה אינם בהכרח שמות המקור. אין לאחד נתונים רק בגלל כותרת חברה או דמיון שמות.
 
 ## מדיניות המודל
+
+- שער כניסה לתרגיל קוד חדש: דרישה עסקית מלאה + סכמת קלט ותנאים נגישים או חלופה עצמאית מסומנת ומאושרת + נתוני בדיקה ופלט צפוי. פריט ללא אלו נשאר במיפוי כמועמד חסום בלבד, לא כתרגיל מוכן. אין להסיק שאלה ממקור דומה בלבד. שאלת עיצוב תסווג בנפרד.
 
 - Dataset אחד לחברה (לפי מזהה החברה הקיים), ובתוכו טבלאות עסקיות משותפות לכל הרמות; בלי תחילית מזהה שאלה בטבלת בסיס חדשה.
 - שורה אחת מייצגת ישות/אירוע בגרעין מוגדר; מפתחות ושדות זרים מתועדים. מידע שכבר מסוכם אינו מאוחד עם רשומות מקור ללא הוכחת שקילות. View מותר לתאימות שמות/היטל/רמת פירוט בלבד, לא לפתרון התרגיל.
@@ -22,9 +25,9 @@
 
 ## החלטות איחוד חשובות לבדיקת יישום
 
-- monday.com: customers משותפת ל-E07 ולתרגילי לקוחות/פרויקטים; projects מיועדת לשימוש חוזר בשאלות 4/5/7. workspace_memberships ו-project_time_logs הן ישויות שונות. להסדיר customer_name/first_name/last_name, project_id/customer_id/team_id ופרטי הזמן; לא לשנות את E07 ללא אימות.
+- monday.com: customers משותפת ל-E07 ולתרגילי לקוחות/פרויקטים; projects מיועדת לשימוש חוזר בשאלות 4/5/7. workspace_memberships ו-project_time_logs הן ישויות שונות. בבדיקה החוזרת נמצאו גם id/creator_id/creation_date בשאלה 7; להסדיר customer_name/first_name/last_name, project_id/customer_id/team_id ופרטי הזמן; לא לשנות את E07 ללא אימות.
 - Alibaba: items_per_order משותפת לשלוש הרמות; עדות ישירה ל-item_count/order_occurrences. לא להחליף בטבלת הזמנות פרטנית.
-- CVS Health: pharmacy_sales משותפת לשלוש שאלות Easy; Part 4 עדיין לא מאומתת. FAANG: employees לשאלות עובדים, departments טבלת ממד נוספת, והרחבת הנתונים תיבדק מול תוצאות המקור.
+- CVS Health: pharmacy_sales משותפת לשלוש שאלות Easy; ל-Part 4 אותרו כל שלושת שדות הקלט הנדרשים בסכמה הקיימת; יש לאמת נתוני בדיקה ותוצאות. FAANG: employees לשאלות עובדים, departments טבלת ממד נוספת, והרחבת הנתונים תיבדק מול תוצאות המקור.
 - UnitedHealth: callers משותפת; יש לבדוק כיסוי תאריכים ואוכלוסיות. Intuit: tax_filings משותפת, הוספת שנות מס עלולה לשנות תוצאות Easy. JPMorgan: monthly_cards_issued משותפת לפי גרעין חודש ומוצר.
 - Twitter: tweets ברמת ציוץ ו-daily_tweet_counts ברמת יום/משתמש נפרדות עד שיוכח שניתן להפיק זו מזו בלי לשנות את השאלה. TikTok: emails/texts עם בדיקת שדות תאריכים נוספים. Snowflake: marketing_touches ו-contacts בהתאם לגרעין.
 - Payoneer: customers ו-transactions דורשות התייחסות למזהי customer_id/user_id והגדרת מצב עסקה/חשבון. Booking.com: booking reviews ברמת הזמנה אינן בהכרח ביקורות ברמת מלון; אין למזג לפי שם בלבד. Visa: סוגי טרנזקציות וסכומים של מקור תשלום אינם שקולים למאזן סוחר.
@@ -43,7 +46,7 @@
 | E14 | Easy | עלות ממוצעת של פרויקט לפי שנה | `projects` | E | projects: project_id:INT64, year:INT64, project_name:STRING, cost:NUMERIC | [בלוג 8](https://datalemur.com/blog/accenture-sql-interview-questions) |
 | Accenture/3 | Medium | Subject Matter Experts | `employee_experience` | B | employee_id   /  domain   /  years_of_experience | [DataLemur](https://datalemur.com/questions/subject-matter-experts) · [בלוג 1](https://datalemur.com/blog/accenture-sql-interview-questions) |
 | Accenture/4 | Medium | המרות מהקלקות | `product_views`, `cart_additions` | B | view_id   /  user_id   /  view_date   /  product_id; cart_id   /  user_id   /  add_to_cart_date   /  product_id | [בלוג 6](https://datalemur.com/blog/accenture-sql-interview-questions) |
-| Accenture/5 | Medium | Compensation Outliers | `employee_compensation` | G | טרם אותר פירוט עמודות תואם | [DataLemur](https://datalemur.com/questions/compensation-outliers) · [חלופה](https://medium.com/@Mr.DataScientist/daily-sql-4-b1521d3d0338) |
+| Accenture/5 | Medium | Compensation Outliers | `employee_compensation` | A | employee_pay: employee_id, title, salary | [DataLemur](https://datalemur.com/questions/compensation-outliers) · [חלופה](https://medium.com/@Mr.DataScientist/daily-sql-4-b1521d3d0338) · [עדות בדיקה חוזרת](https://github-wiki-see.page/m/kazarmax/portfolio/wiki/Solving-SQL-exercises) |
 | Accenture/6 | Medium-Hard | Fill Missing Client Data | `products` | B | product_id   /  category   /  name | [DataLemur](https://datalemur.com/questions/fill-missing-product) · [בלוג 2](https://datalemur.com/blog/accenture-sql-interview-questions) |
 | Accenture/7 | Hard | Uniquely Staffed Consultants | `staffing`, `engagements` | A | employee_id, engagement_id; engagement_id, project_name, client_name | [DataLemur](https://datalemur.com/questions/uniquely-staffed-consultants) · [חלופה](https://beginnersblog.org/10-top-sql-interview-questions-in-faang-other-companies-with-dataset-and-answer/) · [מקור נוסף](https://datalemur.com/blog/advanced-sql-interview-questions) · [עדות נוספת](https://datalemur.com/blog/advanced-sql-interview-questions) |
 
@@ -57,7 +60,7 @@
 
 | מזהה | רמה | שאלה | טבלאות מוצעות | מצב | עדות עמודות הקלט | מקורות |
 |---|---|---|---|---|---|---|
-| Airbnb/1 | Medium | Booking Referral Source | `bookings`, `referral_sources` | G | טרם אותר פירוט עמודות תואם | [DataLemur](https://datalemur.com/questions/booking-referral-source) |
+| Airbnb/1 | Medium | Booking Referral Source | `bookings`, `booking_attribution` | A | bookings: booking_id, user_id, booking_date; booking_attribution: booking_id, channel | [DataLemur](https://datalemur.com/questions/booking-referral-source) · [עדות בדיקה חוזרת](https://github-wiki-see.page/m/kazarmax/portfolio/wiki/Solving-SQL-exercises) |
 | Airbnb/2 | Hard | Average Vacant Days | `rental_availability` | A | rental_availability: listing_id, available_from, available_to | [DataLemur](https://datalemur.com/questions/average-vacant-days) · [מקור נוסף](https://datalemur.com/blog/airbnb-sql-interview-questions) · [עדות נוספת](https://www.hack2hire.com/question-bank/companies/airbnb/sql-questions/6a051c8d3141bbc31efdd918/practice?questionId=6a051cb13141bbc31efdd91a) |
 | Airbnb/3 | Hard | Matching Rental Amenities | `property_amenities` | A | rental_amenities: rental_id, amenity | [DataLemur](https://datalemur.com/questions/matching-rental-amenities) · [עדות נוספת](https://medium.com/@mebumanuellakevine/sql-code-matching-rental-amenities-is-the-answer-4-or-6-%EF%B8%8F-choose-one-faade50dca37) |
 
@@ -95,8 +98,8 @@
 | מזהה | רמה | שאלה | טבלאות מוצעות | מצב | עדות עמודות הקלט | מקורות |
 |---|---|---|---|---|---|---|
 | Bloomberg/1 | Medium | FAANG Stock Min-Max (Part 1) | `stock_prices` | D | date:datetime, ticker:varchar, open:decimal, high:decimal, low:decimal, close:decimal | [DataLemur](https://datalemur.com/questions/sql-bloomberg-stock-min-max-1) |
-| Bloomberg/2 | Medium | FAANG Stock Monthly Change (Part 2) | `stock_prices` | G | טרם אותר פירוט עמודות תואם | [DataLemur](https://datalemur.com/questions/sql-bloomberg-stock-monthly-change) |
-| Bloomberg/3 | Hard | FAANG Underperforming Stocks (Part 3) | `stock_prices` | G | טרם אותר פירוט עמודות תואם | [DataLemur](https://datalemur.com/questions/sql-bloomberg-underperforming-stocks) |
+| Bloomberg/2 | Medium | FAANG Stock Monthly Change (Part 2) | `stock_prices` | G | Part 1 מציגה stock_prices עם date, ticker, open, high, low, close; לא הוכח ש-Part 2 משתמשת באותו גרעין. חלופה ציבורית מתארת נתונים יומיים ומחיר סגירה, אך זהות לנוסח המקורי לא ידועה. | [DataLemur](https://datalemur.com/questions/sql-bloomberg-stock-monthly-change) · [עדות בדיקה חוזרת](https://trueinterview.io/questions/faang-stock-monthly-change) |
+| Bloomberg/3 | Hard | FAANG Underperforming Stocks (Part 3) | `stock_prices` | A | stock_prices: date, ticker, open; grain must be confirmed monthly vs daily | [DataLemur](https://datalemur.com/questions/sql-bloomberg-underperforming-stocks) · [עדות בדיקה חוזרת](https://github.com/ggeerraarrdd/sql-everyday/blob/HEAD/solutions/062_faang_underperforming_stocks_part_3.md) |
 
 ### Booking.com (6)
 
@@ -116,7 +119,7 @@
 | E02 | Easy | Pharmacy Analytics (Part 1) | `pharmacy_sales` | E | pharmacy_sales: product_id:INT64, units_sold:INT64, total_sales:NUMERIC, cogs:NUMERIC, manufacturer:STRING, drug:STRING | [DataLemur](https://datalemur.com/questions/top-profitable-drugs) |
 | E19 | Easy | Pharmacy Analytics (Part 2) | `pharmacy_sales` | E | pharmacy_sales: product_id:INT64, units_sold:INT64, total_sales:NUMERIC, cogs:NUMERIC, manufacturer:STRING, drug:STRING | [DataLemur](https://datalemur.com/questions/non-profitable-drugs) |
 | E20 | Easy | Pharmacy Analytics (Part 3) | `pharmacy_sales` | E | pharmacy_sales: product_id:INT64, units_sold:INT64, total_sales:NUMERIC, cogs:NUMERIC, manufacturer:STRING, drug:STRING | [DataLemur](https://datalemur.com/questions/total-drugs-sales) |
-| CVS Health/4 | Medium | Pharmacy Analytics (Part 4) | `pharmacy_sales` | G | טרם אותר פירוט עמודות תואם | [DataLemur](https://datalemur.com/questions/top-drugs-sold) |
+| CVS Health/4 | Medium | Pharmacy Analytics (Part 4) | `pharmacy_sales` | A | pharmacy_sales: manufacturer, drug, units_sold; all three exist in the Easy schema | [DataLemur](https://datalemur.com/questions/top-drugs-sold) · [עדות בדיקה חוזרת](https://github.com/ggeerraarrdd/sql-everyday/blob/HEAD/solutions/034_pharmacy_analytics_part_4.md) |
 
 ### Credit Karma (1)
 
@@ -158,7 +161,7 @@
 | Facebook/7 | Hard | Reactivated Users | `user_logins` | D | user_id:integer, login_date:datetime | [DataLemur](https://datalemur.com/questions/reactivated-users) |
 | Facebook/8 | Hard | Page Recommendation | `friendships`, `page_following` | A | friendship: id, user_id, friend_id; page_following: id, user_id, page_id | [DataLemur](https://datalemur.com/questions/page-recommendation) · [עדות נוספת](https://medium.com/@pateljigarr136/facebook-sql-interview-question-page-recommendation-80ebc3a1de02) |
 | Facebook/9 | Hard | Event Friends Recommendation | `event_attendance`, `friendships` | A | user_a_id, user_b_id, status; user_id, event_id, event_type, attendance_status, event_date | [DataLemur](https://datalemur.com/questions/event-friends-rec) · [עדות נוספת](https://datalemur.com/blog/advanced-sql-interview-questions) |
-| Facebook/10 | Hard | Weekly Churn Rates | `user_events` | G | טרם אותר פירוט עמודות תואם | [DataLemur](https://datalemur.com/questions/first-month-retention) |
+| Facebook/10 | Hard | Weekly Churn Rates | `users` | A | users: user_id, signup_date, last_login (not event-level) | [DataLemur](https://datalemur.com/questions/first-month-retention) · [עדות בדיקה חוזרת](https://medium.com/@ayankonardgp/sql-interview-questions-facebook-5c1ea543c998) |
 
 ### Google (12)
 
@@ -173,7 +176,7 @@
 | Google/7 | Medium | עלות קליק לפי קבוצת מודעות | `ad_group_daily_stats` | B | click_id   /  date   /  campaign_id   /  ad_group_id   /  clicks   /  cost | [בלוג 11](https://datalemur.com/blog/google-sql-interview-questions) |
 | Google/8 | Medium | רכישות באפליקציות Android | `app_customers`, `app_purchases` | B | customer_id   /  first_name   /  last_name   /  app; purchase_id   /  customer_id   /  price   /  date | [בלוג 13](https://datalemur.com/blog/google-sql-interview-questions) |
 | Google/9 | Medium | Invalid Search Results | `search_quality` | A | country, num_search, invalid_result_pct | [DataLemur](https://datalemur.com/questions/invalid-search-pct) · [חלופה](https://medium.com/@mp5718/invalid-search-results-on-google-6015dab2f08f) · [עדות נוספת](https://medium.com/@mp5718/invalid-search-results-on-google-6015dab2f08f) |
-| Google/10 | Medium-Hard | Consulting Bench Time | `staffing`, `consulting_engagements` | G | טרם אותר פירוט עמודות תואם | [DataLemur](https://datalemur.com/questions/consulting-bench-time) · [חלופה](https://medium.com/@mp5718/google-wants-to-know-consulting-bench-time-81f62ff836b3) |
+| Google/10 | Medium-Hard | Consulting Bench Time | `staffing`, `consulting_engagements` | A | staffing: employee_id, job_id, is_consultant; consulting_engagements: job_id, start_date, end_date | [DataLemur](https://datalemur.com/questions/consulting-bench-time) · [חלופה](https://medium.com/@mp5718/google-wants-to-know-consulting-bench-time-81f62ff836b3) · [עדות בדיקה חוזרת](https://medium.com/@mp5718/google-wants-to-know-consulting-bench-time-81f62ff836b3) |
 | Google/11 | Hard | Median Google Search Frequency | `search_frequency` | D | searches:integer, num_users:integer | [DataLemur](https://datalemur.com/questions/median-search-freq) |
 | Google/12 | Hard | Senior Managers | `employee_reporting` | D | emp_id:integer, manager_id:integer, manager_name:string | [DataLemur](https://datalemur.com/questions/senior-managers-reportees) |
 
@@ -207,13 +210,13 @@
 | E45 | Easy | Duplicate Job Listings | `job_listings` | E | job_listings: job_id:INT64, company_id:INT64, title:STRING, description:STRING | [DataLemur](https://datalemur.com/questions/duplicate-job-listings) |
 | LinkedIn/5 | Medium | מועמדויות בחודש | `job_applications` | B | application_id   /  user_id   /  job_id   /  apply_date | [בלוג 4](https://datalemur.com/blog/linkedin-sql-interview-questions) |
 | LinkedIn/6 | Medium | מספר קשרים ממוצע | `personal_profiles`, `connections` | B | user_id   /  name; connection_id   /  user_id   /  connected_user_id | [בלוג 6](https://datalemur.com/blog/linkedin-sql-interview-questions) |
-| LinkedIn/7 | Medium | LinkedIn Power Creators (Part 2) | `personal_profiles`, `company_pages`, `employee_companies` | G | טרם אותר פירוט עמודות תואם | [DataLemur](https://datalemur.com/questions/linkedin-power-creators-part2) · [חלופה](https://in.linkedin.com/posts/vinitpoojari_linkedin-power-creators-part-2-activity-7013025649552420864-moA1) · [עדות נוספת](https://i-sammy.medium.com/power-creators-part-2-sql-question-asked-by-linkedin-c9ad5e05b249) |
+| LinkedIn/7 | Medium | LinkedIn Power Creators (Part 2) | `personal_profiles`, `company_pages`, `employee_companies` | A | personal_profiles: profile_id, followers; employee_company: personal_profile_id, company_id; company_pages: company_id, followers | [DataLemur](https://datalemur.com/questions/linkedin-power-creators-part2) · [חלופה](https://in.linkedin.com/posts/vinitpoojari_linkedin-power-creators-part-2-activity-7013025649552420864-moA1) · [עדות נוספת](https://i-sammy.medium.com/power-creators-part-2-sql-question-asked-by-linkedin-c9ad5e05b249) · [עדות בדיקה חוזרת](https://github-wiki-see.page/m/kazarmax/portfolio/wiki/Solving-SQL-exercises) |
 
 ### Lyft (1)
 
 | מזהה | רמה | שאלה | טבלאות מוצעות | מצב | עדות עמודות הקלט | מקורות |
 |---|---|---|---|---|---|---|
-| Lyft/1 | Medium | Distances Traveled | `rides` | G | טרם אותר פירוט עמודות תואם | [StrataScratch 4](https://www.stratascratch.com/blog/sql-interview-questions-you-must-prepare-the-ultimate-guide) |
+| Lyft/1 | Medium | Distances Traveled | `rides`, `users` | B | lyft_rides_log: id, user_id, distance; lyft_users: id, name; id from platform preview, other fields from publisher blog | [StrataScratch 4](https://www.stratascratch.com/blog/sql-interview-questions-you-must-prepare-the-ultimate-guide) · [עדות בדיקה חוזרת](https://platform.stratascratch.com/coding/10324-distances-traveled?python=) |
 
 ### McKinsey (1)
 
@@ -231,7 +234,7 @@
 | Microsoft/4 | Medium | Supercloud Customer | `cloud_purchases`, `cloud_products` | D | customer_id:integer, product_id:integer, amount:integer; product_id:integer, product_category:string, product_name:string | [DataLemur](https://datalemur.com/questions/supercloud-customer) |
 | Microsoft/5 | Medium | תדירות רכישת תוכנה | `software_purchases` | B | purchase_id   /  user_id   /  purchase_date   /  product_name   /  product_price | [בלוג 1](https://datalemur.com/blog/microsoft-sql-interview-questions) |
 | Microsoft/6 | Medium | הקלקות והמרות | `ad_clicks`, `ad_conversions` | B | click_id   /  user_id   /  click_date   /  product_id   /  product_category; conversion_id   /  user_id   /  conversion_date   /  product_id | [בלוג 8](https://datalemur.com/blog/microsoft-sql-interview-questions) |
-| Microsoft/7 | Medium | Spare Server Capacity | `server_capacity` | G | טרם אותר פירוט עמודות תואם | [DataLemur](https://datalemur.com/questions/sql-spare-server-capacity) · [חלופה](https://www.scribd.com/document/911371392/SQL-Interview-Questions-for-Data-Analysts-1) |
+| Microsoft/7 | Medium | Spare Server Capacity | `forecasted_demand`, `datacenters` | A | forecasted_demand: datacenter_id, monthly_demand; datacenters: datacenter_id, name, monthly_capacity | [DataLemur](https://datalemur.com/questions/sql-spare-server-capacity) · [חלופה](https://www.scribd.com/document/911371392/SQL-Interview-Questions-for-Data-Analysts-1) · [עדות בדיקה חוזרת](https://brucelee352.github.io/misc/2023/08/23/sql_samples.html) |
 | Microsoft/8 | Medium-Hard | Mean, Median, Mode | `user_email_counts` | B | user_id   /  email_count | [DataLemur](https://datalemur.com/questions/mean-median-mode) · [בלוג 2](https://datalemur.com/blog/microsoft-sql-interview-questions) |
 | Microsoft/9 | Hard | תכנון מאגר לייצור חומרה | `hardware_products`, `production_runs`, `production_regions` | B | hardware_id   /  type   /  unit_cost; production_id   /  hardware_id   /  production_date   /  quantity; region_id   /  production_id   /  region_name | [בלוג 4](https://datalemur.com/blog/microsoft-sql-interview-questions) |
 
@@ -251,7 +254,7 @@
 
 | מזהה | רמה | שאלה | טבלאות מוצעות | מצב | עדות עמודות הקלט | מקורות |
 |---|---|---|---|---|---|---|
-| Netflix/1 | Medium | Oscar Wins | `oscar_wins` | G | טרם אותר פירוט עמודות תואם | [StrataScratch 10](https://www.stratascratch.com/blog/sql-interview-questions-you-must-prepare-the-ultimate-guide) |
+| Netflix/1 | Medium | Oscar Wins | `oscar_nominees` | B | oscar_nominees: nominee, winner; remaining source columns and types not verified | [StrataScratch 10](https://www.stratascratch.com/blog/sql-interview-questions-you-must-prepare-the-ultimate-guide) · [עדות בדיקה חוזרת](https://www.stratascratch.com/blog/sql-interview-questions-you-must-prepare-the-ultimate-guide) |
 
 ### Oracle (2)
 
@@ -275,7 +278,7 @@
 | Payoneer/2 | Medium | זמן טעינה יומי והשוואה ליום הקודם | `page_loads` | B | date   /  customer_id   /  load_time_seconds | [בלוג 2](https://datalemur.com/blog/payoneer-sql-interview-questions) |
 | Payoneer/3 | Medium | משתמשים מובילים בעסקאות | `transactions` | B | transaction_id   /  user_id   /  transaction_date   /  amount; user_id   /  email | [בלוג 1](https://datalemur.com/blog/payoneer-sql-interview-questions) |
 | Payoneer/4 | Medium | ניתוח עסקאות | `transactions` | B | id   /  name   /  email   /  country   /  registration_date; transaction_id   /  user_id   /  product_type   /  transaction_date   /  amount   /  status | [בלוג 4](https://datalemur.com/blog/payoneer-sql-interview-questions) |
-| Payoneer/5 | Medium | לקוחות לפי עסקאות ומצב חשבון | `customers`, `transactions` | G | טרם אותר פירוט עמודות תואם | [בלוג 6](https://datalemur.com/blog/payoneer-sql-interview-questions) |
+| Payoneer/5 | Medium | לקוחות לפי עסקאות ומצב חשבון | `customers`, `transactions` | G | customer_id מופיע במפורש; נדרשים נתוני עסקאות ומצב חשבון פעיל ומאומת; שמות שדות הסטטוס המדויקים, סוגים ונתוני דוגמה אינם זמינים | [בלוג 6](https://datalemur.com/blog/payoneer-sql-interview-questions) · [עדות בדיקה חוזרת](https://datalemur.com/blog/payoneer-sql-interview-questions) |
 | Payoneer/6 | Medium | עסקאות לפי לקוח | `customers`, `transactions` | B | customer_id   /  customer_name   /  customer_email; transaction_id   /  customer_id   /  transaction_date   /  team_id   /  amount | [בלוג 9](https://datalemur.com/blog/payoneer-sql-interview-questions) |
 
 ### Pinterest (1)
@@ -398,7 +401,7 @@
 | Uber/4 | Medium | שיעור המרה | `ad_clicks`, `ride_bookings` | B | click_id   /  user_id   /  ad_id   /  click_date; booking_id   /  user_id   /  booking_date | [בלוג 6](https://datalemur.com/blog/uber-sql-interview-questions) |
 | Uber/5 | Medium | דירוג נהג לפי עיר | `rides`, `ride_ratings` | B | ride_id   /  driver_id   /  city   /  fare_amount; ride_id   /  rating | [בלוג 8](https://datalemur.com/blog/uber-sql-interview-questions) |
 | Uber/6 | Medium-Hard | 2nd Ride Delay | `users`, `rides` | B | user_id   /  registration_date; ride_id   /  user_id   /  ride_date | [DataLemur](https://datalemur.com/questions/2nd-ride-delay) · [בלוג 2](https://datalemur.com/blog/uber-sql-interview-questions) |
-| Uber/7 | Hard | תכנון מאגר נסיעות | `users`, `drivers`, `vehicles`, `rides` | G | טרם אותר פירוט עמודות תואם | [בלוג 10](https://datalemur.com/blog/uber-sql-interview-questions) |
+| Uber/7 | Hard | תכנון מאגר נסיעות | `users`, `drivers`, `vehicles`, `rides` | X | אין סכמת קלט נדרשת: זוהי שאלת עיצוב מסד נתונים; הישויות הן הצעה בלבד ולא טבלאות להתקנה. | [בלוג 10](https://datalemur.com/blog/uber-sql-interview-questions) · [עדות בדיקה חוזרת](https://datalemur.com/blog/uber-sql-interview-questions) |
 
 ### UnitedHealth (4)
 
@@ -427,7 +430,7 @@
 | מזהה | רמה | שאלה | טבלאות מוצעות | מצב | עדות עמודות הקלט | מקורות |
 |---|---|---|---|---|---|---|
 | Walmart/1 | Medium | Histogram of Users and Purchases | `purchases` | D | product_id:integer, user_id:integer, spend:decimal, transaction_date:timestamp | [DataLemur](https://datalemur.com/questions/histogram-users-purchases) |
-| Walmart/2 | Medium | Frequently Purchased Pairs | `purchases`, `products` | G | טרם אותר פירוט עמודות תואם | [DataLemur](https://datalemur.com/questions/frequently-purchased-pairs) |
+| Walmart/2 | Medium | Frequently Purchased Pairs | `purchases`, `products` | A | transactions: transaction_id, product_id; product table is mentioned but no additional columns verified | [DataLemur](https://datalemur.com/questions/frequently-purchased-pairs) · [עדות בדיקה חוזרת](https://github.com/ggeerraarrdd/sql-everyday/blob/HEAD/solutions/037_frequently_purchased_pairs.md) |
 
 ### Wayfair (1)
 
@@ -456,7 +459,7 @@
 
 | מזהה | רמה | שאלה | טבלאות מוצעות | מצב | עדות עמודות הקלט | מקורות |
 |---|---|---|---|---|---|---|
-| Zillow/1 | Medium | Cities With the Most Expensive Homes | `homes` | G | טרם אותר פירוט עמודות תואם | [StrataScratch 3](https://www.stratascratch.com/blog/sql-interview-questions-you-must-prepare-the-ultimate-guide) |
+| Zillow/1 | Medium | Cities With the Most Expensive Homes | `homes` | B | zillow_transactions: id INT, state VARCHAR, city VARCHAR, street_address VARCHAR, mkt_price INT | [StrataScratch 3](https://www.stratascratch.com/blog/sql-interview-questions-you-must-prepare-the-ultimate-guide) · [עדות בדיקה חוזרת](https://www.stratascratch.com/blog/assignment-solutions-basic-sql-2) |
 
 ### Zomato (1)
 
@@ -480,7 +483,7 @@
 | monday.com/4 | Medium | זמן עבודה על פרויקטים לפי צוות | `projects`, `teams` | B | project_id   /  team_id   /  time_spent_hours; team_id   /  team_name | [בלוג 6](https://datalemur.com/blog/monday-com-sql-interview-questions) |
 | monday.com/5 | Medium | הוצאות לקוח לפי פרויקט | `customers`, `projects` | B | customer_id   /  customer_name   /  company_name; project_id   /  customer_id   /  project_name   /  money_spent | [בלוג 9](https://datalemur.com/blog/monday-com-sql-interview-questions) |
 | monday.com/6 | Medium | נתוני זמן בפרויקט | `project_time_logs` | B | log_id   /  project_id   /  user_id   /  log_date   /  hours_worked | [בלוג 11](https://datalemur.com/blog/monday-com-sql-interview-questions) |
-| monday.com/7 | Hard | משתמשים מובילים | `users`, `projects` | G | טרם אותר פירוט עמודות תואם | [בלוג 1](https://datalemur.com/blog/monday-com-sql-interview-questions) |
+| monday.com/7 | Hard | משתמשים מובילים | `users`, `projects` | B | users: id, name, sign_up_date, location; projects: id, creator_id, project_name, creation_date (source example names; not yet normalized) | [בלוג 1](https://datalemur.com/blog/monday-com-sql-interview-questions) · [עדות בדיקה חוזרת](https://datalemur.com/blog/monday-com-sql-interview-questions) |
 
 ## אינדקס שימוש חוזר (מועמד בלבד)
 
@@ -489,19 +492,18 @@
 | Accenture/projects | E13, E14 | E, E |
 | Alibaba/items_per_order | E41, Alibaba/2, Alibaba/3 | E, D, A |
 | Amazon/transactions | E16, Amazon/4 | E, D |
-| Bloomberg/stock_prices | Bloomberg/1, Bloomberg/2, Bloomberg/3 | D, G, G |
+| Bloomberg/stock_prices | Bloomberg/1, Bloomberg/2, Bloomberg/3 | D, G, A |
 | Booking.com/customers | E01, Booking.com/4, Booking.com/6 | E, B, B |
 | Booking.com/bookings | Booking.com/3, Booking.com/4, Booking.com/6 | B, B, B |
 | Booking.com/hotels | Booking.com/3, Booking.com/6 | B, B |
-| CVS Health/pharmacy_sales | E02, E19, E20, CVS Health/4 | E, E, E, G |
+| CVS Health/pharmacy_sales | E02, E19, E20, CVS Health/4 | E, E, E, A |
 | Etsy/transactions | Etsy/1, Etsy/2 | A, A |
 | FAANG/employees | E22, E42, FAANG/3 | E, E, D |
-| Facebook/user_events | Facebook/4, Facebook/10 | D, G |
 | Facebook/friendships | Facebook/8, Facebook/9 | A, A |
 | Intuit/tax_filings | E25, Intuit/2 | E, D |
 | JPMorgan/monthly_cards_issued | E26, JPMorgan/2 | E, D |
-| LinkedIn/personal_profiles | E28, LinkedIn/6, LinkedIn/7 | E, B, G |
-| LinkedIn/company_pages | E28, LinkedIn/7 | E, G |
+| LinkedIn/personal_profiles | E28, LinkedIn/6, LinkedIn/7 | E, B, A |
+| LinkedIn/company_pages | E28, LinkedIn/7 | E, A |
 | Oracle/deals | E46, Oracle/2 | E, A |
 | Payoneer/customers | E08, Payoneer/5, Payoneer/6 | E, G, B |
 | Payoneer/transactions | Payoneer/3, Payoneer/4, Payoneer/5, Payoneer/6 | B, B, G, B |
@@ -512,40 +514,29 @@
 | TikTok/videos | E38, TikTok/3, TikTok/4, TikTok/5 | E, B, B, B |
 | TikTok/emails | E48, TikTok/7 | E, D |
 | TikTok/texts | E48, TikTok/7 | E, D |
-| Uber/users | E11, Uber/6, Uber/7 | E, B, G |
-| Uber/rides | Uber/3, Uber/5, Uber/6, Uber/7 | B, B, B, G |
-| Uber/vehicles | Uber/3, Uber/7 | B, G |
+| Uber/users | E11, Uber/6 | E, B |
+| Uber/rides | Uber/3, Uber/5, Uber/6 | B, B, B |
 | UnitedHealth/callers | E50, UnitedHealth/2, UnitedHealth/3, UnitedHealth/4 | E, D, D, D |
-| Walmart/purchases | Walmart/1, Walmart/2 | D, G |
+| Walmart/purchases | Walmart/1, Walmart/2 | D, A |
 | Wix/customers | E12, Wix/5 | E, B |
 | monday.com/customers | E07, monday.com/5 | E, B |
-| monday.com/users | monday.com/2, monday.com/7 | B, G |
-| monday.com/projects | monday.com/4, monday.com/5, monday.com/7 | B, B, G |
+| monday.com/users | monday.com/2, monday.com/7 | B, B |
+| monday.com/projects | monday.com/4, monday.com/5, monday.com/7 | B, B, B |
 
-## פערים ללא עמודות מאומתות מספיק (16)
+## פערים ללא עמודות מאומתות מספיק (2)
 
-- Accenture/5 — Compensation Outliers
-- Airbnb/1 — Booking Referral Source
 - Bloomberg/2 — FAANG Stock Monthly Change (Part 2)
-- Bloomberg/3 — FAANG Underperforming Stocks (Part 3)
-- CVS Health/4 — Pharmacy Analytics (Part 4)
-- Facebook/10 — Weekly Churn Rates
-- Google/10 — Consulting Bench Time
-- LinkedIn/7 — LinkedIn Power Creators (Part 2)
-- Lyft/1 — Distances Traveled
-- Microsoft/7 — Spare Server Capacity
-- Netflix/1 — Oscar Wins
 - Payoneer/5 — לקוחות לפי עסקאות ומצב חשבון
-- Uber/7 — תכנון מאגר נסיעות
-- Walmart/2 — Frequently Purchased Pairs
-- Zillow/1 — Cities With the Most Expensive Homes
-- monday.com/7 — משתמשים מובילים
+
+## ביקורת חוזרת — 2027-01-01
+
+נבדקו 16 רשומות G. ל-13 אותרו ראיות קלט חדשות (חלקן ממקורות משניים או עמודות שנצפו בשאילתות ציבוריות, לא DDL מלא); 2 נותרו G, ואחת (Uber/7) סווגה X — תכנון מסד, לא תרגיל שאילתה. לא שונה סדר או הוחלפה שאלה. הראיות אינן אישור מוכנות להתקנה.
 
 ## שערי קבלה לסקריפט התקנה יחיד
 
-1. לסגור G באמצעות מקור תואם ונגיש או החלטת משתמש מפורשת על שאלה חלופית סינתטית. אין להמציא סכמה של שאלה נעולה ולתאר אותה כמקור.
+1. לסגור G לפני הפיכת השאלות לתרגילי קוד פעילים באמצעות מקור תואם ונגיש או החלטת משתמש מפורשת על שאלה חלופית סינתטית. אין להמציא סכמה של שאלה נעולה ולתאר אותה כמקור.
 2. לכל שאלה: לאמת עמודות קלט, גרעין, מפתחות, הגדרות זמן, טיפוסים ותנאים; לקבע טבלאות בסיס ומיפויי alias/view בהינתן צורך. לאמת גם מקורות A/B חלקיים.
 3. לפתח נתוני בדיקה משותפים לכל טבלה עם תרחישי קצה, תוצאות צפויות נפרדות לכל שאלה, ובדיקות הישרדות לשאלות שנפתרו. למנוע רמזים בסכמה.
 4. לייצר סקריפט BigQuery אחד לכל החברות והרמות, בסביבת בדיקה לא הרסנית. להריץ בדיקות COUNT, טיפוסים, מפתחות, קשרים ותוצאות צפויות. רק אחרי כן להחליף את ה-setup הפעיל ולעדכן הפניות בשאלות, ללא שינוי סדר.
 
-**סטטוס:** מיפוי תכנוני לכל המאגר נשמר; סכמות וטסטים במצב חלקי. הסקריפט המאוחד לא נוצר ולא הורץ. אין שינוי ב-setup הפעיל או בתור התרגול.
+**סטטוס:** מיפוי תכנוני וביקורת חוזרת נשמרו; נותרו שני פערי מקור, לצד אימות סכמות ונתוני בדיקה לרמות שאינן Easy. הסקריפט המאוחד לא נוצר ולא הורץ. אין שינוי ב-setup הפעיל או בתור התרגול.
