@@ -7,6 +7,7 @@
 | תחום | תרחיש | תרגיל |
 |---|---|---|
 | חיפוש וסינון טקסט | [חיפוש מחרוזת ללא תלות בגודל האותיות](#case-insensitive-search) | [02](SQL-PATTERNS.md#ex-02) |
+| חיפוש וסינון טקסט | [חיפוש לפי סיומת מדויקת](#suffix-search) | [05](SQL-PATTERNS.md#ex-05) |
 
 ## חיפוש וסינון טקסט
 
@@ -39,3 +40,29 @@ WHERE LOWER(company_name) LIKE '%tech%'
 [תרגיל 02](SQL-PATTERNS.md#ex-02).
 
 תרגול חוזר: [E01 — Booking.com](easy/QUESTIONS.md#e01).
+
+<a id="suffix-search"></a>
+
+### חיפוש לפי סיומת מדויקת
+
+**תרחיש עסקי:** איתור כתובות דוא״ל בדומיין מסוים.
+
+**מילות זיהוי:** ends with, suffix, email domain.
+
+**כלל החלטה:** אחוז בתחילת התבנית בלבד מאפשר כל קידומת אך מחייב סיומת מדויקת.
+
+**תחביר משותף ל־BigQuery ול־PostgreSQL:**
+
+```sql
+WHERE LOWER(column_name) LIKE '%suffix'
+```
+
+**דוגמה:**
+
+```sql
+WHERE LOWER(Email) LIKE '%@gmail.com'
+```
+
+**מלכודת:** `LIKE '%gmail%'` מתאים גם ל־d@gmail.com.example. אין להוסיף אחוז בסוף כאשר נדרשת סיומת מדויקת. סימן @ מונע התאמה לדומיין כגון notgmail.com. התבנית אינה בדיקת תקינות מלאה של כתובת דוא״ל.
+
+[תרגיל 05](SQL-PATTERNS.md#ex-05).
